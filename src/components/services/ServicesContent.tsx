@@ -1,0 +1,70 @@
+'use client';
+
+import Link from 'next/link';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+
+const offers = [
+  {
+    titleEn: 'Project Communication & Dissemination',
+    titleFr: 'Communication et diffusion de projets',
+    textEn: 'Communication strategies, visual identities, campaigns and dissemination resources for European and international projects.',
+    textFr: 'Stratégies de communication, identités visuelles, campagnes et ressources de diffusion pour les projets européens et internationaux.',
+  },
+  {
+    titleEn: 'International Training Courses',
+    titleFr: 'Formations internationales',
+    textEn: 'Experiential training in digital storytelling, creative methods and non-formal education, including tailor-made programmes for teams.',
+    textFr: 'Des formations participatives en narration numérique, pratiques créatives et éducation non formelle, dont des programmes sur mesure pour les équipes.',
+  },
+  {
+    titleEn: 'Futures & Imagination Workshops',
+    titleFr: 'Ateliers sur les futurs et les imaginaires',
+    textEn: 'Talks, participatory workshops and creative labs exploring how art and media shape our visions of the future.',
+    textFr: 'Conférences, ateliers participatifs et laboratoires créatifs pour explorer comment l’art et les médias façonnent nos visions du futur.',
+  },
+  {
+    titleEn: 'Audiovisual Storytelling & Event Documentation',
+    titleFr: 'Création audiovisuelle et documentation d’événements',
+    textEn: 'Photography, short films, interviews and event documentation that make collective initiatives visible.',
+    textFr: 'Photographie, courts métrages, entretiens et documentation d’événements pour rendre visibles les initiatives collectives.',
+  },
+];
+
+export default function ServicesContent() {
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const fr = selectedLanguage === 'Fr';
+
+  return (
+    <main className="w-full px-4 md:px-10 pt-28 pb-20">
+      <div className="max-w-5xl mx-auto">
+        <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
+        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6">
+          Services & Expertise
+        </h1>
+        <p className="font-josefin text-lg md:text-xl max-w-3xl mb-12">
+          {fr
+            ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
+            : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {offers.map((offer, index) => (
+            <section key={offer.titleEn} className="border border-primary rounded-xl p-6 md:p-8">
+              <p className="font-josefin text-primary mb-4">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h2 className="font-francoisOne text-2xl md:text-3xl text-primary mb-4">
+                {fr ? offer.titleFr : offer.titleEn}
+              </h2>
+              <p className="font-josefin leading-relaxed mb-6">
+                {fr ? offer.textFr : offer.textEn}
+              </p>
+              <Link href="/contact" className="inline-block font-josefin uppercase underline underline-offset-4 text-primary hover:opacity-70">
+                {fr ? 'Parlons de votre projet' : 'Discuss your project'}
+              </Link>
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
