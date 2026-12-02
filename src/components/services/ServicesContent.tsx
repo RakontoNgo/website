@@ -47,36 +47,36 @@ export default function ServicesContent({ images }: { images: ServiceImage[] }) 
         <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6">
           Services & Expertise
         </h1>
-        <p className="font-josefin text-lg md:text-xl max-w-3xl mb-12">
+        <p className="font-josefin text-lg md:text-xl max-w-3xl mb-8">
           {fr
             ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {offers.map((offer, index) => (
-            <section key={offer.titleEn} className="border border-primary rounded-xl overflow-hidden">
+            <section key={offer.titleEn} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
               {images[index] && (
-                <div className="relative w-full aspect-[16/10]">
+                <div className="relative w-full h-44 sm:h-auto sm:w-[38%] sm:shrink-0">
                   <Image
                     src={images[index].src}
                     alt={images[index].alt}
                     fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 768px) 20vw, (min-width: 640px) 38vw, 100vw"
                     className="object-cover"
                   />
                 </div>
               )}
-              <div className="p-6 md:p-8">
-              <p className="font-josefin text-primary mb-4">
+              <div className="p-5 md:p-6 flex flex-col flex-1">
+              <p className="font-josefin text-primary mb-2">
                 {String(index + 1).padStart(2, '0')}
               </p>
-              <h2 className="font-francoisOne text-2xl md:text-3xl text-primary mb-4">
+              <h2 className="font-francoisOne text-xl lg:text-2xl text-primary mb-3">
                 {fr ? offer.titleFr : offer.titleEn}
               </h2>
-              <p className="font-josefin leading-relaxed mb-6">
+              <p className="font-josefin text-sm lg:text-base leading-relaxed mb-5">
                 {fr ? offer.textFr : offer.textEn}
               </p>
-              <Link href="/contact" className="inline-block font-josefin uppercase underline underline-offset-4 text-primary hover:opacity-70">
+              <Link href="/contact" className="inline-block mt-auto font-josefin text-sm uppercase underline underline-offset-4 text-primary hover:opacity-70">
                 {fr ? 'Parlons de votre projet' : 'Discuss your project'}
               </Link>
               </div>
