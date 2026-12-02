@@ -35,8 +35,8 @@ export default function ServicesContent() {
   const fr = selectedLanguage === 'Fr';
 
   return (
-    <main className="w-full px-4 md:px-10 pt-28 pb-20">
-      <div className="max-w-5xl mx-auto">
+    <main className="w-full px-4 md:px-6 pt-28 pb-20">
+      <div className="w-full max-w-[1600px] mx-auto">
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6">
           Services & Expertise
