@@ -35,6 +35,7 @@ import author from './schemas/author';
 // Offers
 import offers from './schemas/ourOffers/offers';
 import noOffers from './schemas/ourOffers/noOffers';
+import serviceOffer from './schemas/serviceOffer';
 
 // ourHistory
 import team from './schemas/team';
@@ -82,6 +83,7 @@ const schema: { types: SchemaTypeDefinition[] } = {
     ourHistoryHeader,
     ourHistoryTextSection,
     noOffers,
+    serviceOffer,
   ],
 };
 
