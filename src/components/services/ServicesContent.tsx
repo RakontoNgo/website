@@ -36,9 +36,25 @@ interface ServiceImage {
   alt: string;
 }
 
-export default function ServicesContent({ images }: { images: ServiceImage[] }) {
+interface EditableService {
+  id: string;
+  titleEn: string;
+  titleFr: string;
+  textEn: string;
+  textFr: string;
+  image?: ServiceImage;
+}
+
+export default function ServicesContent({
+  images,
+  services,
+}: {
+  images: ServiceImage[];
+  services: EditableService[];
+}) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const visibleOffers = services.length > 0 ? services : offers;
 
   return (
     <main className="w-full px-4 md:px-6 pt-28 pb-20">
@@ -53,13 +69,13 @@ export default function ServicesContent({ images }: { images: ServiceImage[] }) 
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {offers.map((offer, index) => (
-            <section key={offer.titleEn} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
-              {images[index] && (
+          {visibleOffers.map((offer, index) => (
+            <section key={'id' in offer ? offer.id : offer.titleEn} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
+              {(('image' in offer && offer.image) || images[index]) && (
                 <div className="relative w-full h-44 sm:h-auto sm:w-[38%] sm:shrink-0">
                   <Image
-                    src={images[index].src}
-                    alt={images[index].alt}
+                    src={('image' in offer && offer.image) ? offer.image.src : images[index].src}
+                    alt={('image' in offer && offer.image) ? offer.image.alt : images[index].alt}
                     fill
                     sizes="(min-width: 768px) 20vw, (min-width: 640px) 38vw, 100vw"
                     className="object-cover"
