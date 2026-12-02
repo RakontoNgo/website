@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
 const offers = [
@@ -30,7 +31,12 @@ const offers = [
   },
 ];
 
-export default function ServicesContent() {
+interface ServiceImage {
+  src: string;
+  alt: string;
+}
+
+export default function ServicesContent({ images }: { images: ServiceImage[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
 
@@ -48,7 +54,19 @@ export default function ServicesContent() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {offers.map((offer, index) => (
-            <section key={offer.titleEn} className="border border-primary rounded-xl p-6 md:p-8">
+            <section key={offer.titleEn} className="border border-primary rounded-xl overflow-hidden">
+              {images[index] && (
+                <div className="relative w-full aspect-[16/10]">
+                  <Image
+                    src={images[index].src}
+                    alt={images[index].alt}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className="p-6 md:p-8">
               <p className="font-josefin text-primary mb-4">
                 {String(index + 1).padStart(2, '0')}
               </p>
@@ -61,6 +79,7 @@ export default function ServicesContent() {
               <Link href="/contact" className="inline-block font-josefin uppercase underline underline-offset-4 text-primary hover:opacity-70">
                 {fr ? 'Parlons de votre projet' : 'Discuss your project'}
               </Link>
+              </div>
             </section>
           ))}
         </div>
