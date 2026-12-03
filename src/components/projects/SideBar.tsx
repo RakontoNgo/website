@@ -81,7 +81,6 @@ function SideBar({
           nameFr="Catégories"
           isOpen={selected}
           setIsOpen={setSelected}
-          height="100px"
         >
           {projectCategories.map((item) => (
             <OverlayMenuButton
@@ -138,7 +137,6 @@ function SideBar({
           nameFr="Années"
           isOpen={selected}
           setIsOpen={setSelected}
-          height="90px"
         >
           {years.map((item) => (
             <OverlayMenuButton
