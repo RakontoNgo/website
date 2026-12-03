@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import BasicText from '../global/text/BasicText';
 import { IHomeHeader } from '../../../types';
@@ -19,7 +18,7 @@ function Header({ data }: IProps) {
     <section className="w-full bg-background px-5 pt-28 pb-12 md:px-10 md:pb-20 xl:px-12">
       <div className="mx-auto max-w-content">
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
-          <div className="relative z-10 lg:-mr-20">
+          <div className="relative z-10 lg:pr-8">
             <p className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
               {fr ? 'Art · Éducation · Imaginaires' : 'Art · Education · Imagination'}
             </p>
@@ -32,8 +31,15 @@ function Header({ data }: IProps) {
               {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
             </p>
           </div>
-          <div className="relative aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/4]">
-            <Image src="/backgroundHome/rakonto-website-banner-2.webp" alt="Rakonto" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
+          <div className="relative aspect-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/UnkXJ976mKo?autoplay=1&mute=1&loop=1&playlist=UnkXJ976mKo&playsinline=1&rel=0"
+              title={fr ? "Vidéo de Rakonto" : "Rakonto video"}
+              className="absolute inset-0 h-full w-full border-0"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
             <span aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
             <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
           </div>
