@@ -29,14 +29,10 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
     }
   }, [searchParams]);
 
-  const visibleOffers =
-    offersFilter === 'pastOffers'
-      ? pastOffers
-      : offersFilter === 'futurOffers'
-      ? futurOffers
-      : offersFilter === 'Artistic Offers'
-      ? artisticGrant
-      : offers;
+  let visibleOffers = offers;
+  if (offersFilter === 'pastOffers') visibleOffers = pastOffers;
+  if (offersFilter === 'futurOffers') visibleOffers = futurOffers;
+  if (offersFilter === 'Artistic Offers') visibleOffers = artisticGrant;
 
   const formatDate = (date?: string) => {
     if (!date) return '';
@@ -85,6 +81,19 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
           {visibleOffers.map((item) => {
             const available = Math.max(0, item.PlacesAvailable - item.placesOccupied);
             const isPast = new Date(item.endDate).getTime() < Date.now();
+            let availabilityLabel = '';
+            if (!isPast) {
+              if (available === 0) {
+                availabilityLabel = fr ? 'Places complètes' : 'Fully booked';
+              } else {
+                availabilityLabel = fr
+                  ? `${available} place(s) disponible(s)`
+                  : `${available} place(s) available`;
+              }
+            }
+            let actionLabel = fr ? 'En savoir plus' : 'Learn more';
+            if (isPast) actionLabel = fr ? 'Découvrir' : 'Explore';
+            else if (available === 0) actionLabel = fr ? 'Voir les détails' : 'View details';
             const imageSrc = item.mainImage?.asset
               ? urlForImage(item.mainImage.asset).width(1000).height(650).fit('crop').url()
               : null;
@@ -124,20 +133,14 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                   <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
                     {!isPast && (
                       <span className="font-josefin text-sm text-primary">
-                        {available === 0
-                          ? fr ? 'Places complètes' : 'Fully booked'
-                          : fr ? `${available} place(s) disponible(s)` : `${available} place(s) available`}
+                        {availabilityLabel}
                       </span>
                     )}
                     <Link
                       href={`/offers/${item.slug.current}`}
                       className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 font-josefin font-bold text-background transition-opacity hover:opacity-85"
                     >
-                      {isPast
-                        ? fr ? 'Découvrir' : 'Explore'
-                        : available === 0
-                        ? fr ? 'Voir les détails' : 'View details'
-                        : fr ? 'En savoir plus' : 'Learn more'}
+                      {actionLabel}
                     </Link>
                   </div>
                 </div>
