@@ -25,7 +25,7 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
               contentEn={data.titleEn}
               contentFr={data.titleFr}
               className="py-5 max-w-5xl mx-auto"
-              textColor="text-forest-dark"
+              textColor="text-primary"
             />
           </SlideUp>
         )}
