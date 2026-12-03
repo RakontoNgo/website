@@ -248,12 +248,12 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-16 md:mt-24 bg-secondary/30 p-6 md:p-12"
+          className="mt-16 md:mt-24 bg-earth-light p-6 md:p-12 brand-earth-frame"
         >
-          <p className="font-josefin uppercase tracking-widest text-primary mb-4">
+          <p className="font-josefin uppercase tracking-widest text-forest-dark mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
           </p>
-          <h2 className="font-francoisOne text-3xl md:text-4xl text-primary mb-6 leading-tight">
+          <h2 className="font-francoisOne text-3xl md:text-4xl text-forest-dark mb-6 leading-tight">
             {fr ? 'Plus qu’un prestataire.' : 'More than a service provider.'}
           </h2>
           <p className="font-josefin text-lg leading-relaxed max-w-3xl mb-8">
