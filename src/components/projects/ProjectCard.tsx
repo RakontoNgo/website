@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
+import HoverFadeEffect from '../animated/HoverFadeEffect';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IProject } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
@@ -23,21 +24,25 @@ function ProjectCard({ item }: { item: IProject }) {
       transition={{ duration: 0.55, ease: 'easeOut' }}
       className="group h-full overflow-hidden rounded-xl border border-primary/30 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
     >
+      {imageSrc && (
+        <div className="relative h-52 md:h-60 w-full overflow-hidden bg-primary/5">
+          <HoverFadeEffect
+            link={`/projects/${item.slug.current}`}
+            itemId={item._id}
+            backgroundImage={imageSrc}
+            altImage={item.mainImage.alt || (fr ? item.title : item.titleEn)}
+            className="h-full w-full text-textColor"
+          >
+            <span className="font-francoisOne text-xl text-primary text-center">
+              {fr ? item.title : item.titleEn}
+            </span>
+          </HoverFadeEffect>
+        </div>
+      )}
       <Link
         href={`/projects/${item.slug.current}`}
-        className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        className="flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
-        {imageSrc && (
-          <div className="relative h-52 md:h-60 w-full overflow-hidden bg-primary/5">
-            <Image
-              src={imageSrc}
-              alt={item.mainImage.alt || (fr ? item.title : item.titleEn)}
-              fill
-              sizes="(max-width: 768px) 100vw, 45vw"
-              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-            />
-          </div>
-        )}
         <div className="flex flex-1 flex-col p-5 md:p-6">
           <div className="mb-3 flex flex-wrap gap-2">
             {item.subjects?.slice(0, 2).map((subject) => (
