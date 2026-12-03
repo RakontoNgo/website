@@ -307,6 +307,8 @@ export interface IProjectYear extends SanityDocument {
 }
 
 export interface IProject extends SanityDocument {
+  startDate?: string;
+  endDate?: string;
   title: string;
   titleEn: string;
   descriptionFR: string;
