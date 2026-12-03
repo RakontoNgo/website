@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -8,6 +8,7 @@ import { useProjectSelectedSubjectFromStore } from '@/store/projectSubjectSelect
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IHomeOurProjectSection, IProject, Subject } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
+import EditorialHover from '../animated/EditorialHover';
 import H1 from '../global/text/H1';
 import LinkButton from '../global/buttons/LinkButton';
 import BasicText from '../global/text/BasicText';
@@ -24,6 +25,7 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const router = useRouter();
   const fr = selectedLanguage === 'Fr';
+  const [active, setActive] = useState<string | null>(null);
 
   return (
     <SectionContainer className="py-12 md:py-20">
@@ -34,10 +36,11 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
       <BasicText className="mt-5 max-w-3xl" contentEn={data.textEn} contentFr={data.textFr} />
       <div className="mt-8 grid gap-8 md:grid-cols-5 md:gap-10">
         {projects.slice(0, 3).map((item, index) => (
-          <Link key={item._id} href={`/projects/${item.slug.current}`} className={`group block ${index === 0 ? 'md:col-span-3 md:row-span-2' : 'md:col-span-2'} ${index === 1 ? 'md:mt-12' : ''}`}>
+          <Link key={item._id} href={`/projects/${item.slug.current}`} onMouseEnter={() => setActive(item._id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item._id)} onBlur={() => setActive(null)} className={`group block ${index === 0 ? 'md:col-span-3 md:row-span-2' : 'md:col-span-2'} ${index === 1 ? 'md:mt-12' : ''}`}>
             {item.mainImage?.asset && (
-              <div className={`brand-editorial-photo relative overflow-hidden bg-primary/5 ${index === 0 ? 'aspect-[4/5]' : 'aspect-video'}`}>
-                <Image src={urlForImage(item.mainImage.asset).width(1200).url()} alt={item.mainImage.alt || item.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+              <div className={`relative overflow-hidden bg-primary/5 ${index === 0 ? 'aspect-[4/5]' : 'aspect-video'}`}>
+                <Image src={urlForImage(item.mainImage.asset).width(1200).url()} alt={item.mainImage.alt || item.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-125" />
+                <EditorialHover active={active === item._id} title={fr ? item.title : item.titleEn} />
               </div>
             )}
             <div className="mt-3 flex flex-wrap gap-2 text-xs uppercase tracking-wider text-primary">
