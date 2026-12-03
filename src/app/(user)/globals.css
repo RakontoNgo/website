@@ -234,7 +234,7 @@ body[data-typography='contemporary'] .font-francoisOne {
     transform: translateY(-50%);
     width: 96px;
     height: 160px;
-    background-color: #dd6d48;
+    background-color: #13795f;
     mask: url('/brand/bonhomme-forest.svg') center / contain no-repeat;
     opacity: .45;
     pointer-events: none;
@@ -254,4 +254,9 @@ body[data-typography='contemporary'] .font-francoisOne {
   background: linear-gradient(to bottom, #fffff8 0%, rgba(255,255,248,.78) 24%, rgba(255,255,248,.78) 76%, #fffff8 100%), url('/backgroundHome/DSC04775.webp') center 65% / cover no-repeat;
   pointer-events: none;
   z-index: -1;
+}
+
+/* Restrict the highlight to the letter area, not the full font line box. */
+.brand-free-highlight {
+  background: linear-gradient(to bottom, transparent 19%, #febe10 19%, #febe10 85%, transparent 85%);
 }
