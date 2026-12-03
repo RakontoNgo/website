@@ -3,6 +3,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Josefin_Sans, Francois_One } from 'next/font/google';
 import NavBar from '@/components/navigation/NavBar';
+import { INavLinks } from '../../../types';
 import ReduxProvider from '@/store/ReduxProvider';
 import {
   getAllDesktopNavigationLinks,
@@ -44,6 +45,34 @@ export default async function RootLayout({
 }) {
   const navLinks = await clientFetch(getAllNavigationLinks);
   const desktopNavLinks = await clientFetch(getAllDesktopNavigationLinks);
+  // Preview-only navigation overrides. Sanity content stays unchanged.
+  const renameOffers = (links: INavLinks[]): INavLinks[] =>
+    links.map((link) =>
+      link.link === '/offers' ||
+      link.nameEn?.toLowerCase() === 'offers' ||
+      link.nameFr?.toLowerCase() === 'offres'
+        ? { ...link, nameEn: 'Opportunities', nameFr: 'Opportunités' }
+        : link
+    );
+
+  const serviceLink: INavLinks = {
+    nameEn: 'Services & Expertise',
+    nameFr: 'Services & Expertise',
+    link: '/services',
+  } as INavLinks;
+
+  const withServices = (links: INavLinks[]): INavLinks[] => {
+    const renamed = renameOffers(links);
+    if (renamed.some((link) => link.link === '/services')) return renamed;
+    const opportunityIndex = renamed.findIndex((link) => link.nameEn === 'Opportunities');
+    const result = [...renamed];
+    result.splice(opportunityIndex >= 0 ? opportunityIndex + 1 : result.length, 0, serviceLink);
+    return result;
+  };
+
+  const previewNavLinks = withServices(navLinks);
+  const previewDesktopNavLinks = withServices(desktopNavLinks);
+
   const socialMedia = await clientFetch(getAllSocialMedia);
   const contactInfos = await clientFetch(getContactInfos);
 
@@ -54,8 +83,8 @@ export default async function RootLayout({
       >
         <ReduxProvider>
           <NavBar
-            navLinks={navLinks}
-            desktopNavLinks={desktopNavLinks}
+            navLinks={previewNavLinks}
+            desktopNavLinks={previewDesktopNavLinks}
             socialMedia={socialMedia}
           />
           {children}
