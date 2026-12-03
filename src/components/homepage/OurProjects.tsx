@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useProjectSelectedSubjectFromStore } from '@/store/projectSubjectSelected';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
@@ -25,6 +26,8 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const router = useRouter();
   const fr = selectedLanguage === 'Fr';
+  const reduced = useReducedMotion();
+  const placements = ['md:col-span-4 md:mt-4', 'md:col-span-4 md:mt-24 md:pl-6', 'md:col-span-4 md:mt-10 md:pr-8'];
   const [active, setActive] = useState<string | null>(null);
 
   return (
@@ -34,21 +37,23 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
         <LinkButton textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
       </div>
       <BasicText className="mt-5 max-w-3xl" contentEn={data.textEn} contentFr={data.textFr} />
-      <div className="mt-8 grid gap-8 md:grid-cols-5 md:gap-10">
+      <div className="mt-8 grid items-start gap-8 md:grid-cols-12 md:gap-8">
         {projects.slice(0, 3).map((item, index) => (
-          <Link key={item._id} href={`/projects/${item.slug.current}`} onMouseEnter={() => setActive(item._id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item._id)} onBlur={() => setActive(null)} className={`group block ${index === 0 ? 'md:col-span-3 md:row-span-2' : 'md:col-span-2'} ${index === 1 ? 'md:mt-12' : ''}`}>
+          <motion.div key={item._id} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : index * 0.12 }} className={placements[index]}>
+          <Link href={`/projects/${item.slug.current}`} onMouseEnter={() => setActive(item._id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item._id)} onBlur={() => setActive(null)} className="group block">
             {item.mainImage?.asset && (
-              <div className={`relative overflow-hidden bg-primary/5 ${index === 0 ? 'aspect-[4/5]' : 'aspect-video'}`}>
-                <Image src={urlForImage(item.mainImage.asset).width(1200).url()} alt={item.mainImage.alt || item.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-125" />
+              <div className="relative aspect-square overflow-hidden bg-primary/5">
+                <Image src={urlForImage(item.mainImage.asset).width(1200).url()} alt={item.mainImage.alt || item.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-125" />
                 <EditorialHover active={active === item._id} title={fr ? item.title : item.titleEn} />
               </div>
             )}
             <div className="mt-3 flex flex-wrap gap-2 text-xs uppercase tracking-wider text-primary">
               {item.subjects?.slice(0, 2).map(subject => <span key={subject._id}>{fr ? subject.titleFr : subject.titleEn}</span>)}
             </div>
-            <h2 className={`mt-2 font-francoisOne leading-tight text-primary ${index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{fr ? item.title : item.titleEn} <span aria-hidden="true">↗</span></h2>
+            <h2 className="mt-2 font-francoisOne text-2xl leading-tight text-primary">{fr ? item.title : item.titleEn} <span aria-hidden="true">↗</span></h2>
             {index === 0 && <p className="mt-2 line-clamp-3 font-josefin text-textColor">{fr ? item.descriptionFR : item.descriptionEN}</p>}
           </Link>
+          </motion.div>
         ))}
       </div>
       <div className="mt-10 border-t border-primary/30 pt-6">
