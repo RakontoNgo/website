@@ -23,34 +23,36 @@ function OffersFilter({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const buttonsArray = [
     {
-      buttonNameFr: `Offres(${futurOffersLength})`,
-      buttonNameEn: `Offers(${futurOffersLength})`,
+      buttonNameFr: `À venir (${futurOffersLength})`,
+      buttonNameEn: `Upcoming (${futurOffersLength})`,
       buttonValue: 'futurOffers',
     },
     {
-      buttonNameFr: `Offres Passées(${pastOffersLength})`,
-      buttonNameEn: `Past Offers(${pastOffersLength})`,
+      buttonNameFr: `Passées (${pastOffersLength})`,
+      buttonNameEn: `Past (${pastOffersLength})`,
       buttonValue: 'pastOffers',
     },
     {
-      buttonNameFr: `Toutes(${offersLength})`,
-      buttonNameEn: `All(${offersLength})`,
+      buttonNameFr: `Toutes (${offersLength})`,
+      buttonNameEn: `All (${offersLength})`,
       buttonValue: 'All',
     },
     {
-      buttonNameFr: `Offre Artistique(${artisticGrantLenght})`,
-      buttonNameEn: `Artistic Offers(${artisticGrantLenght})`,
+      buttonNameFr: `Résidences artistiques (${artisticGrantLenght})`,
+      buttonNameEn: `Artistic calls (${artisticGrantLenght})`,
       buttonValue: 'Artistic Offers',
     },
   ];
   return (
-    <div className="bg-background lg:bg-transparent justify-start lg:justify-end flex flex-wrap  pb-2 z-10 text-primary  fixed  px-4  md:px-10  right-0 w-full">
+    <div className="flex flex-wrap gap-2 mb-8 text-primary">
       {buttonsArray.map((item) => (
         <button
           key={item.buttonValue}
-          className={` ${
-            offersFilter === item.buttonValue && `font-bold`
-          } border-b mr-5 mt-2 border-primary text-sm lg:text-base`}
+          className={`rounded-full border border-primary px-4 py-2 font-josefin text-sm transition-colors ${
+            offersFilter === item.buttonValue
+              ? 'bg-primary text-background'
+              : 'bg-background text-primary hover:bg-primary/10'
+          }`}
           onClick={() => setOffersFilter(item.buttonValue)}
           type="button"
         >
