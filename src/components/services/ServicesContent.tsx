@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
 const offers = [
@@ -54,6 +55,7 @@ export default function ServicesContent({
 }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const reduceMotion = useReducedMotion();
   const visibleOffers: EditableService[] = services.length > 0
     ? services
     : offers.map((offer, index) => ({
@@ -66,17 +68,34 @@ export default function ServicesContent({
     <main className="w-full px-4 md:px-6 pt-28 pb-20">
       <div className="w-full max-w-[1600px] mx-auto">
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
-        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6">
+        <motion.h1
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6"
+        >
           Services & Expertise
-        </h1>
-        <p className="font-josefin text-lg md:text-xl max-w-3xl mb-8">
+        </motion.h1>
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="font-josefin text-lg md:text-xl max-w-3xl mb-8"
+        >
           {fr
             ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
-        </p>
+        </motion.p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {visibleOffers.map((offer, index) => (
-            <section key={offer.id} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
+            <motion.section
+              key={offer.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: reduceMotion ? 0 : (index % 2) * 0.12, ease: "easeOut" }}
+              className="group border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px] transition-colors duration-300 hover:bg-primary/5"
+            >
               {offer.image && (
                 <div className="relative w-full h-44 sm:h-auto sm:w-[38%] sm:shrink-0">
                   <Image
@@ -84,7 +103,7 @@ export default function ServicesContent({
                     alt={offer.image.alt}
                     fill
                     sizes="(min-width: 768px) 20vw, (min-width: 640px) 38vw, 100vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                   />
                 </div>
               )}
@@ -98,11 +117,11 @@ export default function ServicesContent({
               <p className="font-josefin text-sm lg:text-base leading-relaxed mb-5">
                 {fr ? offer.textFr : offer.textEn}
               </p>
-              <Link href="/contact" className="inline-block mt-auto font-josefin text-sm uppercase underline underline-offset-4 text-primary hover:opacity-70">
+              <Link href="/contact" className="inline-block mt-auto font-josefin text-sm uppercase underline underline-offset-4 text-primary transition-opacity hover:opacity-70">
                 {fr ? 'Parlons de votre projet' : 'Discuss your project'}
               </Link>
               </div>
-            </section>
+            </motion.section>
           ))}
         </div>
       </div>
