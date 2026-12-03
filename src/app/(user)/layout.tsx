@@ -1,7 +1,7 @@
 import React, { cache } from 'react';
 import './globals.css';
 import type { Metadata } from 'next';
-import { Josefin_Sans, Francois_One } from 'next/font/google';
+import { Josefin_Sans, Francois_One, Fraunces, Space_Grotesk, Syne, Manrope } from 'next/font/google';
 import NavBar from '@/components/navigation/NavBar';
 import ReduxProvider from '@/store/ReduxProvider';
 import {
@@ -11,6 +11,7 @@ import {
   getContactInfos,
 } from '@/lib/queries';
 import Footer from '@/components/global/Footer';
+import TypographyPreview from '@/components/global/TypographyPreview';
 
 import { Analytics } from '@vercel/analytics/react';
 import { INavLinks } from '../../../types';
@@ -27,6 +28,11 @@ const francoisOne = Francois_One({
   subsets: ['latin'],
   variable: '--font-francois_one',
 });
+
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--preview-fraunces' });
+const space = Space_Grotesk({ subsets: ['latin'], variable: '--preview-space' });
+const syne = Syne({ subsets: ['latin'], variable: '--preview-syne' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--preview-manrope' });
 
 export const metadata: Metadata = {
   title: 'Rakonto',
@@ -83,7 +89,7 @@ export default async function RootLayout({
   return (
     <html className="bg-background" lang="en">
       <body
-        className={`${josefin.variable} ${francoisOne.variable}  flex flex-col items-center justify-center  text-textColor`}
+        className={`${josefin.variable} ${francoisOne.variable} ${fraunces.variable} ${space.variable} ${syne.variable} ${manrope.variable} flex flex-col items-center justify-center  text-textColor`}
       >
         <ReduxProvider>
           <NavBar
@@ -92,6 +98,7 @@ export default async function RootLayout({
             socialMedia={socialMedia}
           />
           {children}
+          <TypographyPreview />
           <Footer contactInfos={contactInfos[0]} socialMedia={socialMedia} />
         </ReduxProvider>
         <Analytics />
