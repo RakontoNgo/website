@@ -125,8 +125,8 @@ export default function ServicesContent({
   }));
 
   return (
-    <main className="w-full px-4 md:px-6 pt-28 pb-20">
-      <div className="w-full max-w-[1600px] mx-auto">
+    <main className="w-full px-5 md:px-10 xl:px-12 pt-28 pb-12 md:pb-20">
+      <div className="w-full max-w-content mx-auto">
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <motion.h1
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -146,7 +146,7 @@ export default function ServicesContent({
             ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
         </motion.p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {visibleOffers.map((offer, index) => (
             <motion.div
               key={offer.id}
@@ -185,7 +185,7 @@ export default function ServicesContent({
           ))}
         </div>
 
-        <div className="mt-24 space-y-24 md:space-y-36">
+        <div className="mt-16 md:mt-24 space-y-16 md:space-y-24">
           {details.map((detail, index) => (
             <motion.section
               key={detail.headlineEn}
@@ -194,7 +194,7 @@ export default function ServicesContent({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
               id={`service-${index + 1}`}
-              className="scroll-mt-24 grid gap-7 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
+              className="scroll-mt-24 grid gap-6 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
               <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-2' : ''}`}>
                 <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
@@ -248,7 +248,7 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-28 bg-primary/10 p-8 md:p-14"
+          className="mt-16 md:mt-24 bg-primary/10 p-6 md:p-12"
         >
           <p className="font-josefin uppercase tracking-widest text-primary mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
