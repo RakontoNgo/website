@@ -75,7 +75,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
   };
 
   return (
-    <SectionContainer className="w-full pt-16 pb-20">
+    <SectionContainer className="w-full pt-16 md:pt-20 pb-12 md:pb-20">
       <motion.header
         initial={reduceMotion ? false : { opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
@@ -139,7 +139,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
             : 'No opportunities in this category right now. Explore another category or check back soon!'}
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           {filteredOffers.map((item) => {
             const available = Math.max(0, item.PlacesAvailable - item.placesOccupied);
             const isPast = new Date(item.endDate).getTime() < Date.now();
