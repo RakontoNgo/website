@@ -1,11 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { Article, IHomeOurLastestArticlesSection } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
+import EditorialHover from '../animated/EditorialHover';
 import H1 from '../global/text/H1';
 import LinkButton from '../global/buttons/LinkButton';
 import DateFormat from '../global/DateFormat';
@@ -19,6 +20,7 @@ interface IProps {
 function LastestArticles({ data, articles }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const [active, setActive] = useState<string | null>(null);
   const [featured, ...others] = articles.slice(0, 4);
 
   return (
@@ -29,10 +31,11 @@ function LastestArticles({ data, articles }: IProps) {
       </div>
       {featured && (
         <div className="mt-8 grid gap-8 md:grid-cols-5 md:gap-12">
-          <Link href={`/articles/${featured.slug.current}`} className="group block md:col-span-3">
+          <Link href={`/articles/${featured.slug.current}`} onMouseEnter={() => setActive(featured._id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(featured._id)} onBlur={() => setActive(null)} className="group block md:col-span-3">
             {featured.mainImage?.asset && (
-              <div className="brand-editorial-photo relative aspect-[4/3] overflow-hidden">
-                <Image src={urlForImage(featured.mainImage.asset).width(1200).url()} alt={featured.mainImage.alt || featured.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={urlForImage(featured.mainImage.asset).width(1200).url()} alt={featured.mainImage.alt || featured.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-125" />
+                <EditorialHover active={active === featured._id} title={fr ? featured.title : featured.titleEn} />
               </div>
             )}
             <div className="mt-4 flex flex-wrap gap-3 font-josefin text-xs uppercase tracking-wider text-primary">
@@ -52,7 +55,7 @@ function LastestArticles({ data, articles }: IProps) {
                     <h2 className="mt-2 font-francoisOne text-xl leading-tight text-primary group-hover:underline md:text-2xl">{fr ? item.title : item.titleEn} ↗</h2>
                   </div>
                   {item.mainImage?.asset && (
-                    <div className="brand-editorial-photo relative aspect-square w-20 shrink-0 overflow-hidden md:w-24">
+                    <div className="relative aspect-square w-20 shrink-0 overflow-hidden md:w-24">
                       <Image src={urlForImage(item.mainImage.asset).width(300).url()} alt={item.mainImage.alt || item.title} fill sizes="96px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                     </div>
                   )}
