@@ -44,6 +44,8 @@ const details = [
     formatsFr: ['Stratégie de communication et de dissémination', 'Identification des publics et identité visuelle', 'Campagnes et contenus pour les réseaux sociaux', 'Photographie, vidéo et supports de valorisation'],
     noteEn: 'We can join your consortium from the application stage or contribute as an external service provider for a defined mission.',
     noteFr: 'Nous pouvons rejoindre votre consortium dès la candidature ou intervenir comme prestataire externe pour une mission définie.',
+    bodyEn: ["Good communication does more than announce activities. It gives a project a recognisable voice, makes its ideas accessible and helps people understand why its results matter. We connect the story behind an initiative with the communities it hopes to reach.","Our approach brings strategy and creation together. From defining audiences and messages to designing visuals and producing engaging content, we look for formats that partners can reuse long after a campaign ends."],
+    bodyFr: ["Une bonne communication ne se limite pas à annoncer des activités. Elle donne une voix reconnaissable à un projet, rend ses idées accessibles et permet de comprendre pourquoi ses résultats comptent. Nous relions l’histoire d’une initiative aux communautés qu’elle souhaite toucher.","Notre approche associe stratégie et création. De la définition des publics et des messages à la conception de visuels et de contenus engageants, nous privilégions des formats que les partenaires pourront réutiliser bien après la fin d’une campagne."],
     actionEn: 'Discuss your project',
     actionFr: 'Parlons de votre projet',
   },
@@ -56,6 +58,8 @@ const details = [
     formatsFr: ['Narration numérique et stratégies de communication', 'Photographie et vidéo pour les ONG', 'Réseaux sociaux et communication écologique', 'Récits de futurs et pédagogies créatives'],
     noteEn: 'Every programme is designed with you: in the Pau area, at your organisation or potentially online. Duration, methods and content are adapted to your needs. Erasmus+ funding may be an option for eligible organisations, but is not guaranteed.',
     noteFr: 'Chaque programme est conçu avec vous : dans la région de Pau, dans votre organisation ou éventuellement en ligne. Durée, méthodes et contenus sont adaptés à vos besoins. Un financement Erasmus+ peut être envisageable selon votre éligibilité, sans garantie.',
+    bodyEn: ["We believe people learn best when they can try things for themselves. Our training programmes combine practical exercises, peer exchange and creative experimentation, drawing on our experience in non-formal education, audiovisual creation and international cooperation.","Rather than offering a fixed catalogue, we begin by listening to your needs. We then co-design a programme with relevant tools, activities and time for reflection, so participants can apply what they learn in their own organisations."],
+    bodyFr: ["Nous pensons que l’on apprend mieux en expérimentant. Nos formations associent exercices pratiques, échanges entre pairs et création collective, en s’appuyant sur notre expérience en éducation non formelle, création audiovisuelle et coopération internationale.","Plutôt que de proposer un catalogue figé, nous commençons par écouter vos besoins. Nous construisons ensuite avec vous un programme mêlant outils, activités et temps de réflexion, pour que les participant·es puissent réinvestir leurs apprentissages dans leurs organisations."],
     actionEn: 'Request a tailor-made training',
     actionFr: 'Demander une formation sur mesure',
   },
@@ -68,6 +72,8 @@ const details = [
     formatsFr: ['Conférence ou intervention (60 à 90 minutes)', 'Atelier participatif (3 heures à 1 journée)', 'Laboratoire créatif (2 à 3 jours ou plus)'],
     noteEn: 'We explore how cinema and popular culture shape dominant visions of the future, then create space to imagine alternatives together.',
     noteFr: 'Nous explorons comment le cinéma et la culture populaire façonnent les imaginaires dominants, puis ouvrons des espaces pour inventer ensemble d’autres récits.',
+    bodyEn: ["The future is often represented through stories of crisis, collapse or technological miracles. These images influence what we believe is possible. Our workshops invite people to question dominant narratives and imagine more diverse, just and desirable futures.","We use cinema, visual culture, conversation and collective artistic exercises to open new perspectives. Participants may explore familiar fictional worlds, invent alternative societies or create their own images and stories. The aim is not to predict tomorrow, but to expand what we can imagine and do today."],
+    bodyFr: ["Le futur est souvent représenté à travers des récits de crise, d’effondrement ou de miracles technologiques. Ces images influencent ce que nous croyons possible. Nos ateliers invitent à interroger les récits dominants et à imaginer des futurs plus divers, plus justes et plus désirables.","Nous utilisons le cinéma, la culture visuelle, la discussion et la création collective pour ouvrir de nouvelles perspectives. Les participant·es peuvent explorer des univers de fiction, inventer d’autres sociétés ou créer leurs propres images et histoires. L’objectif n’est pas de prédire demain, mais d’élargir ce que nous pouvons imaginer et faire aujourd’hui."],
     actionEn: 'Bring this workshop to your event',
     actionFr: 'Inviter cet atelier à votre événement',
   },
@@ -80,6 +86,8 @@ const details = [
     formatsFr: ['Photographie événementielle et documentation visuelle', 'Aftermovies et formats courts pour les réseaux sociaux', 'Entretiens et mini-documentaires'],
     noteEn: 'Our documentary approach is ethical, collaborative and centred on the people whose stories we share.',
     noteFr: 'Notre approche documentaire est éthique, collaborative et centrée sur les personnes dont nous partageons les histoires.',
+    bodyEn: ["A photograph or a film can tell much more than the highlights of an event. It can capture relationships, gestures and unexpected moments that give meaning to a collective experience. We work with organisations to find the stories that deserve attention and the visual language that best serves them.","Whether documenting a festival, following a project or creating a short film, we pay attention to context, consent and the people represented. Our images are intended to keep stories circulating, share learning and make initiatives visible beyond the moment in which they happen."],
+    bodyFr: ["Une photographie ou un film peut raconter bien plus que les temps forts d’un événement. Il peut saisir les relations, les gestes et les moments inattendus qui donnent du sens à une expérience collective. Nous cherchons avec les organisations les histoires qui méritent d’être racontées et le langage visuel qui leur correspond.","Qu’il s’agisse de documenter un festival, de suivre un projet ou de réaliser un court métrage, nous accordons une attention particulière au contexte, au consentement et aux personnes représentées. Nos images sont pensées pour faire circuler les récits, partager les apprentissages et prolonger la visibilité des initiatives."],
     actionEn: 'Tell us about your project',
     actionFr: 'Racontez-nous votre projet',
   },
@@ -208,6 +216,11 @@ export default function ServicesContent({
               </div>
               <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-1' : ''}`}>
                 <p className="leading-relaxed mb-5">{fr ? detail.audienceFr : detail.audienceEn}</p>
+                <div className="space-y-5 mb-8">
+                  {(fr ? detail.bodyFr : detail.bodyEn).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
                 <h3 className="font-francoisOne text-xl text-primary mb-4">{fr ? 'Ce que nous proposons' : 'What we offer'}</h3>
                 <ul className="space-y-3 mb-8">
                   {(fr ? detail.formatsFr : detail.formatsEn).map((format) => (
