@@ -174,6 +174,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                     <HoverFadeEffect
                       compact
                       flushCorners
+                      spacedStart
                       containImage
                       link={`/offers/${item.slug.current}`}
                       itemId={item._id}
