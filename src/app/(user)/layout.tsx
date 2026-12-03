@@ -3,7 +3,6 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Josefin_Sans, Francois_One } from 'next/font/google';
 import NavBar from '@/components/navigation/NavBar';
-import { INavLinks } from '../../../types';
 import ReduxProvider from '@/store/ReduxProvider';
 import {
   getAllDesktopNavigationLinks,
@@ -14,6 +13,7 @@ import {
 import Footer from '@/components/global/Footer';
 
 import { Analytics } from '@vercel/analytics/react';
+import { INavLinks } from '../../../types';
 import client from '../../../sanity/lib/client';
 
 const josefin = Josefin_Sans({
