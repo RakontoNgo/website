@@ -12,6 +12,7 @@ interface IProps {
   altImage: string;
   className?: string;
   link: string;
+  compact?: boolean;
 }
 
 function HoverFadeEffect({
@@ -21,6 +22,7 @@ function HoverFadeEffect({
   altImage,
   link,
   className,
+  compact = false,
 }: IProps) {
   const [isMouseEnter, setIsMouseEnter] = useState<{
     id: string | null;
@@ -65,19 +67,19 @@ function HoverFadeEffect({
             isMouseEnter && itemId === isMouseEnter.id
               ? {
                   rotate: [90, 90, 0, 0],
-                  width: ['50%', '50%', '50%', '100%'],
-                  height: ['50%', '50%', '50%', '100%'],
+                  width: compact ? ['108px', '108px', '108px', 'calc(100% - 24px)'] : ['50%', '50%', '50%', '100%'],
+                  height: compact ? ['108px', '108px', '108px', 'calc(100% - 24px)'] : ['50%', '50%', '50%', '100%'],
                   opacity: [0, 1, 1, 1],
                 }
               : {
                   rotate: [0, 0, 0, 90, 90],
-                  width: ['100%', '100%', '50%', '50%', '50%'],
-                  height: ['100%', '100%', '50%', '50%', '50%'],
+                  width: compact ? ['calc(100% - 24px)', 'calc(100% - 24px)', '108px', '108px', '108px'] : ['100%', '100%', '50%', '50%', '50%'],
+                  height: compact ? ['calc(100% - 24px)', 'calc(100% - 24px)', '108px', '108px', '108px'] : ['100%', '100%', '50%', '50%', '50%'],
                   opacity: [1, 1, 1, 0],
                 }
           }
           transition={{ duration: 1 }}
-          className="h-[50%] w-[50%] flex  items-center text-center justify-center absolute z-10  p-10"
+          className={`flex items-center text-center justify-center absolute z-10 ${compact ? 'p-4' : 'h-[50%] w-[50%] p-10'}`}
         >
           <motion.div
             initial={isMouseEnter.shouldAnimate}
@@ -98,8 +100,8 @@ function HoverFadeEffect({
           <Image
             src="/patternTL3.svg"
             alt=""
-            height={60}
-            width={60}
+            height={compact ? 34 : 60}
+            width={compact ? 34 : 60}
             className="absolute top-0 left-0"
           />
           <Image
