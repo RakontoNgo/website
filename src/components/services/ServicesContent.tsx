@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import HoverFadeEffect from '../animated/HoverFadeEffect';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import HoverFadeEffect from '../animated/HoverFadeEffect';
 
 const offers = [
   {
