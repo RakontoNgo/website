@@ -20,7 +20,7 @@ function LastestArticles({ data, articles }: IProps) {
   const inView = useInView(ref, { once: true, margin: '0px 100px -50px 0px' });
 
   return (
-    <SectionContainer className="py-12 md:py-20 bg-secondary/20">
+    <SectionContainer className="py-12 md:py-20 bg-apple-light/50">
       <div ref={ref}>
         {inView && (
           <SlideUp duration={1.2} className="flex items-end justify-between">
