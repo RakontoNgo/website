@@ -14,7 +14,6 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
 
   return (
     <SectionContainer
-      bgImage="/backgroundHome/backgroundOffers.webp"
       className="bg-background brand-offers-photo"
     >
       <div ref={ref} className="flex flex-col items-center py-16 md:py-24">
