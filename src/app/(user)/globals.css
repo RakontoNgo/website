@@ -160,3 +160,54 @@ body[data-typography='contemporary'] .font-francoisOne {
     @apply cursor-not-allowed opacity-50;
   }
 }
+
+
+/* Brand-guideline exploration: existing Lens corner artwork, not a new logo. */
+.brand-lens-texture {
+  position: relative;
+  isolation: isolate;
+}
+.brand-lens-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #91c98c;
+  mask-image: url('/patternTL.svg');
+  mask-size: 48px 48px;
+  mask-repeat: repeat;
+  opacity: .08;
+}
+.brand-sun-frame,
+.brand-earth-frame {
+  position: relative;
+  isolation: isolate;
+}
+.brand-sun-frame::before,
+.brand-sun-frame::after,
+.brand-earth-frame::after {
+  content: '';
+  position: absolute;
+  width: clamp(28px, 5vw, 70px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #dd6d48;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.brand-sun-frame::before {
+  top: 16px;
+  left: 16px;
+  mask-image: url('/patternTL2.svg');
+}
+.brand-sun-frame::after,
+.brand-earth-frame::after {
+  bottom: 16px;
+  right: 16px;
+  mask-image: url('/patternBR2.svg');
+}
+.brand-earth-frame::after {
+  background-color: #184f39;
+}
