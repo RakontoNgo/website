@@ -95,27 +95,27 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
             if (isPast) actionLabel = fr ? 'Découvrir' : 'Explore';
             else if (available === 0) actionLabel = fr ? 'Voir les détails' : 'View details';
             const imageSrc = item.mainImage?.asset
-              ? urlForImage(item.mainImage.asset).width(1000).height(650).fit('crop').url()
+              ? urlForImage(item.mainImage.asset).width(700).fit('max').url()
               : null;
 
             return (
               <article
                 key={item._id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-background transition-shadow duration-300 hover:shadow-lg"
+                className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-primary/40 bg-background transition-shadow duration-300 hover:shadow-lg"
               >
                 {imageSrc && (
-                  <div className="relative w-full aspect-[16/10] overflow-hidden">
+                  <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[260px] overflow-hidden bg-primary/5">
                     <Image
                       src={imageSrc}
                       alt={item.mainImage.alt || (fr ? item.title : item.titleEn)}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 38vw, 20vw"
+                      className="object-contain p-2 transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
                     />
                   </div>
                 )}
-                <div className="flex flex-1 flex-col p-5 md:p-7">
-                  <h2 className="font-francoisOne text-primary text-2xl md:text-3xl leading-tight mb-4">
+                <div className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
+                  <h2 className="font-francoisOne text-primary text-xl md:text-2xl leading-tight mb-3">
                     {fr ? item.title : item.titleEn}
                   </h2>
                   <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 font-josefin text-sm text-primary">
@@ -127,7 +127,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                       </span>
                     )}
                   </div>
-                  <p className="font-josefin text-base leading-relaxed mb-6 flex-1">
+                  <p className="font-josefin text-sm md:text-base leading-relaxed mb-5 flex-1">
                     {fr ? item.descriptionFR : item.descriptionEN}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
