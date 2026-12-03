@@ -60,7 +60,7 @@ function ProjectsList({
     <SectionContainer className="w-full pt-16 md:pt-20 pb-12 md:pb-20 font-josefin">
       <header className="mb-10">
         <p className="uppercase tracking-widest text-primary mb-4">Rakonto</p>
-        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
+        <h1 className="font-francoisOne uppercase text-4xl md:text-5xl xl:text-6xl leading-[1.08] text-primary mb-5">
           {selectedLanguage === 'Fr' ? 'Projets' : 'Projects'}
         </h1>
         <p className="text-lg md:text-xl max-w-3xl">
