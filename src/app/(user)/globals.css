@@ -173,10 +173,9 @@ body[data-typography='contemporary'] .font-francoisOne {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #91c98c;
-  mask-image: url('/patternTL.svg');
-  mask-size: 48px 48px;
-  mask-repeat: repeat;
+  background-image: url('/brand/pattern-apple-tile.svg');
+  background-size: 178px 237px;
+  background-repeat: repeat;
   opacity: .08;
 }
 .brand-sun-frame,
