@@ -32,45 +32,64 @@ function ProjectsList({
 
   useEffect(() => {
     handleAnimate(setIsAnimate);
-    let filteredData = projects;
-    if (categorySelected) {
-      filteredData = projects.filter(
-        (item) =>
-          item.categories?.some(
-            (category) => category.titleFr === categorySelected
-          )
-      );
-    }
-
-    if (yearSelected) {
-      filteredData = projects.filter(
-        (item) => item.projectYear.year === yearSelected
-      );
-    }
-
-    if (projectSelectedSuject) {
-      filteredData = projects.filter(
-        (item) =>
-          item.subjects?.some(
-            (subject) => subject.titleFr === projectSelectedSuject
-          )
-      );
-    }
-
+    // The filters must intersect, rather than each replacing the previous result.
+    const filteredData = projects.filter((item) => {
+      if (categorySelected && !item.categories?.some(
+        (category) => category.titleFr === categorySelected
+      )) return false;
+      if (yearSelected && item.projectYear?.year !== yearSelected) return false;
+      if (projectSelectedSuject && !item.subjects?.some(
+        (subject) => subject.titleFr === projectSelectedSuject
+      )) return false;
+      return true;
+    });
     setProjectList(filteredData);
+  }, [categorySelected, projectSelectedSuject, yearSelected, projects]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categorySelected, projectSelectedSuject, yearSelected]);
-
+  const [period, setPeriod] = useState('all');
   const filteredData = projectsList.filter((item) => {
-    if (selectedLanguage === 'Fr') {
-      return item.title.toLowerCase().includes(searchTerm.toLowerCase());
-    }
-    return item.titleEn.toLowerCase().includes(searchTerm.toLowerCase());
+    const title = selectedLanguage === 'Fr' ? item.title : item.titleEn;
+    if (!(title || '').toLowerCase().includes(searchTerm.trim().toLowerCase())) return false;
+    if (period === 'all') return true;
+    const end = item.endDate ? new Date(item.endDate).getTime() : NaN;
+    if (Number.isNaN(end)) return false;
+    return period === 'ongoing' ? end >= Date.now() : end < Date.now();
   });
 
   return (
-    <SectionContainer className="w-full pt-20 font-josefin">
+    <SectionContainer className="w-full pt-16 pb-20 font-josefin">
+      <header className="mb-10">
+        <p className="uppercase tracking-widest text-primary mb-4">Rakonto</p>
+        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
+          {selectedLanguage === 'Fr' ? 'Projets' : 'Projects'}
+        </h1>
+        <p className="text-lg md:text-xl max-w-3xl">
+          {selectedLanguage === 'Fr'
+            ? 'Découvrez les projets artistiques, éducatifs et collectifs que nous développons avec nos partenaires.'
+            : 'Explore the artistic, educational and collective projects we develop with our partners.'}
+        </p>
+      </header>
+      <div className="flex flex-wrap gap-2 mb-8">
+        {[
+          { value: 'all', fr: 'Tous les projets', en: 'All projects' },
+          { value: 'ongoing', fr: 'En cours', en: 'Ongoing' },
+          { value: 'completed', fr: 'Terminés', en: 'Completed' },
+        ].map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={period === option.value}
+            onClick={() => setPeriod(option.value)}
+            className={`rounded-full border border-primary px-4 py-2 text-sm transition-colors ${
+              period === option.value
+                ? 'bg-primary text-background'
+                : 'text-primary hover:bg-primary/10'
+            }`}
+          >
+            {selectedLanguage === 'Fr' ? option.fr : option.en}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-col lg:flex-row">
         <SideBar
           setIsAnimate={setIsAnimate}
@@ -87,7 +106,7 @@ function ProjectsList({
         {isAnimate && (
           <div className="w-full animate-fadeIn lg:w-10/12 ">
             {filteredData.length === 0 ? (
-              <p className="mt-5 text-xl">Sorry, no articles found...</p>
+              <p className="mt-5 text-xl">{selectedLanguage === 'Fr' ? 'Aucun projet ne correspond à ces filtres.' : 'No projects match these filters.'}</p>
             ) : (
               <ul className=" grid grid-cols-1 md:grid-cols-2 items-start gap-10 mt-5 mb-10">
                 {filteredData.map((item) => (
