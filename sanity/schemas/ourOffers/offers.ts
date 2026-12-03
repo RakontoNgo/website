@@ -34,6 +34,38 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'opportunityType',
+      title: 'Opportunity type / Type d’opportunité',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Youth exchange / Échange de jeunes', value: 'youth-exchange' },
+          { title: 'Training course / Formation', value: 'training' },
+          { title: 'ESC volunteering / Volontariat CES', value: 'esc' },
+          { title: 'Artist residency / Résidence artistique', value: 'residency' },
+          { title: 'Open call / Appel à candidatures', value: 'open-call' },
+          { title: 'Other / Autre', value: 'other' },
+        ],
+        layout: 'dropdown',
+      },
+      description: 'Optional for existing offers. Select a category when editing or creating an opportunity.',
+    }),
+    defineField({
+      name: 'fundingType',
+      title: 'Funding / Financement',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Erasmus+ funded / Financé par Erasmus+', value: 'erasmus' },
+          { title: 'ESC funded / Financé par le CES', value: 'esc-funded' },
+          { title: 'Free / Gratuit', value: 'free' },
+          { title: 'Paid / Payant', value: 'paid' },
+          { title: 'Other / Autre', value: 'other' },
+        ],
+      },
+      description: 'Optional. Do not assume all costs are covered by a funded programme.',
+    }),
+    defineField({
       name: 'isArtisticGrant',
       title: 'Artistic Grant',
       type: 'boolean',
