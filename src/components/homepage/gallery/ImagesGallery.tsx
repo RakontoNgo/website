@@ -29,7 +29,7 @@ function ImagesGallery({ data }: IProps) {
         <ModalGallery gallery={data.gallery} setIsModal={setIsModal} isModal={isModal} isAnimated={isAnimated} />
       )}
       <section aria-label={fr ? 'Galerie photographique' : 'Photo gallery'} className="my-12 w-full px-5 md:my-20 md:px-10 xl:px-12">
-        <div className="mx-auto grid max-w-content grid-cols-3 gap-1 md:grid-cols-5 md:gap-2 xl:grid-cols-6" onMouseLeave={() => setActive(null)}>
+        <div className="mx-auto grid max-w-content grid-cols-3 gap-3 md:grid-cols-5 md:gap-6 xl:grid-cols-6 xl:gap-8" onMouseLeave={() => setActive(null)}>
           {data.gallery.map(item => (
             <button
               type="button"
