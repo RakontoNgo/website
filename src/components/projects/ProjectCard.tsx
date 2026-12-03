@@ -1,10 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import HoverFadeEffect from '../animated/HoverFadeEffect';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import HoverFadeEffect from '../animated/HoverFadeEffect';
 import { IProject } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
 
