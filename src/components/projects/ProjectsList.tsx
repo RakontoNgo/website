@@ -57,7 +57,7 @@ function ProjectsList({
   });
 
   return (
-    <SectionContainer className="w-full pt-16 pb-20 font-josefin">
+    <SectionContainer className="w-full pt-16 md:pt-20 pb-12 md:pb-20 font-josefin">
       <header className="mb-10">
         <p className="uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
@@ -108,7 +108,7 @@ function ProjectsList({
             {filteredData.length === 0 ? (
               <p className="mt-5 text-xl">{selectedLanguage === 'Fr' ? 'Aucun projet ne correspond à ces filtres.' : 'No projects match these filters.'}</p>
             ) : (
-              <ul className=" grid grid-cols-1 md:grid-cols-2 items-start gap-10 mt-5 mb-10">
+              <ul className=" grid grid-cols-1 md:grid-cols-2 items-start gap-6 md:gap-8 mt-6 mb-10">
                 {filteredData.map((item) => (
                   <li key={item._id} className="w-full">
                     <ProjectCard item={item} />
