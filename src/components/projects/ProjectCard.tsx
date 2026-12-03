@@ -26,6 +26,7 @@ function ProjectCard({ item }: { item: IProject }) {
       {imageSrc && (
         <div className="relative h-52 md:h-60 w-full overflow-hidden bg-primary/5">
           <HoverFadeEffect
+            compact
             link={`/projects/${item.slug.current}`}
             itemId={item._id}
             backgroundImage={imageSrc}
