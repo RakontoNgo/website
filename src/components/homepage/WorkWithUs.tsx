@@ -46,7 +46,7 @@ export default function WorkWithUs() {
   ];
 
   return (
-    <SectionContainer className="py-12 md:py-20">
+    <SectionContainer className="py-12 md:py-20 bg-primary">
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -54,10 +54,10 @@ export default function WorkWithUs() {
         transition={{ duration: 0.65, ease: 'easeOut' }}
         className="mb-6 md:mb-10"
       >
-        <p className="font-josefin uppercase tracking-widest text-primary mb-3">
+        <p className="font-josefin uppercase tracking-widest text-background mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
         </p>
-        <h2 className="font-francoisOne uppercase text-3xl md:text-4xl leading-tight text-primary">
+        <h2 className="font-francoisOne uppercase text-3xl md:text-4xl leading-tight text-background">
           {fr ? 'Comment participer ?' : 'How to get involved'}
         </h2>
       </motion.div>
@@ -74,7 +74,7 @@ export default function WorkWithUs() {
             >
               <Link
                 href={path.href}
-                className="group flex h-full min-h-[205px] flex-col justify-between rounded-xl bg-primary/10 p-5 md:p-6 text-primary transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg hover:bg-primary hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group flex h-full min-h-[205px] flex-col justify-between border border-background/50 bg-background p-5 md:p-6 text-primary transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg hover:bg-tertiary hover:text-[#174536] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
               >
                 <span className="font-josefin text-sm opacity-70">{path.number}</span>
                 <div className="mt-6">
