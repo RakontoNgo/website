@@ -26,10 +26,10 @@ function Presentation({ data }: IProps) {
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
         {fr ? 'Notre démarche' : 'Our approach'}
       </p>
-      <h2 className="max-w-5xl font-francoisOne text-4xl uppercase leading-[1.08] text-primary md:text-5xl xl:text-6xl">
-        {fr ? "L’avenir n’est pas quelque chose que" : 'The future is not something'}
-        {' '}
-        <span className="box-decoration-clone bg-tertiary px-1">{fr ? "l’on attend." : 'we wait for.'}</span>
+      <h2 className="max-w-6xl font-francoisOne text-4xl uppercase leading-[1.12] text-primary md:text-6xl xl:text-7xl">
+        <span className="block">{fr ? "L’avenir n’est pas" : 'The future is not'}</span>
+        <span className="block">{fr ? 'quelque chose que' : 'something'}</span>
+        <span className="block"><span className="brand-free-highlight box-decoration-clone px-1">{fr ? "l’on attend." : 'we wait for.'}</span></span>
       </h2>
       <p className="mt-6 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
         {fr ? data.textFr : data.textEn}
