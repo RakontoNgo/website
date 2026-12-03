@@ -39,6 +39,9 @@ function ContactForm() {
   const fieldClass = 'mt-2 w-full border border-primary/40 bg-transparent px-4 py-3 font-josefin text-base outline-none transition-colors focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/30';
   const labelClass = 'block font-josefin text-base font-medium';
   const selectedCategory = categories.find((item) => item.value === category) || categories[0];
+  const submitLabel = status === 'sending'
+    ? (fr ? 'Envoi en cours…' : 'Sending…')
+    : (fr ? 'Envoyer ma demande →' : 'Send enquiry →');
 
   const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -110,8 +113,8 @@ function ContactForm() {
             </div>
           </div>
           {category === 'training' && (
-            <fieldset className="space-y-5 bg-primary/5 p-5 md:p-7">
-              <legend className="font-francoisOne text-xl text-primary px-1">{fr ? 'Imaginons votre formation' : 'Let’s shape your training'}</legend>
+            <div className="space-y-5 bg-primary/5 p-5 md:p-7">
+              <h3 className="font-francoisOne text-xl text-primary px-1">{fr ? 'Imaginons votre formation' : 'Let’s shape your training'}</h3>
               <p className="font-josefin">{fr ? 'Pas besoin d’avoir déjà un programme précis : quelques indications suffisent pour commencer.' : 'You do not need a fully defined programme. A few details are enough to start the conversation.'}</p>
               <div>
                 <label htmlFor="training-needs" className={labelClass}>{fr ? 'Thèmes et compétences à développer' : 'Topics and skills you would like to develop'}</label>
@@ -131,7 +134,7 @@ function ContactForm() {
                 <label htmlFor="training-location" className={labelClass}>{fr ? 'Lieu ou format souhaité' : 'Preferred location or format'}</label>
                 <input id="training-location" value={location} onChange={(event) => setLocation(event.target.value)} placeholder={fr ? 'À Pau, dans votre organisation, en ligne…' : 'In Pau, at your organisation, online…'} className={fieldClass} />
               </div>
-            </fieldset>
+            </div>
           )}
           <div>
             <label htmlFor="contact-message" className={labelClass}>{fr ? 'Parlez-nous de votre projet' : 'Tell us about your project'} *</label>
@@ -149,7 +152,7 @@ function ContactForm() {
             </p>
           )}
           <button type="submit" disabled={status === 'sending'} className="w-full bg-primary px-6 py-4 font-josefin font-bold text-background transition-opacity hover:opacity-85 disabled:opacity-50">
-            {status === 'sending' ? (fr ? 'Envoi en cours…' : 'Sending…') : (fr ? 'Envoyer ma demande →' : 'Send enquiry →')}
+            {submitLabel}
           </button>
         </form>
       )}
