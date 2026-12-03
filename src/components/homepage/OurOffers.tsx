@@ -14,8 +14,7 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
 
   return (
     <SectionContainer
-      bgImage="/backgroundHome/backgroundOffers.webp"
-      className=""
+      className="bg-tertiary"
     >
       <div ref={ref} className="flex flex-col items-center py-20 md:py-32">
         {inView && (
@@ -24,13 +23,14 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
               contentEn={data.titleEn}
               contentFr={data.titleFr}
               className="py-5"
+              textColor="text-[#174536]"
             />
           </SlideUp>
         )}
         {inView && (
           <SlideUp duration={1.5}>
             <LinkButton
-              className="w-full  lg:w-[350px] mt-10 text-center"
+              className="w-full lg:w-[350px] mt-6 text-center hover:!text-[#174536]"
               textEn={data.callToAction.nameEn}
               textFr={data.callToAction.nameFr}
               link={data.callToAction.link}
