@@ -106,3 +106,23 @@
     color: var(--color-fifth);
   }
 }
+
+
+/* Experimental typography: existing components retain their layout and colors. */
+body[data-typography='editorial'] {
+  --font-josefin: var(--preview-space);
+  --font-francois_one: var(--preview-fraunces);
+}
+
+body[data-typography='contemporary'] {
+  --font-josefin: var(--preview-manrope);
+  --font-francois_one: var(--preview-syne);
+}
+
+body[data-typography='editorial'] .font-francoisOne {
+  font-weight: 600;
+}
+
+body[data-typography='contemporary'] .font-francoisOne {
+  font-weight: 700;
+}
