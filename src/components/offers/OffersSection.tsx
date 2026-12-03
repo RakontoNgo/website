@@ -1,23 +1,14 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable arrow-body-style */
-/* eslint-disable no-restricted-syntax */
-
 'use client';
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
-
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IOffer } from '../../../types';
 import SectionContainer from '../global/SectionContainer';
-
 import urlForImage from '../../../sanity/lib/image';
-import H2 from '../global/text/H2';
-import BasicText from '../global/text/BasicText';
-import LinkButton from '../global/buttons/LinkButton';
 import OffersFilter from './OffersFilter';
-import OffersIndicator from './OffersIndicator';
 
 interface IProps {
   offers: IOffer[];
@@ -26,93 +17,54 @@ interface IProps {
   artisticGrant: IOffer[];
 }
 
-function OffersSection({
-  offers,
-  futurOffers,
-  pastOffers,
-  artisticGrant,
-}: IProps) {
+function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
-  const [currentVisibleOfferId, setCurrentVisibleOfferId] = useState<
-    string | null
-  >(offers[0]._id);
+  const fr = selectedLanguage === 'Fr';
   const searchParams = useSearchParams();
-
   const [offersFilter, setOffersFilter] = useState('futurOffers');
-  const [offersArray, setOffersArray] = useState<IOffer[]>(offers);
 
   useEffect(() => {
-    const query = `${searchParams}`;
-
-    if (query === 'slug=artisticGrant') {
+    if (searchParams.get('slug') === 'artisticGrant') {
       setOffersFilter('Artistic Offers');
     }
-  }, []);
+  }, [searchParams]);
 
-  useEffect(() => {
-    if (offersFilter === 'pastOffers') {
-      setOffersArray(pastOffers);
-    } else if (offersFilter === 'futurOffers') {
-      setOffersArray(futurOffers);
-    } else if (offersFilter === 'Artistic Offers') {
-      setOffersArray(artisticGrant);
-    } else {
-      setOffersArray(offers);
-    }
-  }, [offersFilter]);
+  const visibleOffers =
+    offersFilter === 'pastOffers'
+      ? pastOffers
+      : offersFilter === 'futurOffers'
+      ? futurOffers
+      : offersFilter === 'Artistic Offers'
+      ? artisticGrant
+      : offers;
 
-  function isElementInViewport(el: HTMLElement | null) {
-    if (!el) return false;
-
-    const rect = el.getBoundingClientRect();
-
-    return (
-      rect.top >= 0 &&
-      rect.left >= 0 &&
-      rect.bottom <=
-        (window.innerHeight || document.documentElement.clientHeight) &&
-      rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-  }
-
-  const handleScroll = () => {
-    for (const item of offers) {
-      const element = document.getElementById(item._id);
-
-      if (element && isElementInViewport(element)) {
-        setCurrentVisibleOfferId(item._id);
-        break; // Sortir de la boucle dès qu'une offre est trouvée
-      }
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [offers]);
-
-  const ItemArrayPosition = (index: number) => {
-    if (index + 1 >= 10 && index + 1 <= 99) {
-      return `${index + 1} - `;
-    }
-    return `0${index + 1} - `;
+  const formatDate = (date?: string) => {
+    if (!date) return '';
+    const parsed = new Date(date);
+    return Number.isNaN(parsed.getTime())
+      ? ''
+      : new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(parsed);
   };
 
   return (
-    <SectionContainer className=" w-full  pt-16">
-      <div className="w-full mb-10">
+    <SectionContainer className="w-full pt-16 pb-20">
+      <header className="mb-10">
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
-          {selectedLanguage === 'Fr' ? 'Opportunités' : 'Opportunities'}
+          {fr ? 'Opportunités' : 'Opportunities'}
         </h1>
         <p className="font-josefin text-lg md:text-xl max-w-3xl leading-relaxed">
-          {selectedLanguage === 'Fr'
+          {fr
             ? 'Découvrez nos échanges internationaux, formations, résidences et autres occasions de créer et d’apprendre ensemble.'
             : 'Explore our international exchanges, training courses, residencies and other ways to create and learn together.'}
         </p>
-      </div>
+      </header>
+
       <OffersFilter
         offersFilter={offersFilter}
         setOffersFilter={setOffersFilter}
@@ -121,85 +73,79 @@ function OffersSection({
         offersLength={offers.length}
         artisticGrantLenght={artisticGrant.length}
       />
-      <OffersIndicator
-        offersArray={offersArray}
-        currentVisibleOfferId={currentVisibleOfferId}
-      />
-      {futurOffers.length === 0 && (
-        <p className="mt-20 lg:mt-5 font-josefin">
-          {selectedLanguage === 'Fr'
-            ? `Vous ne trouverez ci-dessous que les offres passées. De nouvelles offres seront bientôt disponibles....`
-            : 'Below you will find only past offers. New offers will be available soon....'}
-        </p>
-      )}
-      {offersArray.map((item, index) => (
-        <div
-          className="flex flex-col mb-10 lg:flex-row w-full min-h-[60vh] mt-10 lg:mt-5"
-          key={item._id}
-          id={item._id}
-        >
-          {' '}
-          <div className="lg:w-[45%]">
-            <Image
-              src={urlForImage(item.mainImage.asset).url()}
-              width={1200}
-              height={300}
-              alt={item.mainImage.alt ? item.mainImage.alt : 'unkown image'}
-            />
-          </div>
-          <div className="mt-10 lg:px-10 lg:w-[55%]">
-            <div className="flex items-center">
-              <H2
-                className="mr-2"
-                contentEn={ItemArrayPosition(index)}
-                contentFr={ItemArrayPosition(index)}
-              />
-              <H2
-                className="flex"
-                contentEn={item.titleEn}
-                contentFr={item.title}
-              />
-            </div>
-            <BasicText
-              className="mt-2"
-              contentEn={item.descriptionEN}
-              contentFr={item.descriptionFR}
-            />
-            <div className="mt-2 flex items-center text-quaternary">
-              <BasicText
-                contentEn={`${
-                  item.PlacesAvailable - item.placesOccupied === 0 ? '' : ''
-                }"Place Available"`}
-                contentFr="Place disponible"
-              />
-              <BasicText
-                className="ml-2"
-                contentEn={JSON.stringify(
-                  item.PlacesAvailable - item.placesOccupied
-                )}
-                contentFr={JSON.stringify(
-                  item.PlacesAvailable - item.placesOccupied
-                )}
-              />
-            </div>
 
-            <LinkButton
-              className="mt-10 lg:w-6/12"
-              textEn={`${
-                item.PlacesAvailable - item.placesOccupied === 0
-                  ? 'Registration closed'
-                  : 'Apply'
-              }`}
-              textFr={`${
-                item.PlacesAvailable - item.placesOccupied === 0
-                  ? `Les inscriptions sont closes`
-                  : 'Postuler'
-              }`}
-              link={`${`/offers/${item.slug.current}`}`}
-            />
-          </div>
+      {visibleOffers.length === 0 ? (
+        <div className="rounded-xl border border-primary/30 p-8 font-josefin">
+          {fr
+            ? 'Aucune opportunité dans cette catégorie pour le moment. Découvrez les autres catégories ou revenez bientôt !'
+            : 'No opportunities in this category right now. Explore another category or check back soon!'}
         </div>
-      ))}
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {visibleOffers.map((item) => {
+            const available = Math.max(0, item.PlacesAvailable - item.placesOccupied);
+            const isPast = new Date(item.endDate).getTime() < Date.now();
+            const imageSrc = item.mainImage?.asset
+              ? urlForImage(item.mainImage.asset).width(1000).height(650).fit('crop').url()
+              : null;
+
+            return (
+              <article
+                key={item._id}
+                className="group flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-background transition-shadow duration-300 hover:shadow-lg"
+              >
+                {imageSrc && (
+                  <div className="relative w-full aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={imageSrc}
+                      alt={item.mainImage.alt || (fr ? item.title : item.titleEn)}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5 md:p-7">
+                  <h2 className="font-francoisOne text-primary text-2xl md:text-3xl leading-tight mb-4">
+                    {fr ? item.title : item.titleEn}
+                  </h2>
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 font-josefin text-sm text-primary">
+                    {item.location && <span>📍 {item.location}</span>}
+                    {item.startDate && (
+                      <span>
+                        {formatDate(item.startDate)}
+                        {item.endDate && ` – ${formatDate(item.endDate)}`}
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-josefin text-base leading-relaxed mb-6 flex-1">
+                    {fr ? item.descriptionFR : item.descriptionEN}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
+                    {!isPast && (
+                      <span className="font-josefin text-sm text-primary">
+                        {available === 0
+                          ? fr ? 'Places complètes' : 'Fully booked'
+                          : fr ? `${available} place(s) disponible(s)` : `${available} place(s) available`}
+                      </span>
+                    )}
+                    <Link
+                      href={`/offers/${item.slug.current}`}
+                      className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 font-josefin font-bold text-background transition-opacity hover:opacity-85"
+                    >
+                      {isPast
+                        ? fr ? 'Découvrir' : 'Explore'
+                        : available === 0
+                        ? fr ? 'Voir les détails' : 'View details'
+                        : fr ? 'En savoir plus' : 'Learn more'}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </SectionContainer>
   );
 }
