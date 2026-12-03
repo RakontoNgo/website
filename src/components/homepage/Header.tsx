@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import BasicText from '../global/text/BasicText';
 import { IHomeHeader } from '../../../types';
@@ -14,25 +15,31 @@ interface IProps {
 function Header({ data }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const reduced = useReducedMotion();
+  const entrance = (delay: number, x = 0, y = 24) => ({
+    initial: reduced ? false as const : { opacity: 0, x, y },
+    animate: { opacity: 1, x: 0, y: 0 },
+    transition: { duration: reduced ? 0 : 0.75, delay: reduced ? 0 : delay },
+  });
 
   return (
     <section className="w-full bg-background px-5 pt-28 pb-12 md:px-10 md:pb-20 xl:px-12">
       <div className="mx-auto max-w-content">
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
           <div className="relative z-10 lg:pr-8">
-            <p className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
+            <motion.p {...entrance(0.05)} className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
               {fr ? 'Art · Éducation · Imaginaires' : 'Art · Education · Imagination'}
-            </p>
+            </motion.p>
             <h1 className="font-francoisOne text-[clamp(2.7rem,6.5vw,7rem)] font-bold uppercase leading-[0.98] tracking-tight text-primary">
-              <span className="block">{fr ? 'Imaginons' : 'Envisioning'}</span>
-              <span className="block">{fr ? 'des futurs' : 'desirable'}</span>
-              <span className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></span>
+              <motion.span {...entrance(0.15, 0, 36)} className="block">{fr ? 'Imaginons' : 'Envisioning'}</motion.span>
+              <motion.span {...entrance(0.3, 0, 36)} className="block">{fr ? 'des futurs' : 'desirable'}</motion.span>
+              <motion.span {...entrance(0.45, 0, 36)} className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></motion.span>
             </h1>
-            <p className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
+            <motion.p {...entrance(0.65)} className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
               {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
-            </p>
+            </motion.p>
           </div>
-          <div className="relative">
+          <motion.div {...entrance(0.2, 24, 0)} className="relative">
             <Image
               src="/backgroundHome/rakonto-website-banner-2.webp"
               alt="Rakonto"
@@ -42,14 +49,14 @@ function Header({ data }: IProps) {
               sizes="(min-width: 1024px) 48vw, 100vw"
               className="block h-auto w-full object-contain"
             />
-            <span aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
-            <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
-          </div>
+            <motion.span {...entrance(0.75, -12, -12)} aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
+            <motion.span {...entrance(0.85, 12, 12)} aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
+          </motion.div>
         </div>
-        <div className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
+        <motion.div {...entrance(0.85)} className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
           <BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr} />
           <LinkButton className="shrink-0" textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
-        </div>
+        </motion.div>
       </div>
     </section>
   );
