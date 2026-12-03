@@ -17,7 +17,6 @@ function OverlayMenu({
   nameEn,
   nameFr,
   setIsOpen,
-  height = '200px',
 }: IProps) {
   const handleClick = () => {
     if (isOpen === nameEn) {
@@ -36,14 +35,16 @@ function OverlayMenu({
       />
       <div
         className={`${
-          isOpen === nameEn && isOpen ? `h-[${height}] mb-6 mt-5` : 'h-[0px]'
-        }  transform duration-500 ease-out  overflow-hidden`}
+          isOpen === nameEn ? 'grid-rows-[1fr] mb-6 mt-5' : 'grid-rows-[0fr]'
+        } grid transition-all duration-500 ease-out`}
       >
-        {children}
+        <div className="min-h-0 overflow-hidden">{children}</div>
       </div>
       <button
         onClick={() => handleClick()}
         type="button"
+        aria-expanded={isOpen === nameEn}
+        aria-label={nameEn}
         className="flex flex-col items-end w-full  z-20 relative"
       >
         <Image
