@@ -31,7 +31,7 @@ function ModalGallery({ gallery, setIsModal, isAnimated, isModal }: IProps) {
             alt={isModal.image!.alt ? isModal.image!.alt : 'unknow image'}
             fill
             priority
-            className="animate-fadeIn object-cover"
+            className="animate-fadeIn object-contain"
           />
         )}
       </div>
