@@ -132,7 +132,7 @@ export default function ServicesContent({
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
-          className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6"
+          className="font-francoisOne uppercase text-4xl md:text-5xl xl:text-6xl leading-[1.08] text-primary mb-6"
         >
           {fr ? 'Collaborer avec nous' : 'Collaborate with us'}
         </motion.h1>
@@ -224,7 +224,7 @@ export default function ServicesContent({
                 <p className="leading-relaxed mb-7">{fr ? detail.noteFr : detail.noteEn}</p>
                 <Link
                   href={`/contact?service=${['communication', 'training', 'futures', 'audiovisual'][index]}`}
-                  className="inline-flex items-center gap-3 border-b border-primary pb-1 font-bold text-primary transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  className="rakonto-button-text"
                 >
                   {fr ? detail.actionFr : detail.actionEn}
                   <span aria-hidden="true">→</span>
@@ -253,7 +253,7 @@ export default function ServicesContent({
           <p className="font-josefin uppercase tracking-widest text-primary mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
           </p>
-          <h2 className="font-francoisOne text-3xl md:text-5xl text-primary mb-6">
+          <h2 className="font-francoisOne text-3xl md:text-4xl text-primary mb-6 leading-tight">
             {fr ? 'Plus qu’un prestataire.' : 'More than a service provider.'}
           </h2>
           <p className="font-josefin text-lg leading-relaxed max-w-3xl mb-8">
@@ -263,7 +263,7 @@ export default function ServicesContent({
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-3 bg-primary px-6 py-3 font-josefin font-bold text-background transition-opacity hover:opacity-85"
+            className="rakonto-button rakonto-button-primary"
           >
             {fr ? 'Collaborons ensemble' : 'Let’s work together'}
             <span aria-hidden="true">→</span>
