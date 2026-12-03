@@ -248,7 +248,7 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-16 md:mt-24 bg-primary/10 p-6 md:p-12"
+          className="mt-16 md:mt-24 bg-secondary/30 p-6 md:p-12"
         >
           <p className="font-josefin uppercase tracking-widest text-primary mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
