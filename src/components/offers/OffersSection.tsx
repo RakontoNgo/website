@@ -22,6 +22,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
   const fr = selectedLanguage === 'Fr';
   const searchParams = useSearchParams();
   const [offersFilter, setOffersFilter] = useState('futurOffers');
+  const [typeFilter, setTypeFilter] = useState('all');
 
   useEffect(() => {
     if (searchParams.get('slug') === 'artisticGrant') {
@@ -33,6 +34,30 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
   if (offersFilter === 'pastOffers') visibleOffers = pastOffers;
   if (offersFilter === 'futurOffers') visibleOffers = futurOffers;
   if (offersFilter === 'Artistic Offers') visibleOffers = artisticGrant;
+
+  // Legacy artistic calls are kept alongside the existing offers.
+  const categories = [
+    { value: 'all', fr: 'Tous les types', en: 'All types' },
+    { value: 'youth-exchange', fr: 'Échanges de jeunes', en: 'Youth exchanges' },
+    { value: 'training', fr: 'Formations', en: 'Training courses' },
+    { value: 'esc', fr: 'Volontariat CES', en: 'ESC volunteering' },
+    { value: 'residency', fr: 'Résidences', en: 'Residencies' },
+    { value: 'open-call', fr: 'Appels à candidatures', en: 'Open calls' },
+    { value: 'other', fr: 'Autres', en: 'Other' },
+  ];
+  const filteredOffers = visibleOffers.filter((offer) => {
+    if (typeFilter === 'all') return true;
+    if (typeFilter === 'residency' && offer.isArtisticGrant && !offer.opportunityType) return true;
+    return offer.opportunityType === typeFilter;
+  });
+
+  const fundingLabels: Record<string, { fr: string; en: string }> = {
+    erasmus: { fr: 'Financé par Erasmus+', en: 'Erasmus+ funded' },
+    'esc-funded': { fr: 'Financé par le CES', en: 'ESC funded' },
+    free: { fr: 'Gratuit', en: 'Free' },
+    paid: { fr: 'Payant', en: 'Paid' },
+    other: { fr: 'Autre financement', en: 'Other funding' },
+  };
 
   const formatDate = (date?: string) => {
     if (!date) return '';
@@ -70,7 +95,30 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
         artisticGrantLenght={artisticGrant.length}
       />
 
-      {visibleOffers.length === 0 ? (
+      <div className="mb-8">
+        <p className="font-josefin text-sm mb-3 text-primary">
+          {fr ? 'Filtrer par type' : 'Filter by type'}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <button
+              key={category.value}
+              type="button"
+              onClick={() => setTypeFilter(category.value)}
+              aria-pressed={typeFilter === category.value}
+              className={`rounded-full border border-primary px-3 py-2 font-josefin text-sm transition-colors ${
+                typeFilter === category.value
+                  ? 'bg-primary text-background'
+                  : 'text-primary hover:bg-primary/10'
+              }`}
+            >
+              {fr ? category.fr : category.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filteredOffers.length === 0 ? (
         <div className="rounded-xl border border-primary/30 p-8 font-josefin">
           {fr
             ? 'Aucune opportunité dans cette catégorie pour le moment. Découvrez les autres catégories ou revenez bientôt !'
@@ -78,7 +126,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {visibleOffers.map((item) => {
+          {filteredOffers.map((item) => {
             const available = Math.max(0, item.PlacesAvailable - item.placesOccupied);
             const isPast = new Date(item.endDate).getTime() < Date.now();
             let availabilityLabel = '';
@@ -118,6 +166,20 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                   <h2 className="font-francoisOne text-primary text-xl md:text-2xl leading-tight mb-3">
                     {fr ? item.title : item.titleEn}
                   </h2>
+                  <div className="flex flex-wrap gap-2 mb-3 font-josefin text-xs text-primary">
+                    {item.opportunityType && (
+                      <span className="rounded-full border border-primary/40 px-3 py-1">
+                        {fr
+                          ? categories.find((category) => category.value === item.opportunityType)?.fr
+                          : categories.find((category) => category.value === item.opportunityType)?.en}
+                      </span>
+                    )}
+                    {item.fundingType && fundingLabels[item.fundingType] && (
+                      <span className="rounded-full bg-primary/10 px-3 py-1">
+                        {fr ? fundingLabels[item.fundingType].fr : fundingLabels[item.fundingType].en}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 font-josefin text-sm text-primary">
                     {item.location && <span>📍 {item.location}</span>}
                     {item.startDate && (
