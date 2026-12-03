@@ -251,7 +251,7 @@ body[data-typography='contemporary'] .font-francoisOne {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 248, .65);
+  background: linear-gradient(to bottom, #fffff8 0%, rgba(255,255,248,.78) 24%, rgba(255,255,248,.78) 76%, #fffff8 100%), url('/backgroundHome/DSC04775.webp') center 65% / cover no-repeat;
   pointer-events: none;
   z-index: -1;
 }
