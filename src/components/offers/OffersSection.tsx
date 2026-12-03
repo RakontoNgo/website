@@ -167,12 +167,13 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.55, ease: 'easeOut' }}
-                className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-primary/40 bg-background transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg"
+                className="group flex flex-col sm:flex-row overflow-hidden border border-primary/40 bg-background transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg"
               >
                 {imageSrc && (
                   <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[260px] overflow-hidden bg-primary/5">
                     <HoverFadeEffect
                       compact
+                      flushCorners
                       containImage
                       link={`/offers/${item.slug.current}`}
                       itemId={item._id}
