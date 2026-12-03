@@ -220,3 +220,24 @@ body[data-typography='contemporary'] .font-francoisOne {
   background: url('/brand/bonhomme-forest.svg') no-repeat right -35px center / auto 125%;
   opacity: .08;
 }
+
+.brand-collaborate-accent {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 768px) {
+  .brand-collaborate-accent::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 96px;
+    height: 160px;
+    background-color: #dd6d48;
+    mask: url('/brand/bonhomme-forest.svg') center / contain no-repeat;
+    opacity: .45;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
