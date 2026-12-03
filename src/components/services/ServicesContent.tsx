@@ -236,10 +236,9 @@ export default function ServicesContent({
                   <ScrollServiceImage
                     src={visibleOffers[index].image!.src}
                     alt={visibleOffers[index].image!.alt}
-                    index={index}
                   />
                 )}
-              </div></div>
+              </div>
             </motion.section>
           ))}
         </div>
