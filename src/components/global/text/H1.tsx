@@ -28,7 +28,7 @@ function H1({
       {match ? (
         <>
           {content.slice(0, match.index)}
-          <mark className="bg-tertiary text-forest-dark px-1 box-decoration-clone">{match[0]}</mark>
+          <mark className="text-primary px-1 box-decoration-clone brand-free-highlight">{match[0]}</mark>
           {content.slice(match.index + match[0].length)}
         </>
       ) : content}
