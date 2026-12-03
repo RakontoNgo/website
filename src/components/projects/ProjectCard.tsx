@@ -1,50 +1,66 @@
 'use client';
 
-import HoverFadeEffect from '../animated/HoverFadeEffect';
-import BasicText from '../global/text/BasicText';
+import Image from 'next/image';
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IProject } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
-import TextUppercase from '../global/text/TextUppercase';
-import TextSmall from '../global/text/TextSmall';
 
 function ProjectCard({ item }: { item: IProject }) {
-  return (
-    <div className="w-full">
-      {' '}
-      <HoverFadeEffect
-        link={`/projects/${item.slug.current}`}
-        className="h-96  lg:h-[30rem] text-textColor"
-        itemId={item._id}
-        backgroundImage={urlForImage(item.mainImage?.asset).url()}
-        altImage={item.mainImage.alt ? item.mainImage.alt : 'unknow image'}
-      >
-        <BasicText contentEn={item.titleEn} contentFr={item.title} />
-      </HoverFadeEffect>
-      <div className="mt-5 text-primary border-b border-primary pb-2 ">
-        <TextUppercase contentEn={item.titleEn} contentFr={item.title} />
-        <div className="flex justify-between mt-2">
-          <ul className="flex flex-wrap">
-            {item.subjects?.map((sub) => (
-              <li className="flex" key={sub._id}>
-                <TextSmall contentEn={sub.titleEn} contentFr={sub.titleFr} />{' '}
-                <span className="mx-2">|</span>
-              </li>
-            ))}
-            {item.categories?.map((cat) => (
-              <li className="flex" key={cat._id}>
-                <TextSmall contentEn={cat.titleEn} contentFr={cat.titleFr} />{' '}
-                <span className="mx-2">|</span>
-              </li>
-            ))}
-          </ul>
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const fr = selectedLanguage === 'Fr';
+  const reduceMotion = useReducedMotion();
+  const imageSrc = item.mainImage?.asset
+    ? urlForImage(item.mainImage.asset).width(900).height(560).fit('crop').url()
+    : null;
 
-          <TextSmall
-            contentEn={item.projectYear.year.toString()}
-            contentFr={item.projectYear.year.toString()}
-          />
+  return (
+    <motion.article
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
+      className="group h-full overflow-hidden rounded-xl border border-primary/30 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
+    >
+      <Link
+        href={`/projects/${item.slug.current}`}
+        className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        {imageSrc && (
+          <div className="relative h-52 md:h-60 w-full overflow-hidden bg-primary/5">
+            <Image
+              src={imageSrc}
+              alt={item.mainImage.alt || (fr ? item.title : item.titleEn)}
+              fill
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
+        <div className="flex flex-1 flex-col p-5 md:p-6">
+          <div className="mb-3 flex flex-wrap gap-2">
+            {item.subjects?.slice(0, 2).map((subject) => (
+              <span key={subject._id} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
+                {fr ? subject.titleFr : subject.titleEn}
+              </span>
+            ))}
+          </div>
+          <h2 className="font-francoisOne text-primary text-xl md:text-2xl leading-tight mb-3">
+            {fr ? item.title : item.titleEn}
+          </h2>
+          <p className="text-sm leading-relaxed mb-5">
+            {fr ? item.descriptionFR : item.descriptionEN}
+          </p>
+          <div className="mt-auto flex items-center justify-between gap-4 text-primary">
+            <span className="text-sm">{item.projectYear?.year}</span>
+            <span className="font-bold text-sm uppercase">
+              {fr ? 'Découvrir le projet' : 'Explore project'} <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </div>
-      </div>
-    </div>
+      </Link>
+    </motion.article>
   );
 }
 
