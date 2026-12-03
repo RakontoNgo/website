@@ -14,6 +14,7 @@ interface IProps {
   link: string;
   compact?: boolean;
   containImage?: boolean;
+  flushCorners?: boolean;
 }
 
 function HoverFadeEffect({
@@ -25,6 +26,7 @@ function HoverFadeEffect({
   className,
   compact = false,
   containImage = false,
+  flushCorners = false,
 }: IProps) {
   const [isMouseEnter, setIsMouseEnter] = useState<{
     id: string | null;
@@ -69,14 +71,14 @@ function HoverFadeEffect({
             isMouseEnter && itemId === isMouseEnter.id
               ? {
                   rotate: [90, 90, 0, 0],
-                  width: compact ? ['38%', '38%', '38%', '94%'] : ['50%', '50%', '50%', '100%'],
-                  height: compact ? ['46%', '46%', '46%', '88%'] : ['50%', '50%', '50%', '100%'],
+                  width: compact ? ['38%', '38%', '38%', flushCorners ? '100%' : '94%'] : ['50%', '50%', '50%', '100%'],
+                  height: compact ? ['46%', '46%', '46%', flushCorners ? '100%' : '88%'] : ['50%', '50%', '50%', '100%'],
                   opacity: [0, 1, 1, 1],
                 }
               : {
                   rotate: [0, 0, 0, 90, 90],
-                  width: compact ? ['94%', '94%', '38%', '38%', '38%'] : ['100%', '100%', '50%', '50%', '50%'],
-                  height: compact ? ['88%', '88%', '46%', '46%', '46%'] : ['100%', '100%', '50%', '50%', '50%'],
+                  width: compact ? [flushCorners ? '100%' : '94%', flushCorners ? '100%' : '94%', '38%', '38%', '38%'] : ['100%', '100%', '50%', '50%', '50%'],
+                  height: compact ? [flushCorners ? '100%' : '88%', flushCorners ? '100%' : '88%', '46%', '46%', '46%'] : ['100%', '100%', '50%', '50%', '50%'],
                   opacity: [1, 1, 1, 0],
                 }
           }
