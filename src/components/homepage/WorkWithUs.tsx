@@ -57,7 +57,7 @@ export default function WorkWithUs() {
         <p className="font-josefin uppercase tracking-widest text-primary mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
         </p>
-        <h2 className="font-francoisOne uppercase text-3xl md:text-5xl text-primary">
+        <h2 className="font-francoisOne uppercase text-3xl md:text-4xl leading-tight text-primary">
           {fr ? 'Comment participer ?' : 'How to get involved'}
         </h2>
       </motion.div>
