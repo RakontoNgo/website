@@ -104,29 +104,29 @@ function HoverFadeEffect({
           <Image
             src="/patternTL3.svg"
             alt=""
-            height={compact ? 34 : 60}
-            width={compact ? 34 : 60}
+            height={60}
+            width={60}
             className="absolute top-0 left-0"
           />
           <Image
             src="/patternTR3.svg"
             alt=""
-            height={compact ? 34 : 60}
-            width={compact ? 34 : 60}
+            height={60}
+            width={60}
             className="absolute top-0 right-0"
           />
           <Image
             src="/patternBL3.svg"
             alt=""
-            height={compact ? 34 : 60}
-            width={compact ? 34 : 60}
+            height={60}
+            width={60}
             className="absolute bottom-0 left-0"
           />
           <Image
             src="/patternBR3.svg"
             alt=""
-            height={compact ? 34 : 60}
-            width={compact ? 34 : 60}
+            height={60}
+            width={60}
             className="absolute bottom-0 right-0"
           />
         </motion.div>
