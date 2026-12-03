@@ -27,19 +27,19 @@ function Header({ data }: IProps) {
       <div className="mx-auto max-w-content">
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
           <div className="relative z-10 lg:pr-8">
-            <motion.p {...entrance(0.05)} className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
+            <motion.p initial={entrance(0.05).initial} animate={entrance(0.05).animate} transition={entrance(0.05).transition} className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
               {fr ? 'Art · Éducation · Imaginaires' : 'Art · Education · Imagination'}
             </motion.p>
             <h1 className="font-francoisOne text-[clamp(2.7rem,6.5vw,7rem)] font-bold uppercase leading-[0.98] tracking-tight text-primary">
-              <motion.span {...entrance(0.15, 0, 36)} className="block">{fr ? 'Imaginons' : 'Envisioning'}</motion.span>
-              <motion.span {...entrance(0.3, 0, 36)} className="block">{fr ? 'des futurs' : 'desirable'}</motion.span>
-              <motion.span {...entrance(0.45, 0, 36)} className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></motion.span>
+              <motion.span initial={entrance(0.15, 0, 36).initial} animate={entrance(0.15, 0, 36).animate} transition={entrance(0.15, 0, 36).transition} className="block">{fr ? 'Imaginons' : 'Envisioning'}</motion.span>
+              <motion.span initial={entrance(0.3, 0, 36).initial} animate={entrance(0.3, 0, 36).animate} transition={entrance(0.3, 0, 36).transition} className="block">{fr ? 'des futurs' : 'desirable'}</motion.span>
+              <motion.span initial={entrance(0.45, 0, 36).initial} animate={entrance(0.45, 0, 36).animate} transition={entrance(0.45, 0, 36).transition} className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></motion.span>
             </h1>
-            <motion.p {...entrance(0.65)} className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
+            <motion.p initial={entrance(0.65).initial} animate={entrance(0.65).animate} transition={entrance(0.65).transition} className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
               {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
             </motion.p>
           </div>
-          <motion.div {...entrance(0.2, 24, 0)} className="relative">
+          <motion.div initial={entrance(0.2, 24, 0).initial} animate={entrance(0.2, 24, 0).animate} transition={entrance(0.2, 24, 0).transition} className="relative">
             <Image
               src="/backgroundHome/rakonto-website-banner-2.webp"
               alt="Rakonto"
@@ -49,11 +49,11 @@ function Header({ data }: IProps) {
               sizes="(min-width: 1024px) 48vw, 100vw"
               className="block h-auto w-full object-contain"
             />
-            <motion.span {...entrance(0.75, -12, -12)} aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
-            <motion.span {...entrance(0.85, 12, 12)} aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
+            <motion.span initial={entrance(0.75, -12, -12).initial} animate={entrance(0.75, -12, -12).animate} transition={entrance(0.75, -12, -12).transition} aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
+            <motion.span initial={entrance(0.85, 12, 12).initial} animate={entrance(0.85, 12, 12).animate} transition={entrance(0.85, 12, 12).transition} aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
           </motion.div>
         </div>
-        <motion.div {...entrance(0.85)} className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
+        <motion.div initial={entrance(0.85).initial} animate={entrance(0.85).animate} transition={entrance(0.85).transition} className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
           <BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr} />
           <LinkButton className="shrink-0" textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
         </motion.div>
