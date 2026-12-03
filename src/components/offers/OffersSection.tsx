@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IOffer } from '../../../types';
 import SectionContainer from '../global/SectionContainer';
@@ -20,6 +21,7 @@ interface IProps {
 function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const reduceMotion = useReducedMotion();
   const searchParams = useSearchParams();
   const [offersFilter, setOffersFilter] = useState('futurOffers');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -74,7 +76,12 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
 
   return (
     <SectionContainer className="w-full pt-16 pb-20">
-      <header className="mb-10">
+      <motion.header
+        initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+        className="mb-10"
+      >
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
           {fr ? 'Opportunités' : 'Opportunities'}
@@ -84,8 +91,13 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
             ? 'Découvrez nos échanges internationaux, formations, résidences et autres occasions de créer et d’apprendre ensemble.'
             : 'Explore our international exchanges, training courses, residencies and other ways to create and learn together.'}
         </p>
-      </header>
+      </motion.header>
 
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.12 }}
+      >
       <OffersFilter
         offersFilter={offersFilter}
         setOffersFilter={setOffersFilter}
@@ -118,6 +130,8 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
         </div>
       </div>
 
+      </motion.div>
+
       {filteredOffers.length === 0 ? (
         <div className="rounded-xl border border-primary/30 p-8 font-josefin">
           {fr
@@ -147,9 +161,13 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
               : null;
 
             return (
-              <article
+              <motion.article
                 key={item._id}
-                className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-primary/40 bg-background transition-shadow duration-300 hover:shadow-lg"
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-primary/40 bg-background transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg"
               >
                 {imageSrc && (
                   <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[260px] overflow-hidden bg-primary/5">
@@ -206,7 +224,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                     </Link>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
