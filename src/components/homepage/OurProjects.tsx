@@ -36,7 +36,7 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
         {projects.slice(0, 3).map((item, index) => (
           <Link key={item._id} href={`/projects/${item.slug.current}`} className={`group block ${index === 0 ? 'md:col-span-3 md:row-span-2' : 'md:col-span-2'} ${index === 1 ? 'md:mt-12' : ''}`}>
             {item.mainImage?.asset && (
-              <div className={`relative overflow-hidden bg-primary/5 ${index === 0 ? 'aspect-[4/5]' : 'aspect-video'}`}>
+              <div className={`brand-editorial-photo relative overflow-hidden bg-primary/5 ${index === 0 ? 'aspect-[4/5]' : 'aspect-video'}`}>
                 <Image src={urlForImage(item.mainImage.asset).width(1200).url()} alt={item.mainImage.alt || item.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
               </div>
             )}
