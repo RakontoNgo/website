@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IOffer } from '../../../types';
+import HoverFadeEffect from '../animated/HoverFadeEffect';
 import SectionContainer from '../global/SectionContainer';
 import urlForImage from '../../../sanity/lib/image';
 import OffersFilter from './OffersFilter';
@@ -171,13 +171,19 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
               >
                 {imageSrc && (
                   <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[260px] overflow-hidden bg-primary/5">
-                    <Image
-                      src={imageSrc}
-                      alt={item.mainImage.alt || (fr ? item.title : item.titleEn)}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 38vw, 20vw"
-                      className="object-contain p-2 transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
-                    />
+                    <HoverFadeEffect
+                      compact
+                      containImage
+                      link={`/offers/${item.slug.current}`}
+                      itemId={item._id}
+                      backgroundImage={imageSrc}
+                      altImage={item.mainImage.alt || (fr ? item.title : item.titleEn)}
+                      className="h-full w-full"
+                    >
+                      <span className="font-francoisOne text-base text-primary text-center">
+                        {fr ? item.title : item.titleEn}
+                      </span>
+                    </HoverFadeEffect>
                   </div>
                 )}
                 <div className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
