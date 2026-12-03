@@ -5,7 +5,7 @@ import LastestArticles from '@/components/homepage/LastestArticles';
 import type { Metadata } from 'next';
 import OurProjects from '@/components/homepage/OurProjects';
 import { cache } from 'react';
-import { getAllArticles, getPages, getSubjects } from '@/lib/queries';
+import { getAllArticles, getPages, getSubjects, getProjects } from '@/lib/queries';
 import ImagesGallery from '@/components/homepage/gallery/ImagesGallery';
 import SupportUs from '@/components/homepage/SupportUs';
 import WorkWithUs from '@/components/homepage/WorkWithUs';
@@ -37,6 +37,7 @@ export default async function Home() {
   const homePageContent = getPageContent(pages, '/');
   const articles = await clientFetch(getAllArticles);
   const subjects = await clientFetch(getSubjects);
+  const projects = await clientFetch(getProjects);
 
   return (
     <PageContainer>
@@ -47,6 +48,7 @@ export default async function Home() {
       <OurProjects
         data={homePageContent.pageBuilder[2]}
         projectsSubjects={subjects}
+        projects={projects}
       />
       <LastestArticles
         data={homePageContent.pageBuilder[3]}
