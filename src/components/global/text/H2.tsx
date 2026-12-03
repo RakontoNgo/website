@@ -17,7 +17,7 @@ function H2({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
     <h2
-      className={`font-josefin text-[25px] ${textColor} md:text-[30px] uppercase ${className}`}
+      className={`font-francoisOne text-2xl ${textColor} md:text-3xl leading-tight uppercase ${className}`}
     >
       {selectedLanguage === 'Fr' ? contentFr : contentEn}
     </h2>
