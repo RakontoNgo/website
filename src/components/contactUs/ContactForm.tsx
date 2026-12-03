@@ -151,7 +151,7 @@ function ContactForm() {
               {fr ? 'Le message n’a pas pu être envoyé. Veuillez réessayer.' : 'Your message could not be sent. Please try again.'}
             </p>
           )}
-          <button type="submit" disabled={status === 'sending'} className="w-full bg-primary px-6 py-4 font-josefin font-bold text-background transition-opacity hover:opacity-85 disabled:opacity-50">
+          <button type="submit" disabled={status === 'sending'} className="rakonto-button rakonto-button-primary w-full">
             {submitLabel}
           </button>
         </form>
