@@ -22,6 +22,9 @@ function OurProjects({ data, projectsSubjects }: IProps) {
   const [size, setSize] = useState(0);
   const { setProjectSelectedSubject } = useProjectSelectedSubjectFromStore();
   const router = useRouter();
+  const visibleSubjects = projectsSubjects.filter(
+    (item) => item.titleEn?.trim().toLowerCase() !== 'learning by doing with local and sustainable materials'
+  );
 
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
@@ -47,7 +50,7 @@ function OurProjects({ data, projectsSubjects }: IProps) {
           </SlideUp>
         )}
         <ul className="flex flex-col w-full mt-10 lg:mt-0 items-end text-primary space-y-5 lg:space-y-10">
-          {projectsSubjects.map((item, index) => (
+          {visibleSubjects.map((item, index) => (
             <li key={item._id}>
               {inView && (
                 <SlideUp
