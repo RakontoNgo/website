@@ -14,15 +14,17 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
 
   return (
     <SectionContainer
-      className="bg-tertiary brand-sun-frame"
+      className="bg-background"
     >
-      <div ref={ref} className="flex flex-col items-center py-20 md:py-32">
+      <div ref={ref} className="flex flex-col items-center py-16 md:py-24">
         {inView && (
           <SlideUp duration={1.2} className="text-center lg:w-full ">
+            <div aria-hidden="true" className="mx-auto mb-4 h-1 w-12 bg-tertiary" />
             <H1
+              highlightFree
               contentEn={data.titleEn}
               contentFr={data.titleFr}
-              className="py-5"
+              className="py-5 max-w-5xl mx-auto"
               textColor="text-forest-dark"
             />
           </SlideUp>
@@ -30,7 +32,7 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
         {inView && (
           <SlideUp duration={1.5}>
             <LinkButton
-              className="w-full lg:w-[350px] mt-6 text-center hover:!text-forest-dark !bg-forest-dark !border-forest-dark hover:!bg-transparent"
+              className="w-full lg:w-[350px] mt-6 text-center"
               textEn={data.callToAction.nameEn}
               textFr={data.callToAction.nameFr}
               link={data.callToAction.link}
