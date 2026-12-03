@@ -8,6 +8,7 @@ import { cache } from 'react';
 import { getAllArticles, getPages, getSubjects } from '@/lib/queries';
 import ImagesGallery from '@/components/homepage/gallery/ImagesGallery';
 import SupportUs from '@/components/homepage/SupportUs';
+import WorkWithUs from '@/components/homepage/WorkWithUs';
 
 // import OurGoals from '@/components/homepage/OurGoals';
 import OurOffers from '@/components/homepage/OurOffers';
@@ -51,6 +52,7 @@ export default async function Home() {
         articles={articles}
       />
       <OurOffers data={homePageContent.pageBuilder[4]} />
+      <WorkWithUs />
       <ImagesGallery data={homePageContent.pageBuilder[5]} />
       <SupportUs data={homePageContent.pageBuilder[6]} />
     </PageContainer>
