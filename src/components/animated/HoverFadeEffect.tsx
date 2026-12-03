@@ -13,6 +13,7 @@ interface IProps {
   className?: string;
   link: string;
   compact?: boolean;
+  containImage?: boolean;
 }
 
 function HoverFadeEffect({
@@ -23,6 +24,7 @@ function HoverFadeEffect({
   link,
   className,
   compact = false,
+  containImage = false,
 }: IProps) {
   const [isMouseEnter, setIsMouseEnter] = useState<{
     id: string | null;
@@ -128,8 +130,8 @@ function HoverFadeEffect({
         </motion.div>
       </div>
       <Image
-        className={`object-cover ${
-          isMouseEnter && itemId === isMouseEnter.id ? 'scale-125' : 'scale-100'
+        className={`${containImage ? 'object-contain p-2' : 'object-cover'} ${
+          isMouseEnter && itemId === isMouseEnter.id && !containImage ? 'scale-125' : 'scale-100'
         } transform duration-700 ease-out`}
         fill
         priority
