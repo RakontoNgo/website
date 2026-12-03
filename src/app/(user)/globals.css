@@ -230,12 +230,13 @@ body[data-typography='contemporary'] .font-francoisOne {
     content: '';
     position: absolute;
     right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 96px;
-    height: 160px;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 321.66 / 589.53;
     background-color: #13795f;
-    mask: url('/brand/bonhomme-forest.svg') center / contain no-repeat;
+    mask: url('/brand/bonhomme-flush.svg') right center / contain no-repeat;
     opacity: .45;
     pointer-events: none;
     z-index: -1;
