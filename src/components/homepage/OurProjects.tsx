@@ -38,15 +38,15 @@ function OurProjects({ data, projectsSubjects }: IProps) {
   return (
     <SectionContainer
       bgImage="/backgroundHome/backgroundProjects.webp"
-      className="  flex flex-col lg:mb-20  items-start justify-center"
+      className="py-12 md:py-20 flex flex-col items-start justify-center"
     >
-      <div ref={ref} className=" mt-10 lg:mt-0 w-full ">
+      <div ref={ref} className="w-full">
         {inView && (
           <SlideUp duration={1.2}>
             <H1 contentEn={data.titleEn} contentFr={data.titleFr} />
           </SlideUp>
         )}
-        <ul className="flex flex-col w-full mt-10 lg:mt-0 items-end text-primary space-y-5 lg:space-y-10">
+        <ul className="flex flex-col w-full mt-6 md:mt-10 items-end text-primary space-y-4 lg:space-y-8">
           {projectsSubjects.map((item, index) => (
             <li key={item._id}>
               {inView && (
