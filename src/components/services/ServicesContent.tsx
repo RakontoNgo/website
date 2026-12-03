@@ -54,7 +54,13 @@ export default function ServicesContent({
 }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
-  const visibleOffers = services.length > 0 ? services : offers;
+  const visibleOffers: EditableService[] = services.length > 0
+    ? services
+    : offers.map((offer, index) => ({
+        ...offer,
+        id: `preview-${index}`,
+        image: images[index],
+      }));
 
   return (
     <main className="w-full px-4 md:px-6 pt-28 pb-20">
@@ -70,12 +76,12 @@ export default function ServicesContent({
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {visibleOffers.map((offer, index) => (
-            <section key={'id' in offer ? offer.id : offer.titleEn} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
-              {(('image' in offer && offer.image) || images[index]) && (
+            <section key={offer.id} className="border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px]">
+              {offer.image && (
                 <div className="relative w-full h-44 sm:h-auto sm:w-[38%] sm:shrink-0">
                   <Image
-                    src={('image' in offer && offer.image) ? offer.image.src : images[index].src}
-                    alt={('image' in offer && offer.image) ? offer.image.alt : images[index].alt}
+                    src={offer.image.src}
+                    alt={offer.image.alt}
                     fill
                     sizes="(min-width: 768px) 20vw, (min-width: 640px) 38vw, 100vw"
                     className="object-cover"
