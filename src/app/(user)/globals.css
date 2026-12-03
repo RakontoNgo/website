@@ -241,3 +241,17 @@ body[data-typography='contemporary'] .font-francoisOne {
     z-index: -1;
   }
 }
+
+/* Keep the opportunities photograph behind a light ivory veil. */
+.brand-offers-photo {
+  position: relative;
+  isolation: isolate;
+}
+.brand-offers-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 248, .65);
+  pointer-events: none;
+  z-index: -1;
+}
