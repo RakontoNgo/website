@@ -1,12 +1,9 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import { useInView } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
-import Background from '../animated/Background';
 import BasicText from '../global/text/BasicText';
-import SlideUp from '../animated/SlideUp';
 import { IHomeHeader } from '../../../types';
 import LinkButton from '../global/buttons/LinkButton';
 
@@ -15,113 +12,37 @@ interface IProps {
 }
 
 function Header({ data }: IProps) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
   const { selectedLanguage } = useSelectedLanguagesFromStore();
-
-  const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      const rect = section.getBoundingClientRect();
-      const scrollTop = window.scrollY || window.pageYOffset;
-      const targetY = rect.top + scrollTop - 80;
-
-      window.scrollTo({
-        top: targetY,
-        behavior: 'smooth',
-      });
-    }
-  };
+  const fr = selectedLanguage === 'Fr';
 
   return (
-    <section className="w-full flex min-h-screen flex-col justify-between items-center  py-20 px-4 lg:px-10">
-      <div ref={ref} className="max-w-content w-full">
-        {inView && (
-          <div
-            className={`${
-              selectedLanguage === 'Fr'
-                ? 'text-[50px] md:text-[5rem] leading-none lg:text-[6rem] xl:text-[7rem] mt-5'
-                : 'text-[50px] md:text-[5rem] leading-none lg:text-[6rem] xl:text-[7rem]  mt-5'
-            } font-francoisOne  text-primary font-bold`}
-          >
-            <SlideUp duration={1}>
-              <h2>
-                {selectedLanguage === 'Fr'
-                  ? 'IMAGINONS DES FUTURS'
-                  : 'ENVISIONING'}
-              </h2>
-            </SlideUp>
-            <SlideUp duration={1.5}>
-              <h2>
-                {selectedLanguage === 'Fr' ? 'DÉSIRABLES' : `DESIRABLE FUTURES`}
-              </h2>
-            </SlideUp>
-
-            <SlideUp duration={2.5}>
-              <h3 className="text-[20px] md:text-[2rem] leading-none lg:text-[2rem] xl:text-[3rem] uppercase mt-5">
-                {selectedLanguage === 'Fr'
-                  ? `À travers l'art et l'education non-formelle`
-                  : 'Through art and non-formal education'}
-              </h3>
-            </SlideUp>
+    <section className="w-full bg-background px-5 pt-28 pb-12 md:px-10 md:pb-20 xl:px-12">
+      <div className="mx-auto max-w-content">
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
+          <div className="relative z-10 lg:-mr-20">
+            <p className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
+              {fr ? 'Art · Éducation · Imaginaires' : 'Art · Education · Imagination'}
+            </p>
+            <h1 className="font-francoisOne text-[clamp(2.7rem,6.5vw,7rem)] font-bold uppercase leading-[0.98] tracking-tight text-primary">
+              <span className="block">{fr ? 'Imaginons' : 'Envisioning'}</span>
+              <span className="block">{fr ? 'des futurs' : 'desirable'}</span>
+              <span className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></span>
+            </h1>
+            <p className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
+              {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
+            </p>
           </div>
-        )}
-      </div>
-      {inView && (
-        <div className="w-full h-full lg:hidden flex flex-col justify-center items-end">
-          <Image
-            className="animate-backgroundAnimation"
-            src="/backgroundHome/rakonto-website-banner-2.webp"
-            alt="Rakonto History"
-            width={500}
-            height={500}
-          />
+          <div className="relative aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/4]">
+            <Image src="/backgroundHome/rakonto-website-banner-2.webp" alt="Rakonto" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
+            <span aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
+            <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
+          </div>
         </div>
-      )}
-      <div className="max-w-content w-full">
-        {inView && (
-          <div className="w-full flex  justify-between items-center">
-            <div>
-              <SlideUp duration={2}>
-                <BasicText
-                  className="w-10/12 md:w-6/12 xl:w-6/12 font-josefin text-lg mt-5"
-                  contentEn={data.textEn}
-                  contentFr={data.textFr}
-                />
-              </SlideUp>
-              <SlideUp duration={2.2}>
-                <LinkButton
-                  className="mt-5 w-52"
-                  textEn={data.callToAction.nameEn}
-                  textFr={data.callToAction.nameFr}
-                  link={data.callToAction.link}
-                />
-              </SlideUp>
-            </div>
-            <SlideUp duration={2}>
-              <button
-                type="button"
-                onClick={() => scrollToSection('presentation')}
-              >
-                <Image
-                  className="mt-20 hidden md:flex"
-                  src="/scrollArrow2.png"
-                  alt="scroll"
-                  height={100}
-                  width={50}
-                />
-              </button>
-            </SlideUp>
-          </div>
-        )}
+        <div className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
+          <BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr} />
+          <LinkButton className="shrink-0" textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
+        </div>
       </div>
-
-      <Background
-        image="/backgroundHome/bgHeader6.webp"
-        opacity={1}
-        start={-20}
-        end={1000}
-      />
     </section>
   );
 }
