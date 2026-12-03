@@ -16,7 +16,7 @@ function H3({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
     <h3
-      className={`font-josefin uppercase  text-[20px] md:text-[25px]" ${className}`}
+      className={`font-francoisOne uppercase text-xl md:text-2xl leading-tight ${className}`}
     >
       {selectedLanguage === 'Fr' ? contentFr : contentEn}
     </h3>
