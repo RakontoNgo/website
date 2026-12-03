@@ -336,6 +336,9 @@ export interface IProject extends SanityDocument {
 }
 
 export interface IOffer extends SanityDocument {
+  opportunityType?: string;
+  fundingType?: string;
+  isArtisticGrant?: boolean;
   title: string;
   titleEn: string;
   descriptionFR: string;
