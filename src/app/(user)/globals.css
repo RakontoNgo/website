@@ -126,3 +126,37 @@ body[data-typography='editorial'] .font-francoisOne {
 body[data-typography='contemporary'] .font-francoisOne {
   font-weight: 700;
 }
+
+
+/* Shared action styles for the design exploration. */
+@layer components {
+  .rakonto-button {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 border px-6 py-3 text-center font-josefin text-base font-bold leading-tight transition-colors duration-200;
+  }
+
+  .rakonto-button-primary {
+    @apply border-primary bg-primary text-background;
+  }
+
+  .rakonto-button-primary:hover:not(:disabled) {
+    @apply bg-transparent text-primary;
+  }
+
+  .rakonto-button-text {
+    @apply inline-flex min-h-[44px] items-center gap-3 border-b border-primary font-josefin font-bold text-primary transition-opacity duration-200;
+  }
+
+  .rakonto-button-text:hover {
+    @apply opacity-70;
+  }
+
+  .rakonto-button:focus-visible,
+  .rakonto-button-text:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  .rakonto-button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
