@@ -46,7 +46,7 @@ export default function WorkWithUs() {
   ];
 
   return (
-    <SectionContainer className="py-12 md:py-20">
+    <SectionContainer className="pt-12 pb-4 md:pt-20 md:pb-6">
       <div className="mb-8 md:mb-10">
         <p className="font-josefin uppercase tracking-widest text-primary mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
