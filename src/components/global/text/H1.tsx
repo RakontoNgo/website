@@ -8,7 +8,7 @@ function H1({
   contentEn,
   className,
   textColor = 'text-primary',
-  textSize = 'text-[50px]',
+  textSize = 'text-4xl',
 }: {
   contentFr: string;
   contentEn: string;
@@ -19,7 +19,7 @@ function H1({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
     <h1
-      className={`font-francoisOne ${textSize} leading-none ${textColor} md:text-[60px] xl:text-[90px] uppercase  ${className}`}
+      className={`font-francoisOne ${textSize} leading-[1.08] ${textColor} md:text-5xl xl:text-6xl uppercase  ${className}`}
     >
       {selectedLanguage === 'Fr' ? contentFr : contentEn}
     </h1>
