@@ -146,7 +146,7 @@ export default function ServicesContent({
             ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
         </motion.p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
           {visibleOffers.map((offer, index) => (
             <motion.div
               key={offer.id}
@@ -156,7 +156,7 @@ export default function ServicesContent({
               transition={{ duration: 0.6, delay: reduceMotion ? 0 : (index % 2) * 0.12 }}
               className="group relative overflow-hidden bg-primary/10"
             >
-              <div className="relative aspect-[4/3] w-full">
+              <div className="relative aspect-[3/4] w-full">
                 {offer.image ? (
                   <HoverFadeEffect
                     compact
@@ -176,7 +176,7 @@ export default function ServicesContent({
                 )}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 pt-16 md:p-7 md:pt-24">
                   <p className="font-josefin text-sm text-white/80 mb-2">0{index + 1}</p>
-                  <h2 className="font-francoisOne text-2xl lg:text-3xl text-white leading-tight">
+                  <h2 className="font-francoisOne text-base sm:text-lg xl:text-xl text-white leading-tight">
                     {fr ? offer.titleFr : offer.titleEn}
                   </h2>
                 </div>
@@ -196,7 +196,7 @@ export default function ServicesContent({
               id={`service-${index + 1}`}
               className="scroll-mt-24 grid gap-7 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
-              <div className={index % 2 === 1 ? 'md:order-2 md:sticky md:top-24' : 'md:sticky md:top-24'}>
+              <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-2' : ''}`}>
                 <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
                   {fr ? 'Notre expertise' : 'Our expertise'} / 0{index + 1}
                 </p>
@@ -206,15 +206,6 @@ export default function ServicesContent({
                 <p className="font-josefin text-xl md:text-2xl leading-relaxed mb-7">
                   {fr ? detail.headlineFr : detail.headlineEn}
                 </p>
-                {visibleOffers[index].image && (
-                  <ScrollServiceImage
-                    src={visibleOffers[index].image!.src}
-                    alt={visibleOffers[index].image!.alt}
-                    index={index}
-                  />
-                )}
-              </div>
-              <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-1' : ''}`}>
                 <p className="leading-relaxed mb-5">{fr ? detail.audienceFr : detail.audienceEn}</p>
                 <div className="space-y-5 mb-8">
                   {(fr ? detail.bodyFr : detail.bodyEn).map((paragraph) => (
@@ -238,7 +229,17 @@ export default function ServicesContent({
                   {fr ? detail.actionFr : detail.actionEn}
                   <span aria-hidden="true">→</span>
                 </Link>
+              
               </div>
+              <div className={index % 2 === 1 ? 'md:order-1 md:sticky md:top-24' : 'md:sticky md:top-24'}>
+                {visibleOffers[index].image && (
+                  <ScrollServiceImage
+                    src={visibleOffers[index].image!.src}
+                    alt={visibleOffers[index].image!.alt}
+                    index={index}
+                  />
+                )}
+              </div></div>
             </motion.section>
           ))}
         </div>
