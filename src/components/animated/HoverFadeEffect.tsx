@@ -67,18 +67,18 @@ function HoverFadeEffect({
             isMouseEnter && itemId === isMouseEnter.id
               ? {
                   rotate: [90, 90, 0, 0],
-                  width: compact ? ['108px', '108px', '108px', 'calc(100% - 24px)'] : ['50%', '50%', '50%', '100%'],
-                  height: compact ? ['108px', '108px', '108px', 'calc(100% - 24px)'] : ['50%', '50%', '50%', '100%'],
+                  width: compact ? ['38%', '38%', '38%', '94%'] : ['50%', '50%', '50%', '100%'],
+                  height: compact ? ['46%', '46%', '46%', '88%'] : ['50%', '50%', '50%', '100%'],
                   opacity: [0, 1, 1, 1],
                 }
               : {
                   rotate: [0, 0, 0, 90, 90],
-                  width: compact ? ['calc(100% - 24px)', 'calc(100% - 24px)', '108px', '108px', '108px'] : ['100%', '100%', '50%', '50%', '50%'],
-                  height: compact ? ['calc(100% - 24px)', 'calc(100% - 24px)', '108px', '108px', '108px'] : ['100%', '100%', '50%', '50%', '50%'],
+                  width: compact ? ['94%', '94%', '38%', '38%', '38%'] : ['100%', '100%', '50%', '50%', '50%'],
+                  height: compact ? ['88%', '88%', '46%', '46%', '46%'] : ['100%', '100%', '50%', '50%', '50%'],
                   opacity: [1, 1, 1, 0],
                 }
           }
-          transition={{ duration: 1 }}
+          transition={compact ? { duration: 1.05, ease: 'easeInOut' } : { duration: 1 }}
           className={`flex items-center text-center justify-center absolute z-10 ${compact ? 'p-4' : 'h-[50%] w-[50%] p-10'}`}
         >
           <motion.div
@@ -107,22 +107,22 @@ function HoverFadeEffect({
           <Image
             src="/patternTR3.svg"
             alt=""
-            height={60}
-            width={60}
+            height={compact ? 34 : 60}
+            width={compact ? 34 : 60}
             className="absolute top-0 right-0"
           />
           <Image
             src="/patternBL3.svg"
             alt=""
-            height={60}
-            width={60}
+            height={compact ? 34 : 60}
+            width={compact ? 34 : 60}
             className="absolute bottom-0 left-0"
           />
           <Image
             src="/patternBR3.svg"
             alt=""
-            height={60}
-            width={60}
+            height={compact ? 34 : 60}
+            width={compact ? 34 : 60}
             className="absolute bottom-0 right-0"
           />
         </motion.div>
