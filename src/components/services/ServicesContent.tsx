@@ -223,7 +223,7 @@ export default function ServicesContent({
                 </ul>
                 <p className="leading-relaxed mb-7">{fr ? detail.noteFr : detail.noteEn}</p>
                 <Link
-                  href="/contact"
+                  href={`/contact?service=${['communication', 'training', 'futures', 'audiovisual'][index]}`}
                   className="inline-flex items-center gap-3 border-b border-primary pb-1 font-bold text-primary transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {fr ? detail.actionFr : detail.actionEn}
