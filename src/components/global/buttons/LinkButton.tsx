@@ -14,7 +14,7 @@ function LinkButton({ link, textEn, textFr, className, query }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
     <Link
-      className={`flex items-center text-background justify-center bg-primary border border-primary px-4 py-[10px] hover:bg-transparent hover:text-primary transform duration-500  font-bold ${className}`}
+      className={`rakonto-button rakonto-button-primary ${className}`}
       href={{ pathname: link, query: { slug: query } }}
     >
       {selectedLanguage === 'Fr' ? textFr : textEn}
