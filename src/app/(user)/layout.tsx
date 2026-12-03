@@ -56,14 +56,18 @@ export default async function RootLayout({
     );
 
   const serviceLink: INavLinks = {
-    nameEn: 'Services & Expertise',
-    nameFr: 'Services & Expertise',
+    nameEn: 'Collaborate',
+    nameFr: 'Collaborer',
     link: '/services',
   } as INavLinks;
 
   const withServices = (links: INavLinks[]): INavLinks[] => {
     const renamed = renameOffers(links);
-    if (renamed.some((link) => link.link === '/services')) return renamed;
+    if (renamed.some((link) => link.link === '/services')) {
+      return renamed.map((link) => link.link === '/services'
+        ? { ...link, nameEn: 'Collaborate', nameFr: 'Collaborer' }
+        : link);
+    }
     const opportunityIndex = renamed.findIndex((link) => link.nameEn === 'Opportunities');
     const result = [...renamed];
     result.splice(opportunityIndex >= 0 ? opportunityIndex + 1 : result.length, 0, serviceLink);
