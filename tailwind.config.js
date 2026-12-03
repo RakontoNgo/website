@@ -20,6 +20,10 @@ module.exports = {
         tertiary: '#febe10',
         quaternary: '#dd6d48',
         fifth: '#24a3e3',
+        'forest-dark': '#184f39',
+        'apple-light': '#c9e4bf',
+        'sun-light': '#f7eb67',
+        'earth-light': '#e1a17c',
       },
       maxWidth: {
         content: '1700px',
