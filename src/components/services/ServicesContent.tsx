@@ -74,7 +74,7 @@ export default function ServicesContent({
           transition={{ duration: 0.65, ease: "easeOut" }}
           className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-6"
         >
-          Services & Expertise
+          {fr ? 'Collaborer avec nous' : 'Collaborate with us'}
         </motion.h1>
         <motion.p
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
