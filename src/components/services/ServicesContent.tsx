@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import HoverFadeEffect from '../animated/HoverFadeEffect';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
@@ -108,13 +109,12 @@ export default function ServicesContent({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
-  const visibleOffers: EditableService[] = services.length > 0
-    ? services
-    : offers.map((offer, index) => ({
-        ...offer,
-        id: `preview-${index}`,
-        image: images[index],
-      }));
+  const visibleOffers: EditableService[] = offers.map((offer, index) => ({
+    ...offer,
+    ...(services[index] || {}),
+    id: services[index]?.id || `preview-${index}`,
+    image: services[index]?.image || images[index],
+  }));
 
   return (
     <main className="w-full px-4 md:px-6 pt-28 pb-20">
@@ -138,46 +138,46 @@ export default function ServicesContent({
             ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
             : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
         </motion.p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
           {visibleOffers.map((offer, index) => (
-            <motion.section
+            <motion.div
               key={offer.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: reduceMotion ? 0 : (index % 2) * 0.12, ease: "easeOut" }}
-              className="group border border-primary rounded-xl overflow-hidden flex flex-col sm:flex-row min-h-[260px] transition-colors duration-300 hover:bg-primary/5"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.6, delay: reduceMotion ? 0 : (index % 2) * 0.12 }}
+              className="group relative overflow-hidden bg-primary/10"
             >
-              {offer.image && (
-                <div className="relative w-full h-44 sm:h-auto sm:w-[38%] sm:shrink-0">
-                  <Image
-                    src={offer.image.src}
-                    alt={offer.image.alt}
-                    fill
-                    sizes="(min-width: 768px) 20vw, (min-width: 640px) 38vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                  />
+              <div className="relative aspect-[4/3] w-full">
+                {offer.image ? (
+                  <HoverFadeEffect
+                    compact
+                    flushCorners
+                    link={`#service-${index + 1}`}
+                    itemId={offer.id}
+                    backgroundImage={offer.image.src}
+                    altImage={offer.image.alt}
+                    className="h-full w-full"
+                  >
+                    <span className="font-francoisOne text-lg md:text-2xl text-primary">
+                      {fr ? 'Découvrir' : 'Explore'} →
+                    </span>
+                  </HoverFadeEffect>
+                ) : (
+                  <Link href={`#service-${index + 1}`} className="absolute inset-0 bg-primary/15" aria-label={fr ? offer.titleFr : offer.titleEn} />
+                )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 pt-16 md:p-7 md:pt-24">
+                  <p className="font-josefin text-sm text-white/80 mb-2">0{index + 1}</p>
+                  <h2 className="font-francoisOne text-2xl lg:text-3xl text-white leading-tight">
+                    {fr ? offer.titleFr : offer.titleEn}
+                  </h2>
                 </div>
-              )}
-              <div className="p-5 md:p-6 flex flex-col flex-1">
-              <p className="font-josefin text-primary mb-2">
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <h2 className="font-francoisOne text-xl lg:text-2xl text-primary mb-3">
-                {fr ? offer.titleFr : offer.titleEn}
-              </h2>
-              <p className="font-josefin text-sm lg:text-base leading-relaxed mb-5">
-                {fr ? offer.textFr : offer.textEn}
-              </p>
-              <Link href="/contact" className="inline-block mt-auto font-josefin text-sm uppercase underline underline-offset-4 text-primary transition-opacity hover:opacity-70">
-                {fr ? 'Parlons de votre projet' : 'Discuss your project'}
-              </Link>
               </div>
-            </motion.section>
+            </motion.div>
           ))}
         </div>
 
-        <div className="mt-20 space-y-16 md:space-y-20">
+        <div className="mt-24 space-y-24 md:space-y-36">
           {details.map((detail, index) => (
             <motion.section
               key={detail.headlineEn}
@@ -185,22 +185,41 @@ export default function ServicesContent({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="grid gap-6 border-t border-primary/30 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-12"
+              id={`service-${index + 1}`}
+              className="scroll-mt-24 grid gap-7 items-center md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
-              <div>
-                <p className="font-josefin text-sm text-primary mb-3">
-                  {String(index + 1).padStart(2, '0')}
+              <div className={index % 2 === 1 ? 'md:order-2' : ''}>
+                <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
+                  {fr ? 'Notre expertise' : 'Our expertise'} / 0{index + 1}
                 </p>
-                <h2 className="font-francoisOne text-2xl md:text-3xl text-primary mb-4">
-                  {fr ? visibleOffers[index]?.titleFr || offers[index].titleFr : visibleOffers[index]?.titleEn || offers[index].titleEn}
+                <h2 className="font-francoisOne text-3xl md:text-4xl text-primary mb-5 leading-tight">
+                  {fr ? visibleOffers[index].titleFr : visibleOffers[index].titleEn}
                 </h2>
-                <p className="font-josefin text-lg leading-relaxed">
+                <p className="font-josefin text-xl md:text-2xl leading-relaxed mb-7">
                   {fr ? detail.headlineFr : detail.headlineEn}
                 </p>
+                {visibleOffers[index].image && (
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.75 }}
+                    className="relative aspect-[5/4] overflow-hidden bg-primary/5"
+                  >
+                    <Image
+                      src={visibleOffers[index].image.src}
+                      alt={visibleOffers[index].image.alt}
+                      fill
+                      sizes="(min-width: 768px) 42vw, 100vw"
+                      className="object-cover transition-transform duration-700 motion-safe:hover:scale-105"
+                    />
+                  </motion.div>
+                )}
               </div>
-              <div className="font-josefin">
+              <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-1' : ''}`}>
                 <p className="leading-relaxed mb-5">{fr ? detail.audienceFr : detail.audienceEn}</p>
-                <ul className="space-y-2 mb-6">
+                <h3 className="font-francoisOne text-xl text-primary mb-4">{fr ? 'Ce que nous proposons' : 'What we offer'}</h3>
+                <ul className="space-y-3 mb-8">
                   {(fr ? detail.formatsFr : detail.formatsEn).map((format) => (
                     <li key={format} className="flex gap-3">
                       <span className="text-primary" aria-hidden="true">—</span>
@@ -226,7 +245,7 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-20 border-t border-primary pt-10 md:pt-14"
+          className="mt-28 bg-primary/10 p-8 md:p-14"
         >
           <p className="font-josefin uppercase tracking-widest text-primary mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
