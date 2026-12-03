@@ -207,8 +207,8 @@ export default function ServicesContent({
                     className="relative aspect-[5/4] overflow-hidden bg-primary/5"
                   >
                     <Image
-                      src={visibleOffers[index].image.src}
-                      alt={visibleOffers[index].image.alt}
+                      src={visibleOffers[index].image!.src}
+                      alt={visibleOffers[index].image!.alt}
                       fill
                       sizes="(min-width: 768px) 42vw, 100vw"
                       className="object-cover transition-transform duration-700 motion-safe:hover:scale-105"
