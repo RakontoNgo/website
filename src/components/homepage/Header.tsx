@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import BasicText from '../global/text/BasicText';
 import { IHomeHeader } from '../../../types';
@@ -31,14 +32,15 @@ function Header({ data }: IProps) {
               {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
             </p>
           </div>
-          <div className="relative aspect-video">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/UnkXJ976mKo?autoplay=1&mute=1&loop=1&playlist=UnkXJ976mKo&playsinline=1&rel=0"
-              title={fr ? "Vidéo de Rakonto" : "Rakonto video"}
-              className="absolute inset-0 h-full w-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
+          <div className="relative">
+            <Image
+              src="/backgroundHome/rakonto-website-banner-2.webp"
+              alt="Rakonto"
+              width={1200}
+              height={800}
+              priority
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="block h-auto w-full object-contain"
             />
             <span aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
             <span aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
