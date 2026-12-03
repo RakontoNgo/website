@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import HoverFadeEffect from '../animated/HoverFadeEffect';
+import ScrollServiceImage from './ScrollServiceImage';
 
 const offers = [
   {
@@ -186,9 +186,9 @@ export default function ServicesContent({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
               id={`service-${index + 1}`}
-              className="scroll-mt-24 grid gap-7 items-center md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
+              className="scroll-mt-24 grid gap-7 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
-              <div className={index % 2 === 1 ? 'md:order-2' : ''}>
+              <div className={index % 2 === 1 ? 'md:order-2 md:sticky md:top-24' : 'md:sticky md:top-24'}>
                 <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
                   {fr ? 'Notre expertise' : 'Our expertise'} / 0{index + 1}
                 </p>
@@ -199,21 +199,11 @@ export default function ServicesContent({
                   {fr ? detail.headlineFr : detail.headlineEn}
                 </p>
                 {visibleOffers[index].image && (
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.75 }}
-                    className="relative aspect-[5/4] overflow-hidden bg-primary/5"
-                  >
-                    <Image
-                      src={visibleOffers[index].image!.src}
-                      alt={visibleOffers[index].image!.alt}
-                      fill
-                      sizes="(min-width: 768px) 42vw, 100vw"
-                      className="object-cover transition-transform duration-700 motion-safe:hover:scale-105"
-                    />
-                  </motion.div>
+                  <ScrollServiceImage
+                    src={visibleOffers[index].image!.src}
+                    alt={visibleOffers[index].image!.alt}
+                    index={index}
+                  />
                 )}
               </div>
               <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-1' : ''}`}>
