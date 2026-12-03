@@ -20,12 +20,12 @@ function SupportUs({ data }: { data: IHomeSupportUs }) {
   return (
     <SectionContainer
       id="supportUs"
-      className=" mt-32 lg:my-0"
+      className="py-12 md:py-20"
       bgImage="/backgroundHome/backgroundfooter.webp"
     >
       <div
         ref={ref}
-        className=" pb-32 relative w-full lg:min-h-[900px] font-josefin  flex flex-col lg:pt-10"
+        className="relative w-full font-josefin flex flex-col"
       >
         <H1
           className="mb-10"
