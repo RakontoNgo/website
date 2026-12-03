@@ -47,14 +47,20 @@ export default function WorkWithUs() {
 
   return (
     <SectionContainer className="pt-12 pb-4 md:pt-20 md:pb-6">
-      <div className="mb-8 md:mb-10">
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+        className="mb-8 md:mb-10"
+      >
         <p className="font-josefin uppercase tracking-widest text-primary mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
         </p>
         <h2 className="font-francoisOne uppercase text-3xl md:text-5xl text-primary">
           {fr ? 'Comment participer ?' : 'How to get involved'}
         </h2>
-      </div>
+      </motion.div>
       <nav aria-label={fr ? 'Parcours sur le site' : 'Explore Rakonto'}>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5">
           {paths.map((path, index) => (
@@ -63,12 +69,12 @@ export default function WorkWithUs() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08 }}
+              transition={{ duration: 0.65, ease: 'easeOut', delay: reduceMotion ? 0 : index * 0.1 }}
               className="h-full"
             >
               <Link
                 href={path.href}
-                className="group flex h-full min-h-[205px] flex-col justify-between rounded-xl bg-primary/10 p-5 md:p-6 text-primary transition-colors duration-300 hover:bg-primary hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group flex h-full min-h-[205px] flex-col justify-between rounded-xl bg-primary/10 p-5 md:p-6 text-primary transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg hover:bg-primary hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="font-josefin text-sm opacity-70">{path.number}</span>
                 <div className="mt-6">
