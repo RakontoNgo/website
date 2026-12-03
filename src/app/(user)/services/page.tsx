@@ -6,7 +6,7 @@ import client from '../../../../sanity/lib/client';
 import urlForImage from '../../../../sanity/lib/image';
 
 export const metadata: Metadata = {
-  title: 'Services & Expertise | Rakonto',
+  title: 'Collaborate with us | Rakonto',
   description:
     'Creative communication, international training, futures workshops and audiovisual storytelling for organisations and cultural initiatives.',
 };
