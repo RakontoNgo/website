@@ -7,10 +7,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 interface Props {
   src: string;
   alt: string;
-  index: number;
 }
 
-export default function ScrollServiceImage({ src, alt, index }: Props) {
+export default function ScrollServiceImage({ src, alt }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -36,9 +35,6 @@ export default function ScrollServiceImage({ src, alt, index }: Props) {
         />
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-      <span className="pointer-events-none absolute bottom-3 right-5 font-francoisOne text-[clamp(5rem,13vw,13rem)] leading-none text-white/65">
-        0{index + 1}
-      </span>
     </div>
   );
 }
