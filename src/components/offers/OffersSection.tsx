@@ -102,6 +102,17 @@ function OffersSection({
 
   return (
     <SectionContainer className=" w-full  pt-16">
+      <div className="w-full mb-10">
+        <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
+        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
+          {selectedLanguage === 'Fr' ? 'Opportunités' : 'Opportunities'}
+        </h1>
+        <p className="font-josefin text-lg md:text-xl max-w-3xl leading-relaxed">
+          {selectedLanguage === 'Fr'
+            ? 'Découvrez nos échanges internationaux, formations, résidences et autres occasions de créer et d’apprendre ensemble.'
+            : 'Explore our international exchanges, training courses, residencies and other ways to create and learn together.'}
+        </p>
+      </div>
       <OffersFilter
         offersFilter={offersFilter}
         setOffersFilter={setOffersFilter}
