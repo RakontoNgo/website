@@ -12,7 +12,7 @@ function ProjectCard({ item }: { item: IProject }) {
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
   const imageSrc = item.mainImage?.asset
-    ? urlForImage(item.mainImage.asset).width(900).height(560).fit('crop').url()
+    ? urlForImage(item.mainImage.asset).width(900).height(900).fit('crop').url()
     : null;
 
   return (
@@ -24,7 +24,7 @@ function ProjectCard({ item }: { item: IProject }) {
       className="group h-full overflow-hidden rounded-xl border border-primary/30 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
     >
       {imageSrc && (
-        <div className="relative h-52 md:h-60 w-full overflow-hidden bg-primary/5">
+        <div className="relative aspect-square w-full overflow-hidden bg-primary/5">
           <HoverFadeEffect
             compact
             link={`/projects/${item.slug.current}`}
@@ -33,8 +33,8 @@ function ProjectCard({ item }: { item: IProject }) {
             altImage={item.mainImage.alt || (fr ? item.title : item.titleEn)}
             className="h-full w-full text-textColor"
           >
-            <span className="font-francoisOne text-xl text-primary text-center">
-              {fr ? item.title : item.titleEn}
+            <span className="block max-h-40 overflow-hidden text-ellipsis font-josefin text-sm leading-relaxed text-primary text-center">
+              {fr ? item.descriptionFR : item.descriptionEN}
             </span>
           </HoverFadeEffect>
         </div>
@@ -54,9 +54,6 @@ function ProjectCard({ item }: { item: IProject }) {
           <h2 className="font-francoisOne text-primary text-xl md:text-2xl leading-tight mb-3">
             {fr ? item.title : item.titleEn}
           </h2>
-          <p className="text-sm leading-relaxed mb-5">
-            {fr ? item.descriptionFR : item.descriptionEN}
-          </p>
           <div className="mt-auto flex items-center justify-between gap-4 text-primary">
             <span className="text-sm">{item.projectYear?.year}</span>
             <span className="font-bold text-sm uppercase">
