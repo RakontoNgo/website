@@ -46,13 +46,13 @@ export default function WorkWithUs() {
   ];
 
   return (
-    <SectionContainer className="pt-12 pb-4 md:pt-20 md:pb-6">
+    <SectionContainer className="py-12 md:py-20">
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="mb-8 md:mb-10"
+        className="mb-6 md:mb-10"
       >
         <p className="font-josefin uppercase tracking-widest text-primary mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
@@ -62,7 +62,7 @@ export default function WorkWithUs() {
         </h2>
       </motion.div>
       <nav aria-label={fr ? 'Parcours sur le site' : 'Explore Rakonto'}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {paths.map((path, index) => (
             <motion.div
               key={path.href}
