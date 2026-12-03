@@ -8,7 +8,6 @@ interface IProps {
   children: React.ReactNode;
   nameEn: string;
   nameFr: string;
-  height?: string;
 }
 
 function OverlayMenu({
