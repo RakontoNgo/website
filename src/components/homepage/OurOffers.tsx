@@ -17,7 +17,7 @@ function OurOffers({ data }: { data: IHomeOurOffersSection }) {
       bgImage="/backgroundHome/backgroundOffers.webp"
       className=""
     >
-      <div ref={ref} className="flex flex-col items-center py-52">
+      <div ref={ref} className="flex flex-col items-center py-20 md:py-32">
         {inView && (
           <SlideUp duration={1.2} className="text-center lg:w-full ">
             <H1
