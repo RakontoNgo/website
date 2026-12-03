@@ -211,3 +211,13 @@ body[data-typography='contemporary'] .font-francoisOne {
 .brand-earth-frame::after {
   background-color: #184f39;
 }
+
+.brand-earth-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/brand/bonhomme-forest.svg') no-repeat right -35px center / auto 125%;
+  opacity: .08;
+}
