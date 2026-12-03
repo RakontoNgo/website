@@ -39,9 +39,9 @@ function ContactForm() {
   const fieldClass = 'mt-2 w-full border border-primary/40 bg-transparent px-4 py-3 font-josefin text-base outline-none transition-colors focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/30';
   const labelClass = 'block font-josefin text-base font-medium';
   const selectedCategory = categories.find((item) => item.value === category) || categories[0];
-  const submitLabel = status === 'sending'
-    ? (fr ? 'Envoi en cours…' : 'Sending…')
-    : (fr ? 'Envoyer ma demande →' : 'Send enquiry →');
+  const sendingLabel = fr ? 'Envoi en cours…' : 'Sending…';
+  const readyLabel = fr ? 'Envoyer ma demande →' : 'Send enquiry →';
+  const submitLabel = status === 'sending' ? sendingLabel : readyLabel;
 
   const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -98,7 +98,7 @@ function ContactForm() {
               <input id="contact-name" type="text" name="user_name" autoComplete="name" required className={fieldClass} />
             </div>
             <div>
-              <label htmlFor="contact-email" className={labelClass}>Email *</label>
+              <label htmlFor="contact-email" className={labelClass}>{fr ? "Adresse e-mail" : "Email address"} *</label>
               <input id="contact-email" type="email" name="user_email" autoComplete="email" required className={fieldClass} />
             </div>
           </div>
@@ -142,9 +142,9 @@ function ContactForm() {
           </div>
           {/* Keep the existing EmailJS template variable so additional fields reach the inbox. */}
           <input type="hidden" name="message" value={summary} readOnly />
-          <label className="flex items-start gap-3 font-josefin text-sm leading-relaxed">
-            <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-primary" />
-            <span>{fr ? 'J’accepte que Rakonto utilise les informations fournies pour répondre à ma demande.' : 'I agree that Rakonto may use the information provided to respond to my enquiry.'} *</span>
+          <label htmlFor="contact-consent" className="flex items-start gap-3 font-josefin text-sm leading-relaxed">
+            <input id="contact-consent" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-primary" />
+            {fr ? 'J’accepte que Rakonto utilise les informations fournies pour répondre à ma demande.' : 'I agree that Rakonto may use the information provided to respond to my enquiry.'} *
           </label>
           {status === 'error' && (
             <p role="alert" className="font-josefin text-sm text-red-700">
