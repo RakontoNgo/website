@@ -83,7 +83,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
         className="mb-10"
       >
         <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
-        <h1 className="font-francoisOne uppercase text-4xl md:text-6xl text-primary mb-5">
+        <h1 className="font-francoisOne uppercase text-4xl md:text-5xl xl:text-6xl leading-[1.08] text-primary mb-5">
           {fr ? 'Opportunités' : 'Opportunities'}
         </h1>
         <p className="font-josefin text-lg md:text-xl max-w-3xl leading-relaxed">
@@ -226,7 +226,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                     )}
                     <Link
                       href={`/offers/${item.slug.current}`}
-                      className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 font-josefin font-bold text-background transition-opacity hover:opacity-85"
+                      className="rakonto-button rakonto-button-primary"
                     >
                       {actionLabel}
                     </Link>
