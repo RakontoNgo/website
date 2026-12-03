@@ -10,58 +10,83 @@ export default function WorkWithUs() {
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
 
-  const expertise = fr
-    ? [
-        'Communication de projets européens',
-        'Formations internationales',
-        'Ateliers d’imagination et de futurs',
-        'Création audiovisuelle',
-      ]
-    : [
-        'European project communication',
-        'International training courses',
-        'Futures & imagination workshops',
-        'Audiovisual storytelling',
-      ];
+  const paths = [
+    {
+      href: '/offers',
+      titleFr: 'Rejoindre une opportunité',
+      titleEn: 'Join an opportunity',
+      descriptionFr: 'Échanges, formations, volontariat et résidences.',
+      descriptionEn: 'Exchanges, training, volunteering and residencies.',
+      number: '01',
+    },
+    {
+      href: '/projects',
+      titleFr: 'Explorer nos projets',
+      titleEn: 'Explore our projects',
+      descriptionFr: 'Découvrez ce que nous imaginons et créons ensemble.',
+      descriptionEn: 'Discover what we imagine and create together.',
+      number: '02',
+    },
+    {
+      href: '/services',
+      titleFr: 'Travailler avec nous',
+      titleEn: 'Work with us',
+      descriptionFr: 'Art, éducation et audiovisuel au service de vos projets.',
+      descriptionEn: 'Art, education and audiovisual expertise for your projects.',
+      number: '03',
+    },
+    {
+      href: '/make-a-donation',
+      titleFr: 'Soutenir Rakonto',
+      titleEn: 'Support Rakonto',
+      descriptionFr: 'Aidez-nous à faire vivre nos initiatives associatives.',
+      descriptionEn: 'Help us keep our community initiatives growing.',
+      number: '04',
+    },
+  ];
 
   return (
-    <SectionContainer className="py-16 md:py-24">
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16 border-t border-primary pt-10 md:pt-14"
-      >
-        <div>
-          <p className="font-josefin uppercase tracking-widest text-primary mb-4">
-            {fr ? 'Collaborer avec Rakonto' : 'Collaborate with Rakonto'}
-          </p>
-          <h2 className="font-francoisOne text-primary uppercase text-4xl md:text-5xl leading-tight">
-            {fr ? 'Travailler avec nous' : 'Work with us'}
-          </h2>
+    <SectionContainer className="py-12 md:py-20">
+      <div className="mb-8 md:mb-10">
+        <p className="font-josefin uppercase tracking-widest text-primary mb-3">
+          {fr ? 'À vous de choisir' : 'Find your way'}
+        </p>
+        <h2 className="font-francoisOne uppercase text-3xl md:text-5xl text-primary">
+          {fr ? 'Comment participer ?' : 'How to get involved'}
+        </h2>
+      </div>
+      <nav aria-label={fr ? 'Parcours sur le site' : 'Explore Rakonto'}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5">
+          {paths.map((path, index) => (
+            <motion.div
+              key={path.href}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08 }}
+              className="h-full"
+            >
+              <Link
+                href={path.href}
+                className="group flex h-full min-h-[205px] flex-col justify-between rounded-xl bg-primary/10 p-5 md:p-6 text-primary transition-colors duration-300 hover:bg-primary hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span className="font-josefin text-sm opacity-70">{path.number}</span>
+                <div className="mt-6">
+                  <h3 className="font-francoisOne uppercase text-xl md:text-2xl leading-tight mb-3">
+                    {fr ? path.titleFr : path.titleEn}
+                  </h3>
+                  <p className="font-josefin text-sm leading-relaxed">
+                    {fr ? path.descriptionFr : path.descriptionEn}
+                  </p>
+                </div>
+                <span aria-hidden="true" className="mt-5 font-josefin text-xl self-end transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </motion.div>
+          ))}
         </div>
-        <div className="font-josefin">
-          <p className="text-lg md:text-xl leading-relaxed mb-6">
-            {fr
-              ? 'Nous mettons nos pratiques artistiques, éducatives et audiovisuelles au service de vos projets. Ensemble, imaginons d’autres façons de créer, de raconter et de transmettre.'
-              : 'We bring our artistic, educational and audiovisual practices to your projects. Together, we can imagine new ways to create, tell stories and share knowledge.'}
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 mb-8 text-primary">
-            {expertise.map((item) => (
-              <li key={item} className="border-b border-primary/30 pb-3">
-                {item}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/services"
-            className="inline-flex items-center justify-center bg-primary text-background px-6 py-3 font-bold uppercase transition-opacity hover:opacity-85"
-          >
-            {fr ? 'Découvrir nos services' : 'Explore our services'}
-          </Link>
-        </div>
-      </motion.div>
+      </nav>
     </SectionContainer>
   );
 }
