@@ -29,8 +29,8 @@ export default function WorkWithUs() {
     },
     {
       href: '/services',
-      titleFr: 'Travailler avec nous',
-      titleEn: 'Work with us',
+      titleFr: 'Collaborons ensemble',
+      titleEn: 'Let’s collaborate',
       descriptionFr: 'Art, éducation et audiovisuel au service de vos projets.',
       descriptionEn: 'Art, education and audiovisual expertise for your projects.',
       number: '03',
