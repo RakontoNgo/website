@@ -31,7 +31,7 @@ function LastestArticles({ data, articles }: IProps) {
         <div className="mt-8 grid gap-8 md:grid-cols-5 md:gap-12">
           <Link href={`/articles/${featured.slug.current}`} className="group block md:col-span-3">
             {featured.mainImage?.asset && (
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="brand-editorial-photo relative aspect-[4/3] overflow-hidden">
                 <Image src={urlForImage(featured.mainImage.asset).width(1200).url()} alt={featured.mainImage.alt || featured.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
               </div>
             )}
@@ -52,8 +52,8 @@ function LastestArticles({ data, articles }: IProps) {
                     <h2 className="mt-2 font-francoisOne text-xl leading-tight text-primary group-hover:underline md:text-2xl">{fr ? item.title : item.titleEn} ↗</h2>
                   </div>
                   {item.mainImage?.asset && (
-                    <div className="relative aspect-square w-20 shrink-0 overflow-hidden md:w-24">
-                      <Image src={urlForImage(item.mainImage.asset).width(300).url()} alt={item.mainImage.alt || item.title} fill sizes="96px" className="object-cover" />
+                    <div className="brand-editorial-photo relative aspect-square w-20 shrink-0 overflow-hidden md:w-24">
+                      <Image src={urlForImage(item.mainImage.asset).width(300).url()} alt={item.mainImage.alt || item.title} fill sizes="96px" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                     </div>
                   )}
                 </div>
