@@ -21,12 +21,13 @@ function ProjectCard({ item }: { item: IProject }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.55, ease: 'easeOut' }}
-      className="group h-full overflow-hidden rounded-xl border border-primary/30 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
+      className="group h-full overflow-hidden border border-primary/30 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
     >
       {imageSrc && (
         <div className="relative aspect-square w-full overflow-hidden bg-primary/5">
           <HoverFadeEffect
             compact
+            flushCorners
             link={`/projects/${item.slug.current}`}
             itemId={item._id}
             backgroundImage={imageSrc}
