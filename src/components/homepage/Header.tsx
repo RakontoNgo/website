@@ -7,6 +7,7 @@ import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import BasicText from '../global/text/BasicText';
 import { IHomeHeader } from '../../../types';
 import LinkButton from '../global/buttons/LinkButton';
+import urlForImage from '../../../sanity/lib/image';
 
 interface IProps {
   data: IHomeHeader;
@@ -16,6 +17,7 @@ function Header({ data }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduced = useReducedMotion();
+  const headline = (fr ? data.headlineFr || 'Imaginons\ndes futurs\ndésirables' : data.headlineEn || 'Envisioning\ndesirable\nfutures').split('\n').filter(line => line.trim());
   const entrance = (delay: number, x = 0, y = 24) => ({
     initial: reduced ? false as const : { opacity: 0, x, y },
     animate: { opacity: 1, x: 0, y: 0 },
@@ -28,21 +30,21 @@ function Header({ data }: IProps) {
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
           <div className="relative z-10 lg:pr-8">
             <motion.p initial={entrance(0.05).initial} animate={entrance(0.05).animate} transition={entrance(0.05).transition} className="mb-6 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
-              {fr ? 'Art · Éducation · Imaginaires' : 'Art · Education · Imagination'}
+              {fr ? data.eyebrowFr || 'Art · Éducation · Imaginaires' : data.eyebrowEn || 'Art · Education · Imagination'}
             </motion.p>
             <h1 className="font-francoisOne text-[clamp(2.7rem,6.5vw,7rem)] font-bold uppercase leading-[0.98] tracking-tight text-primary">
-              <motion.span initial={entrance(0.15, 0, 36).initial} animate={entrance(0.15, 0, 36).animate} transition={entrance(0.15, 0, 36).transition} className="block">{fr ? 'Imaginons' : 'Envisioning'}</motion.span>
-              <motion.span initial={entrance(0.3, 0, 36).initial} animate={entrance(0.3, 0, 36).animate} transition={entrance(0.3, 0, 36).transition} className="block">{fr ? 'des futurs' : 'desirable'}</motion.span>
-              <motion.span initial={entrance(0.45, 0, 36).initial} animate={entrance(0.45, 0, 36).animate} transition={entrance(0.45, 0, 36).transition} className="block">{fr ? 'désirables' : 'futures'}<span className="text-tertiary">.</span></motion.span>
+              {headline.map((line, index) => (
+                <motion.span key={line} initial={entrance(0.15 + index * 0.15, 0, 36).initial} animate={entrance(0.15 + index * 0.15, 0, 36).animate} transition={entrance(0.15 + index * 0.15, 0, 36).transition} className="block">{line}{index === headline.length - 1 && !line.endsWith('.') && <span className="text-tertiary">.</span>}</motion.span>
+              ))}
             </h1>
             <motion.p initial={entrance(0.65).initial} animate={entrance(0.65).animate} transition={entrance(0.65).transition} className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
-              {fr ? "À travers l’art et l’éducation non-formelle" : 'Through art and non-formal education'}
+              {fr ? data.subtitleFr || 'À travers l’art et l’éducation non-formelle' : data.subtitleEn || 'Through art and non-formal education'}
             </motion.p>
           </div>
           <motion.div initial={entrance(0.2, 24, 0).initial} animate={entrance(0.2, 24, 0).animate} transition={entrance(0.2, 24, 0).transition} className="relative">
             <Image
-              src="/backgroundHome/rakonto-website-banner-2.webp"
-              alt="Rakonto"
+              src={data.heroImage?.asset ? urlForImage(data.heroImage.asset).width(1600).url() : "/backgroundHome/rakonto-website-banner-2.webp"}
+              alt={data.heroImage?.alt || "Rakonto"}
               width={1200}
               height={800}
               priority
