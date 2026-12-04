@@ -432,3 +432,41 @@ export interface IRakontoNumbers {
     titleFr: string;
   }[];
 }
+
+export interface ICommunityPage {
+  headlineFr?: string;
+  headlineEn?: string;
+  introFr?: string;
+  introEn?: string;
+  memberButtonFr?: string;
+  memberButtonEn?: string;
+  discordButtonFr?: string;
+  discordButtonEn?: string;
+  diagramLabelFr?: string;
+  diagramLabelEn?: string;
+  involvementLabelFr?: string;
+  involvementLabelEn?: string;
+  joinLabelFr?: string;
+  joinLabelEn?: string;
+  expectLabelFr?: string;
+  expectLabelEn?: string;
+  teamLabelFr?: string;
+  teamLabelEn?: string;
+  teamTitleFr?: string;
+  teamTitleEn?: string;
+  teamTextFr?: string;
+  teamTextEn?: string;
+  teamButtonFr?: string;
+  teamButtonEn?: string;
+  donationTitleFr?: string;
+  donationTitleEn?: string;
+  donationTextFr?: string;
+  donationTextEn?: string;
+  donationButtonFr?: string;
+  donationButtonEn?: string;
+  membershipLink?: string;
+  discordLink?: string;
+  teamLink?: string;
+  donationLink?: string;
+  circles?: { nameFr?: string; nameEn?: string; taglineFr?: string; taglineEn?: string; joinFr?: string; joinEn?: string; expectFr?: string; expectEn?: string; actionFr?: string; actionEn?: string; actionLink?: string }[];
+}
