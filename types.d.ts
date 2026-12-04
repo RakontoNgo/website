@@ -393,6 +393,7 @@ export interface IMondayClmnArray {
 }
 
 export interface ITeam extends SanityDocument {
+  teamGroup?: string;
   firstName: string;
   lastName?: string;
   roleFr: string;
