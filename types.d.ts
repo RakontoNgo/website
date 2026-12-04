@@ -158,7 +158,16 @@ export interface IHomeOurProjectSection {
   };
 }
 
+export interface IEngagementCard {
+  titleEn: string;
+  titleFr: string;
+  descriptionEn: string;
+  descriptionFr: string;
+  href: string;
+}
+
 export interface IHomeHeader {
+  engagementCards?: IEngagementCard[];
   eyebrowEn?: string;
   eyebrowFr?: string;
   headlineEn?: string;
