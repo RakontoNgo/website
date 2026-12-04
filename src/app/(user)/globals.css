@@ -294,3 +294,45 @@ body[data-typography='contemporary'] .font-francoisOne {
 @media (prefers-reduced-motion: reduce) {
   .brand-editorial-photo::after { transition: none; transform: none; }
 }
+
+
+/* Navigation feedback, shared across typography modes. */
+.rakonto-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #13795f;
+  transition: transform .15s ease, color .2s ease;
+}
+.rakonto-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  background: #febe10;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.rakonto-nav-link:hover::after,
+.rakonto-nav-link:focus-visible::after,
+.rakonto-nav-link:active::after,
+.rakonto-nav-link[aria-current='page']::after { transform: scaleX(1); }
+.rakonto-nav-link[aria-current='page'] { font-weight: 700; }
+.rakonto-nav-link:active, .rakonto-overlay-link:active { transform: scale(.96); }
+.rakonto-overlay-link {
+  display: inline-block;
+  transition: color .2s ease, transform .15s ease;
+}
+.rakonto-overlay-link:hover,
+.rakonto-overlay-link:focus-visible,
+.rakonto-overlay-link[aria-current='page'] { color: #febe10; }
+.rakonto-nav-link:focus-visible,
+.rakonto-overlay-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .rakonto-nav-link, .rakonto-nav-link::after, .rakonto-overlay-link { transition: none; }
+  .rakonto-nav-link:active, .rakonto-overlay-link:active { transform: none; }
+}
