@@ -57,25 +57,41 @@ export default function AboutContent({ banner, sections, roots, mission, history
     <main className="w-full pt-28 font-josefin">
       <section className={`${inner} pb-12 md:pb-20`}>
         <p className={`${label} text-primary`}>{fr ? 'À propos — Association indépendante' : 'About us — An independent nonprofit'}</p>
-        <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-5xl md:text-7xl xl:text-8xl uppercase text-primary leading-[1.05] max-w-5xl mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
+        <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-3xl sm:text-4xl md:text-[clamp(1.6rem,3.3vw,3.5rem)] uppercase text-primary leading-[1.1] lg:whitespace-nowrap mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
         <Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" />
-        <div className="grid md:grid-cols-2 gap-6 md:gap-12 mt-10">
+        <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
           <h2 className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</h2>
-          {sections[0] && <Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} />}
+          {sections[0] && <div className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></div>}
         </div>
       </section>
       <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
           <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
-          <h2 className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une crise culturelle.' : 'The ecosocial crisis is also a cultural crisis.'}</h2>
-          <div className="grid md:grid-cols-2 gap-8 text-lg"><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></div>
+          <h2 className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></h2>
+          <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
+            <div className="flex justify-center">
+              <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
+                <g fill="none" stroke="#91c98c" strokeWidth="2.5">
+                  <ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" />
+                  <ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" />
+                  <ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" />
+                  <ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" />
+                  <ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" />
+                  <ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" />
+                  <ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" />
+                </g>
+                <circle cx="75" cy="80" r="13" fill="#febe10" />
+              </svg>
+            </div>
+            <div><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></div>
+          </div>
         </div>
       </section>
       <section className={`${inner} py-12 md:py-20`}>
         <p className={`${label} text-primary`}>02 / {fr ? 'Notre démarche' : 'Our approach'}</p>
         <h2 className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</h2>
         <div className="grid md:grid-cols-3 gap-8">
-          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /></motion.article>)}
+          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><p className="text-primary text-sm font-bold leading-relaxed mt-5">{(fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking'))}</p></motion.article>)}
         </div>
       </section>
       <section className="bg-apple-light/50 py-12 md:py-20">
