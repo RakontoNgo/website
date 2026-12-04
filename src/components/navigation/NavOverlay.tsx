@@ -40,6 +40,11 @@ function NavOverlay({
             <CloseButton onClick={() => setIsOverlayOpen(false)} />
           </div>
           <div className="flex flex-col space-y-2">
+            {!navLinks.some(item => item.link === '/community') && (
+              <Link href="/community" onClick={() => setIsOverlayOpen(false)} aria-current={isCurrent('/community') ? 'page' : undefined} className="rakonto-overlay-link font-francoisOne text-3xl uppercase leading-tight lg:text-4xl">
+                {selectedLanguage === 'Fr' ? 'Rejoindre la communauté' : 'Join the community'}
+              </Link>
+            )}
             {navLinks.map((item) => (
               <div
                 className="font-francoisOne uppercase text-[50px] lg:text-[65px] leading-none text-background"
