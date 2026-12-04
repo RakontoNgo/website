@@ -105,6 +105,7 @@ interface EditableService {
   textEn: string;
   textFr: string;
   image?: ServiceImage;
+  details?: Partial<(typeof details)[number]> & { actionLink?: string };
 }
 
 export default function ServicesContent({
@@ -123,6 +124,25 @@ export default function ServicesContent({
     id: services[index]?.id || `preview-${index}`,
     image: services[index]?.image || images[index],
   }));
+
+  const visibleDetails = details.map((detail, index) => {
+    const custom = services[index]?.details;
+    return { ...detail,
+      headlineEn: custom?.headlineEn || detail.headlineEn,
+      headlineFr: custom?.headlineFr || detail.headlineFr,
+      audienceEn: custom?.audienceEn || detail.audienceEn,
+      audienceFr: custom?.audienceFr || detail.audienceFr,
+      noteEn: custom?.noteEn || detail.noteEn,
+      noteFr: custom?.noteFr || detail.noteFr,
+      actionEn: custom?.actionEn || detail.actionEn,
+      actionFr: custom?.actionFr || detail.actionFr,
+      bodyEn: custom?.bodyEn?.length ? custom.bodyEn : detail.bodyEn,
+      bodyFr: custom?.bodyFr?.length ? custom.bodyFr : detail.bodyFr,
+      formatsEn: custom?.formatsEn?.length ? custom.formatsEn : detail.formatsEn,
+      formatsFr: custom?.formatsFr?.length ? custom.formatsFr : detail.formatsFr,
+      actionLink: custom?.actionLink,
+    };
+  });
 
   return (
     <main className="w-full px-5 md:px-10 xl:px-12 pt-28 pb-12 md:pb-20">
@@ -186,7 +206,7 @@ export default function ServicesContent({
         </div>
 
         <div className="mt-16 md:mt-24 space-y-16 md:space-y-24">
-          {details.map((detail, index) => (
+          {visibleDetails.map((detail, index) => (
             <motion.section
               key={detail.headlineEn}
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -223,7 +243,7 @@ export default function ServicesContent({
                 </ul>
                 <p className="leading-relaxed mb-7">{fr ? detail.noteFr : detail.noteEn}</p>
                 <Link
-                  href={`/contact?service=${['communication', 'training', 'futures', 'audiovisual'][index]}`}
+                  href={detail.actionLink || `/contact?service=${['communication', 'training', 'futures', 'audiovisual'][index]}`}
                   className="rakonto-button-text"
                 >
                   {fr ? detail.actionFr : detail.actionEn}
