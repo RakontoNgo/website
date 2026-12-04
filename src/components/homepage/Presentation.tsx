@@ -42,8 +42,8 @@ function Presentation({ data }: IProps) {
                 <Image src={urlForImage(item.image.asset).width(1200).url()} alt={item.image.alt || (fr ? item.nameFr : item.nameEn)} fill sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
               </motion.div>
             ))}
-            <span aria-hidden="true" className="absolute left-0 top-0 h-14 w-14 border-l-8 border-t-8 border-tertiary" />
-            <span aria-hidden="true" className="absolute bottom-0 right-0 h-14 w-14 border-b-8 border-r-8 border-tertiary" />
+            <Image src="/patternTL3.svg" alt="" aria-hidden="true" width={100} height={100} className="pointer-events-none absolute left-0 top-0 h-14 w-14" />
+            <Image src="/patternBR3.svg" alt="" aria-hidden="true" width={100} height={100} className="pointer-events-none absolute bottom-0 right-0 h-14 w-14" />
           </div>
           <div className="border-t border-primary/40">
             {items.map((item, index) => (
