@@ -5,6 +5,10 @@ export default defineType({
   type: 'object',
   title: 'Presentation',
   fields: [
+    defineField({ name: 'eyebrowEn', title: 'Section label EN', type: 'string' }),
+    defineField({ name: 'eyebrowFr', title: 'Section label FR', type: 'string' }),
+    defineField({ name: 'headlineEn', title: 'Headline (one line per row) EN', type: 'text' }),
+    defineField({ name: 'headlineFr', title: 'Headline (one line per row) FR', type: 'text' }),
     defineField({
       name: 'textEn',
       title: 'Rakonto description EN',
