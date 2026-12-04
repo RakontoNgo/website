@@ -56,7 +56,7 @@ export default async function Home() {
       />
       <OurOffers data={homePageContent.pageBuilder[4]} />
       <ImagesGallery data={homePageContent.pageBuilder[5]} />
-      <SupportUs data={homePageContent.pageBuilder[6]} />
+      <SupportUs />
     </PageContainer>
   );
 }
