@@ -21,7 +21,13 @@ function LastestArticles({ data, articles }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const [active, setActive] = useState<string | null>(null);
-  const [featured, ...others] = articles.slice(0, 4);
+  const selectedIds = data.featuredArticles?.map(item => item._ref) || [];
+  const ordered = [...articles].sort((a, b) => {
+    const rank = (id: string) => selectedIds.includes(id) ? selectedIds.indexOf(id) : selectedIds.length;
+    return rank(a._id) - rank(b._id);
+  });
+
+  const [featured, ...others] = ordered.slice(0, 4);
 
   return (
     <SectionContainer className="py-12 md:py-20 bg-apple-light/50">
