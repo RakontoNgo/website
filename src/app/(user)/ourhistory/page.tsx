@@ -33,7 +33,7 @@ async function page() {
 
   return (
     <PageContainer>
-      <AboutContent banner={pageContent[0]} sections={textSectionArray} roots={pageContent[6]} mission={pageContent[7]} history={pageContent[8]} impact={pageContent[9]} team={team} />
+      <AboutContent banner={pageContent[0]} sections={textSectionArray} roots={pageContent[6]} mission={pageContent[7]} history={pageContent[8]} team={team} />
     </PageContainer>
   );
 }
