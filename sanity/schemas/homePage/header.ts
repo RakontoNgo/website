@@ -5,6 +5,13 @@ export default defineType({
   type: 'object',
   title: 'Home Header',
   fields: [
+    defineField({ name: 'engagementCards', title: 'How to get involved — cards', description: 'Leave empty to keep the four default cards.', type: 'array', validation: Rule => Rule.max(4), of: [{ type: 'object', fields: [
+      defineField({ name: 'titleEn', type: 'string', validation: Rule => Rule.required() }),
+      defineField({ name: 'titleFr', type: 'string', validation: Rule => Rule.required() }),
+      defineField({ name: 'descriptionEn', type: 'text', validation: Rule => Rule.required() }),
+      defineField({ name: 'descriptionFr', type: 'text', validation: Rule => Rule.required() }),
+      defineField({ name: 'href', title: 'Link', type: 'string', validation: Rule => Rule.required() }),
+    ] }] }),
     defineField({ name: 'eyebrowEn', title: 'Small heading EN', type: 'string' }),
     defineField({ name: 'eyebrowFr', title: 'Small heading FR', type: 'string' }),
     defineField({ name: 'headlineEn', title: 'Headline (one line per row) EN', type: 'text' }),
