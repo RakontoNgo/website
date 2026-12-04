@@ -7,34 +7,21 @@ import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
 const levels = [
   [
-    "Communauté élargie",
-    "Wider community",
-    "Découvrir, échanger, s’inspirer",
-    "Discover, discuss and find inspiration",
-    "Rejoindre notre Discord pour échanger sur les nouveaux récits, la représentation des futurs dans les arts et les approches systémiques du changement.",
-    "Join our Discord to discuss new narratives, representations of futures in the arts and systemic approaches to change.",
-    "Accéder aux canaux de discussion et rencontrer une communauté qui partage ces questionnements.",
-    "Access discussion channels and meet a community exploring these questions.",
+    "Rakonters",
+    "Rakonters",
+    "Échanger et partager",
+    "Connect & share",
+    "Rejoignez notre Discord pour échanger sur les nouveaux récits, la représentation des futurs dans les arts et les approches systémiques du changement. Vous pouvez aussi proposer un webinaire, une œuvre ou une ressource par email ou sur Discord, sans obligation d’adhérer.",
+    "Join our Discord to discuss new narratives, representations of futures in the arts and systemic approaches to change. You can also propose a webinar, artwork or resource by email or on Discord, without becoming a formal member.",
+    "Rencontrer la communauté, découvrir des ressources et partager librement vos idées et créations.",
+    "Meet the community, discover resources and freely share your ideas and creations.",
     "Demander le lien Discord",
     "Request the Discord link",
     "/contact"
   ],
   [
-    "Contributeurs",
-    "Contributors",
-    "Partager une œuvre ou une ressource",
-    "Share a work or resource",
-    "Prendre contact avec Rakonto par email ou sur Discord et proposer un webinaire, une œuvre ou une ressource.",
-    "Contact Rakonto by email or on Discord and propose a webinar, artwork or resource.",
-    "Partager ses connaissances et ses créations avec la communauté.",
-    "Share your knowledge and creative work with the community.",
-    "Proposer une contribution",
-    "Propose a contribution",
-    "/contact"
-  ],
-  [
-    "Collaborateurs",
-    "Collaborators",
+    "Adhérents",
+    "Members",
     "Participer aux projets",
     "Take part in projects",
     "Devenir adhérent de Rakonto, puis participer à un projet comme participant ou membre de son équipe organisatrice.",
@@ -46,8 +33,8 @@ const levels = [
     "/offers"
   ],
   [
-    "Initiateurs",
-    "Initiators",
+    "Membres actifs",
+    "Active members",
     "Imaginer et lancer des projets",
     "Imagine and initiate projects",
     "Devenir adhérent, exprimer son souhait de devenir membre actif et suivre une phase d’introduction accompagnée par un membre actif pour comprendre les processus de lancement de projets.",
@@ -59,33 +46,33 @@ const levels = [
     "/contact"
   ],
   [
-    "Conseil d’administration",
-    "Board of directors",
+    "Cercle collectif",
+    "Collective circle",
     "Participer à la gouvernance",
     "Take part in governance",
     "Être membre actif, souhaiter s’engager dans les processus de décision et de gouvernance et s’engager à participer à au moins trois réunions mensuelles par an.",
     "Be an active member, wish to engage in decision-making and governance, and commit to attending at least three monthly meetings per year.",
-    "Contribuer aux orientations et aux décisions collectives de l’association.",
-    "Contribute to the association’s direction and collective decisions.",
+    "Contribuer aux orientations et aux décisions collectives de l’association. Ce cercle correspond au conseil d’administration.",
+    "Contribute to the association’s direction and collective decisions. This circle is the statutory board of directors.",
     "Manifester son intérêt",
     "Express your interest",
     "/contact"
   ],
   [
-    "Bureau",
-    "Executive board",
+    "Cercle de coordination",
+    "Coordination circle",
     "Assumer des responsabilités associatives",
     "Take on organisational responsibilities",
     "Être membre actif depuis au moins un an et annoncer sa candidature à un poste du bureau au moins un mois avant l’assemblée générale et l’élection du bureau.",
     "Be an active member for at least one year and announce your candidacy for an executive board position at least one month before the general assembly and board election.",
-    "Assumer les responsabilités liées au poste pour lequel on est élu.",
-    "Take on the responsibilities of the position to which you are elected.",
+    "Assumer les responsabilités liées au poste pour lequel on est élu. Ce cercle correspond au bureau de l’association.",
+    "Take on the responsibilities of the position to which you are elected. This circle is the statutory executive board.",
     "Contacter Rakonto",
     "Contact Rakonto",
     "/contact"
   ]
 ];
-const colors = ['#e5efdf', '#c9e4bf', '#91c98c', '#13795f', '#21634d', '#184f39'];
+const colors = ['#e5efdf', '#c9e4bf', '#91c98c', '#13795f', '#184f39'];
 
 export default function CommunityContent({ membershipLink }: { membershipLink: string }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
@@ -96,30 +83,33 @@ export default function CommunityContent({ membershipLink }: { membershipLink: s
   return (
     <section className="mx-auto w-full max-w-content px-5 pb-20 pt-28 md:px-10 xl:px-12">
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">Rakonto / Community</p>
-      <h1 className="max-w-5xl font-francoisOne text-4xl uppercase leading-tight text-primary md:text-6xl">{fr ? 'Trouvez votre place chez Rakonto.' : 'Find your place in Rakonto.'}</h1>
-      <p className="mt-6 max-w-3xl font-josefin text-lg">{fr ? 'Il existe plusieurs façons de faire partie de Rakonto. Ces formes d’engagement ne constituent pas un parcours obligatoire : choisissez celle qui correspond à vos envies et à votre disponibilité.' : 'There are many ways to be part of Rakonto. These forms of involvement are not a compulsory pathway: choose the one that suits your interests and availability.'}</p>
+      <h1 className="max-w-5xl font-francoisOne text-4xl uppercase leading-tight text-primary md:text-6xl">{fr ? 'Votre temps. Vos idées. Votre façon de vous engager.' : 'Your time. Your ideas. Your way to get involved.'}</h1>
+      <p className="mt-6 max-w-3xl font-josefin text-lg">{fr ? 'Il n’existe pas une seule façon de faire partie de Rakonto. Que vous disposiez de quelques heures par an ou que vous souhaitiez vous consacrer à des projets collectifs, vous êtes libre de vous engager à votre manière, selon vos envies et vos disponibilités.' : 'There is no single way to be part of Rakonto. Whether you have a few hours a year or want to dedicate yourself to collective projects, you are welcome to contribute in whatever way feels right for you.'}</p>
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <a href={membershipLink || '/contact'} className="rakonto-button rakonto-button-primary">{fr ? 'Devenir adhérent' : 'Become a member'} ↗</a>
         <Link href="/contact" className="rakonto-button border-primary text-primary hover:bg-primary hover:text-background">{fr ? 'Demander le lien Discord' : 'Request the Discord link'} ↗</Link>
       </div>
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
-        <div className="flex flex-col items-center gap-2">
-          {levels.map((item, index) => (
-            <motion.button key={item[1]} type="button" aria-pressed={active === index} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : index * 0.08 }} style={{ width: `${100 - index * 6}%`, backgroundColor: colors[index], color: index < 3 ? '#184f39' : '#fffff8' }} className={`relative px-3 py-5 text-center transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${active === index ? 'ring-4 ring-tertiary ring-inset' : 'hover:ring-2 hover:ring-inset hover:ring-tertiary'}`}>
-              <span className="block font-francoisOne text-xl uppercase md:text-2xl">{item[fr ? 0 : 1]}</span>
-              <span className="mt-1 block font-josefin text-sm">{item[fr ? 2 : 3]}</span>
-            </motion.button>
-          ))}
+        <div>
+          <p className="mb-4 font-josefin text-sm text-primary">{fr ? 'Explorez les cercles d’engagement' : 'Explore the circles of involvement'}</p>
+          <div className="relative mx-auto aspect-square w-full max-w-[580px]">
+            {levels.map((item, index) => (
+              <motion.button key={item[1]} type="button" aria-pressed={active === index} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : index * 0.08 }} style={{ width: `${100 - index * 19}%`, height: `${100 - index * 19}%`, left: `${index * 9.5}%`, top: `${index * 17}%`, backgroundColor: colors[index], color: index < 3 ? '#184f39' : '#fffff8' }} className={`absolute flex flex-col items-center rounded-full pt-[3%] text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active === index ? 'ring-4 ring-inset ring-tertiary' : 'hover:ring-2 hover:ring-inset hover:ring-tertiary'} ${index === 4 ? 'justify-center px-1 pt-0' : ''}`}>
+                <span className={`font-francoisOne leading-tight ${index === 4 ? 'text-[clamp(9px,1.2vw,15px)]' : 'text-[clamp(12px,2vw,22px)]'}`}>{item[fr ? 0 : 1]}</span>
+                {index !== 4 && <span className="mt-1 font-josefin text-[clamp(9px,1.2vw,13px)]">{item[fr ? 2 : 3]}</span>}
+              </motion.button>
+            ))}
+          </div>
         </div>
         <div aria-live="polite" className="border-l-4 border-primary bg-apple-light/30 p-6 md:p-10">
-          <p className="font-josefin text-sm font-bold text-primary">0{active + 1} / 06</p>
+          <p className="font-josefin text-sm font-bold text-primary">{fr ? 'Votre engagement' : 'Your involvement'}</p>
           <h2 className="mt-3 font-francoisOne text-3xl uppercase text-primary md:text-4xl">{level[fr ? 0 : 1]}</h2>
           <h3 className="mt-8 font-francoisOne text-xl uppercase text-primary">{fr ? 'Comment rejoindre ?' : 'How to join?'}</h3>
           <p className="mt-3 font-josefin text-lg">{level[fr ? 4 : 5]}</p>
           <h3 className="mt-8 font-francoisOne text-xl uppercase text-primary">{fr ? 'Ce que vous pouvez en attendre' : 'What to expect'}</h3>
           <p className="mt-3 font-josefin text-lg">{level[fr ? 6 : 7]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {(active === 2 || active === 3) && <a href={membershipLink || '/contact'} className="rakonto-button rakonto-button-primary">{fr ? 'Devenir adhérent' : 'Become a member'}</a>}
+            {(active === 1 || active === 2) && <a href={membershipLink || '/contact'} className="rakonto-button rakonto-button-primary">{fr ? 'Devenir adhérent' : 'Become a member'}</a>}
             <Link href={level[10]} className="rakonto-button rakonto-button-primary">{level[fr ? 8 : 9]} ↗</Link>
           </div>
         </div>
