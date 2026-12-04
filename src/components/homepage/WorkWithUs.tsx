@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import { IEngagementCard } from '../../../types';
 import SectionContainer from '../global/SectionContainer';
 
-export default function WorkWithUs() {
+export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
 
-  const paths = [
+  const defaults = [
     {
       href: '/offers',
       titleFr: 'Rejoindre une opportunité',
@@ -44,6 +45,8 @@ export default function WorkWithUs() {
       number: '04',
     },
   ];
+
+  const paths = cards?.length ? cards.map((card, index) => ({ ...card, number: String(index + 1).padStart(2, '0') })) : defaults;
 
   return (
     <SectionContainer className="py-12 md:py-20 bg-primary brand-lens-texture">
