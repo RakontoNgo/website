@@ -21,11 +21,24 @@ const getServicePreviewImages = groq`
 
 const getEditableServices = groq`
   *[_type == "serviceOffer"] | order(orderPlace asc) {
-    _id, titleFr, titleEn, descriptionFr, descriptionEn, image
+    _id, titleFr, titleEn, descriptionFr, descriptionEn, image, headlineEn, headlineFr, audienceEn, audienceFr, noteEn, noteFr, actionEn, actionFr, bodyEn, bodyFr, formatsEn, formatsFr, actionLink
   }
 `;
 
 interface SanityService {
+  headlineEn?: string;
+  headlineFr?: string;
+  audienceEn?: string;
+  audienceFr?: string;
+  noteEn?: string;
+  noteFr?: string;
+  actionEn?: string;
+  actionFr?: string;
+  bodyEn?: string[];
+  bodyFr?: string[];
+  formatsEn?: string[];
+  formatsFr?: string[];
+  actionLink?: string;
   _id: string;
   titleFr: string;
   titleEn: string;
@@ -50,6 +63,21 @@ export default async function ServicesPage() {
 
   const editableServices = services.map((service) => ({
     id: service._id,
+    details: {
+      headlineEn: service.headlineEn,
+      headlineFr: service.headlineFr,
+      audienceEn: service.audienceEn,
+      audienceFr: service.audienceFr,
+      noteEn: service.noteEn,
+      noteFr: service.noteFr,
+      actionEn: service.actionEn,
+      actionFr: service.actionFr,
+      bodyEn: service.bodyEn,
+      bodyFr: service.bodyFr,
+      formatsEn: service.formatsEn,
+      formatsFr: service.formatsFr,
+      actionLink: service.actionLink,
+    },
     titleFr: service.titleFr,
     titleEn: service.titleEn,
     textFr: service.descriptionFr,
