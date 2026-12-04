@@ -36,11 +36,11 @@ export default function WorkWithUs() {
       number: '03',
     },
     {
-      href: '/make-a-donation',
-      titleFr: 'Soutenir Rakonto',
-      titleEn: 'Support Rakonto',
-      descriptionFr: 'Aidez-nous à faire vivre nos initiatives associatives.',
-      descriptionEn: 'Help us keep our community initiatives growing.',
+      href: '/community',
+      titleFr: 'Rejoindre la communauté',
+      titleEn: 'Join the community',
+      descriptionFr: 'Échangez, partagez vos créations et imaginez des projets ensemble.',
+      descriptionEn: 'Connect, share your creations and imagine projects together.',
       number: '04',
     },
   ];
