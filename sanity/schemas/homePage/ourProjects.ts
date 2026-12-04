@@ -5,6 +5,7 @@ export default defineType({
   type: 'object',
   title: 'Our Projects',
   fields: [
+    defineField({ name: 'featuredProjects', title: 'Featured projects (display order)', description: 'Leave empty to show the latest projects automatically.', type: 'array', of: [{ type: 'reference', to: [{ type: 'projects' }] }], validation: Rule => Rule.max(3).unique() }),
     defineField({
       name: 'titleEn',
       title: 'Section Title EN',
