@@ -30,6 +30,12 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
   const placements = ['md:col-span-4 md:mt-4', 'md:col-span-4 md:mt-24 md:pl-6', 'md:col-span-4 md:mt-10 md:pr-8'];
   const [active, setActive] = useState<string | null>(null);
 
+  const selectedIds = data.featuredProjects?.map(item => item._ref) || [];
+  const ordered = [...projects].sort((a, b) => {
+    const rank = (id: string) => selectedIds.includes(id) ? selectedIds.indexOf(id) : selectedIds.length;
+    return rank(a._id) - rank(b._id);
+  });
+
   return (
     <SectionContainer className="py-12 md:py-20">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -38,7 +44,7 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
       </div>
       <BasicText className="mt-5 max-w-3xl" contentEn={data.textEn} contentFr={data.textFr} />
       <div className="mt-8 grid items-start gap-8 md:grid-cols-12 md:gap-8">
-        {projects.slice(0, 3).map((item, index) => (
+        {ordered.slice(0, 3).map((item, index) => (
           <motion.div key={item._id} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : index * 0.12 }} className={placements[index]}>
           <Link href={`/projects/${item.slug.current}`} onMouseEnter={() => setActive(item._id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item._id)} onBlur={() => setActive(null)} className="group block">
             {item.mainImage?.asset && (
