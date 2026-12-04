@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ICommunityPage } from '../../../types';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import { ICommunityPage } from '../../../types';
 
 const defaultLevels = [
   [
