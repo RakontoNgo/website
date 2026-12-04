@@ -5,6 +5,8 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
+    defineField({ name: 'keywordsEn', title: 'Keywords EN (separate with ·)', type: 'string' }),
+    defineField({ name: 'keywordsFr', title: 'Keywords FR (separate with ·)', type: 'string' }),
     defineField({
       name: 'titleEn',
       title: 'Section Title EN',
