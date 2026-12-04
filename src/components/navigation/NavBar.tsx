@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import NavOverlay from './NavOverlay';
 import { INavLinks, ISocialMedia } from '../../../types';
@@ -17,6 +18,11 @@ interface IProps {
 
 function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const pathname = usePathname();
+  const isCurrent = (link: string) => {
+    const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+    return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+  };
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
@@ -46,7 +52,9 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
               <button
                 onClick={() => setIsOverlayOpen(true)}
                 type="button"
-                className="uppercase flex flex-col space-y-1 bg-none group hover:bg-primary 0 h-10 w-10 items-center justify-center rounded-full border border-primary"
+                aria-label={selectedLanguage === 'Fr' ? 'Ouvrir le menu' : 'Open menu'}
+                aria-expanded={isOverlayOpen}
+                className="uppercase flex flex-col space-y-1 group hover:bg-primary active:scale-95 transition-all h-10 w-10 items-center justify-center rounded-full border border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 <span className="h-[1px] w-4 bg-primary group-hover:bg-background" />
                 <span className="h-[1px] w-4 bg-primary group-hover:bg-background" />
@@ -55,7 +63,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
                 {/* {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn} */}
               </button>
             ) : (
-              <Link href={item.link}>
+              <Link href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-nav-link">
                 {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
               </Link>
             )}
@@ -71,7 +79,8 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
         </div>
         <button
           onClick={() => setIsOverlayOpen(true)}
-          className="text-primary ml-2 font-josefin flex "
+          aria-expanded={isOverlayOpen}
+          className="rakonto-nav-link ml-2 font-josefin flex"
           type="button"
         >
           MENU
