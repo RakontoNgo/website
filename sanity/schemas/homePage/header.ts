@@ -5,6 +5,13 @@ export default defineType({
   type: 'object',
   title: 'Home Header',
   fields: [
+    defineField({ name: 'eyebrowEn', title: 'Small heading EN', type: 'string' }),
+    defineField({ name: 'eyebrowFr', title: 'Small heading FR', type: 'string' }),
+    defineField({ name: 'headlineEn', title: 'Headline (one line per row) EN', type: 'text' }),
+    defineField({ name: 'headlineFr', title: 'Headline (one line per row) FR', type: 'text' }),
+    defineField({ name: 'subtitleEn', title: 'Subtitle EN', type: 'string' }),
+    defineField({ name: 'subtitleFr', title: 'Subtitle FR', type: 'string' }),
+    defineField({ name: 'heroImage', title: 'Hero illustration', type: 'image', fields: [defineField({ name: 'alt', title: 'Alternative text', type: 'string' })] }),
     defineField({
       name: 'textEn',
       title: 'Rakonto description EN',
