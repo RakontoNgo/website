@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React, { Dispatch, SetStateAction } from 'react';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { INavLinks, ISocialMedia } from '../../../types';
@@ -21,6 +22,11 @@ function NavOverlay({
   socialMedia,
 }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const pathname = usePathname();
+  const isCurrent = (link: string) => {
+    const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+    return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+  };
 
   return (
     <>
@@ -39,7 +45,7 @@ function NavOverlay({
                 className="font-francoisOne uppercase text-[50px] lg:text-[65px] leading-none text-background"
                 key={item.nameFr}
               >
-                <Link onClick={() => setIsOverlayOpen(false)} href={item.link}>
+                <Link onClick={() => setIsOverlayOpen(false)} href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-overlay-link">
                   <h1>
                     {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
                   </h1>
