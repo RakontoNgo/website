@@ -116,6 +116,10 @@ export interface IHomePage extends SanityPage {
 }
 
 export interface IHomePresentationSection {
+  eyebrowEn?: string;
+  eyebrowFr?: string;
+  headlineEn?: string;
+  headlineFr?: string;
   _type: string;
   _key: string;
   textEn: string;
@@ -134,6 +138,7 @@ export interface IHomePresentationSection {
 }
 
 export interface IHomeOurProjectSection {
+  featuredProjects?: { _ref: string }[];
   _type: string;
   _key: string;
   titleFr: string;
@@ -154,6 +159,13 @@ export interface IHomeOurProjectSection {
 }
 
 export interface IHomeHeader {
+  eyebrowEn?: string;
+  eyebrowFr?: string;
+  headlineEn?: string;
+  headlineFr?: string;
+  subtitleEn?: string;
+  subtitleFr?: string;
+  heroImage?: SanityImage;
   textEn: string;
   textFr: string;
   callToAction: {
@@ -220,6 +232,7 @@ export interface IHomeSupportUs {
 }
 
 export interface IHomeOurLastestArticlesSection {
+  featuredArticles?: { _ref: string }[];
   _type: string;
   _key: string;
   titleFr: string;
