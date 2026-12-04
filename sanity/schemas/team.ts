@@ -5,6 +5,7 @@ export default defineType({
   title: 'Team',
   type: 'document',
   fields: [
+    defineField({ name: "teamGroup", title: "Team category", type: "string", options: { list: [{ title: "Coordination", value: "coordination" }, { title: "Executive board", value: "board" }, { title: "Volunteers & interns", value: "operational" }, { title: "Other members", value: "other" }] } }),
     defineField({
       name: 'firstName',
       title: 'First Name',
