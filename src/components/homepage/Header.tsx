@@ -49,8 +49,8 @@ function Header({ data }: IProps) {
               sizes="(min-width: 1024px) 48vw, 100vw"
               className="block h-auto w-full object-contain"
             />
-            <motion.span initial={entrance(0.75, -12, -12).initial} animate={entrance(0.75, -12, -12).animate} transition={entrance(0.75, -12, -12).transition} aria-hidden="true" className="absolute -left-2 -top-2 h-14 w-14 border-l-8 border-t-8 border-tertiary md:h-20 md:w-20" />
-            <motion.span initial={entrance(0.85, 12, 12).initial} animate={entrance(0.85, 12, 12).animate} transition={entrance(0.85, 12, 12).transition} aria-hidden="true" className="absolute -bottom-2 -right-2 h-14 w-14 border-b-8 border-r-8 border-tertiary md:h-20 md:w-20" />
+            <motion.span initial={entrance(0.75, -12, -12).initial} animate={entrance(0.75, -12, -12).animate} transition={entrance(0.75, -12, -12).transition} aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 h-14 w-14 md:h-20 md:w-20"><Image src="/patternTL3.svg" alt="" width={100} height={100} className="h-full w-full" /></motion.span>
+            <motion.span initial={entrance(0.85, 12, 12).initial} animate={entrance(0.85, 12, 12).animate} transition={entrance(0.85, 12, 12).transition} aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 h-14 w-14 md:h-20 md:w-20"><Image src="/patternBR3.svg" alt="" width={100} height={100} className="h-full w-full" /></motion.span>
           </motion.div>
         </div>
         <motion.div initial={entrance(0.85).initial} animate={entrance(0.85).animate} transition={entrance(0.85).transition} className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
