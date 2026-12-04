@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
-import { Block, ITeam, IOurHistoryTextSection, IRakontoNumbers, SanityImage } from '../../../types';
+import { Block, ITeam, IOurHistoryTextSection, SanityImage } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
 import Body from '../articles/Body';
 
@@ -25,7 +25,6 @@ interface Props {
   roots: IOurHistoryTextSection;
   mission: { TextEn: Block[]; textFr: Block[]; TextEn2: Block[]; textFr2: Block[] };
   history: { Dates?: Milestone[] };
-  impact: IRakontoNumbers;
   team: ITeam[];
 }
 
@@ -41,7 +40,7 @@ function Photo({ image, className }: { image?: SanityImage; className: string })
   return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
 }
 
-export default function AboutContent({ banner, sections, roots, mission, history, impact, team }: Props) {
+export default function AboutContent({ banner, sections, roots, mission, history, team }: Props) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduced = useReducedMotion();
@@ -102,12 +101,34 @@ export default function AboutContent({ banner, sections, roots, mission, history
           {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
         </div>
       </section>
-      <section className="bg-primary text-background py-12 md:py-20">
+      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
-          <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'}</p>
-          <h2 className={`${heading} mb-10`}>{fr ? impact.titleFr : impact.titleEn}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">{impact.numbers.map(item => <div key={item._key}><p className="font-francoisOne text-5xl md:text-7xl text-[#febe10]">{item.number}</p><p className="text-lg">{fr ? item.titleFr : item.titleEn}</p></div>)}</div>
-          <p className="mt-8">{fr ? impact.titleBisFr : impact.titleBisEn}</p>
+          <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'} — 2025–2026</p>
+          <h2 className={`${heading} mb-10`}>{fr ? 'Un collectif. ' : 'Small collective. '}<span className="text-[#febe10]">{fr ? 'De grandes ambitions.' : 'Big ambitions.'}</span></h2>
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-5">
+            <div className="relative overflow-hidden col-span-2 lg:col-span-7 bg-[#febe10] text-forest-dark p-6 md:p-10 min-h-[230px] flex flex-col justify-between">
+              <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute right-0 bottom-0 w-1/2 h-full opacity-30" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="140" cy="110" r="90" /><circle cx="140" cy="110" r="70" /><circle cx="140" cy="110" r="50" /><circle cx="140" cy="110" r="30" />
+              </svg>
+              <p className="relative font-francoisOne text-7xl md:text-9xl leading-none">251</p>
+              <p className="relative text-xl md:text-2xl font-bold">{fr ? 'Participations physiques' : 'In-person participations'}</p>
+            </div>
+            <div className="col-span-2 lg:col-span-5 bg-forest-dark p-6 md:p-8 flex items-center gap-5">
+              <svg viewBox="0 0 120 120" className="w-2/5 shrink-0" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#91c98c" strokeOpacity=".35" strokeWidth="12" />
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#febe10" strokeWidth="12" pathLength="100" strokeDasharray="60.6 100" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="19" fill="#91c98c" />
+              </svg>
+              <div><p className="font-francoisOne text-4xl md:text-6xl text-[#febe10]">{fr ? '60,6 %' : '60.6%'}</p><p className="mt-3">{fr ? 'Participations de personnes ayant moins d’opportunités' : 'Participations by people with fewer opportunities'}</p></div>
+            </div>
+            {[
+              { value: '94', en: 'Artworks created', fr: 'Œuvres artistiques créées', style: 'bg-apple-light text-forest-dark' },
+              { value: '22', en: 'International projects', fr: 'Projets internationaux', style: 'bg-[#dd6d48] text-forest-dark' },
+              { value: '10', en: 'Countries hosting projects', fr: 'Pays accueillant des projets', style: 'bg-forest-dark text-background' },
+              { value: '7', en: 'Educational works created', fr: 'Ressources éducatives créées', style: 'bg-background text-primary' },
+            ].map(item => <div key={item.en} className={`lg:col-span-3 p-5 md:p-7 min-h-[160px] flex flex-col justify-between ${item.style}`}><p className="font-francoisOne text-5xl md:text-7xl leading-none">{item.value}</p><p className="mt-4 font-bold">{fr ? item.fr : item.en}</p></div>)}
+          </div>
+          <p className="mt-6 text-sm">{fr ? 'Bilan de l’exercice associatif · Septembre 2025 – août 2026' : 'Annual activity figures · September 2025 – August 2026'}</p>
         </div>
       </section>
       <section className={`${inner} py-12 md:py-20`}>
