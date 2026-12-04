@@ -1,0 +1,112 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import { Block, ITeam, IOurHistoryTextSection, IRakontoNumbers, SanityImage } from '../../../types';
+import urlForImage from '../../../sanity/lib/image';
+import Body from '../articles/Body';
+
+interface Milestone {
+  _key: string;
+  date: string;
+  titleEn: string;
+  titleFr: string;
+  textEn: string;
+  textFr: string;
+  image?: SanityImage;
+}
+
+interface Props {
+  banner: { introImage: SanityImage };
+  sections: IOurHistoryTextSection[];
+  roots: IOurHistoryTextSection;
+  mission: { TextEn: Block[]; textFr: Block[]; TextEn2: Block[]; textFr2: Block[] };
+  history: { Dates?: Milestone[] };
+  impact: IRakontoNumbers;
+  team: ITeam[];
+}
+
+const categories = [
+  { id: 'coordination', en: 'Coordination', fr: 'Coordination' },
+  { id: 'board', en: 'Executive board', fr: 'Bureau associatif' },
+  { id: 'operational', en: 'Volunteers & interns', fr: 'Volontaires et stagiaires' },
+  { id: 'other', en: 'Other members', fr: 'Autres membres' },
+];
+
+function Photo({ image, className }: { image?: SanityImage; className: string }) {
+  if (!image?.asset) return null;
+  return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
+}
+
+export default function AboutContent({ banner, sections, roots, mission, history, impact, team }: Props) {
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const fr = selectedLanguage === 'Fr';
+  const reduced = useReducedMotion();
+  const [dateIndex, setDateIndex] = useState(0);
+  const [category, setCategory] = useState('all');
+  const dates = history.Dates || [];
+  const date = dates[dateIndex];
+  const heading = 'font-francoisOne text-3xl md:text-5xl leading-tight';
+  const label = 'font-josefin uppercase tracking-widest text-sm mb-4';
+  const inner = 'max-w-content mx-auto px-5 md:px-10 xl:px-12';
+  const group = (member: ITeam) => member.teamGroup || 'other';
+  return (
+    <main className="w-full pt-28 font-josefin">
+      <section className={`${inner} pb-12 md:pb-20`}>
+        <p className={`${label} text-primary`}>{fr ? 'À propos — Association indépendante' : 'About us — An independent nonprofit'}</p>
+        <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-5xl md:text-7xl xl:text-8xl uppercase text-primary leading-[1.05] max-w-5xl mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
+        <Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" />
+        <div className="grid md:grid-cols-2 gap-6 md:gap-12 mt-10">
+          <h2 className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</h2>
+          {sections[0] && <Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} />}
+        </div>
+      </section>
+      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
+        <div className={inner}>
+          <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
+          <h2 className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une crise culturelle.' : 'The ecosocial crisis is also a cultural crisis.'}</h2>
+          <div className="grid md:grid-cols-2 gap-8 text-lg"><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></div>
+        </div>
+      </section>
+      <section className={`${inner} py-12 md:py-20`}>
+        <p className={`${label} text-primary`}>02 / {fr ? 'Notre démarche' : 'Our approach'}</p>
+        <h2 className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /></motion.article>)}
+        </div>
+      </section>
+      <section className="bg-apple-light/50 py-12 md:py-20">
+        <div className={inner}>
+          <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
+          <h2 className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</h2>
+          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <button key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => setDateIndex(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</button>)}</div>
+          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
+        </div>
+      </section>
+      <section className="bg-primary text-background py-12 md:py-20">
+        <div className={inner}>
+          <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'}</p>
+          <h2 className={`${heading} mb-10`}>{fr ? impact.titleFr : impact.titleEn}</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">{impact.numbers.map(item => <div key={item._key}><p className="font-francoisOne text-5xl md:text-7xl text-[#febe10]">{item.number}</p><p className="text-lg">{fr ? item.titleFr : item.titleEn}</p></div>)}</div>
+          <p className="mt-8">{fr ? impact.titleBisFr : impact.titleBisEn}</p>
+        </div>
+      </section>
+      <section className={`${inner} py-12 md:py-20`}>
+        <p className={`${label} text-primary`}>05 / {fr ? 'Les personnes' : 'Our people'}</p>
+        <h2 className={`${heading} text-primary mb-8`}>{fr ? 'Les personnes derrière Rakonto.' : 'The people behind Rakonto.'}</h2>
+        <div className="flex flex-wrap gap-2 mb-8">{[{ id: 'all', en: 'Everyone', fr: 'Tout le monde' }, ...categories].map(item => <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className={`border border-primary px-4 py-2 ${category === item.id ? 'bg-primary text-background' : 'text-primary'}`}>{fr ? item.fr : item.en}</button>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">{team.filter(member => category === 'all' || group(member) === category).map(member => <article key={member._id}><Photo image={member.profilPicture} className="aspect-square" /><h3 className="font-francoisOne text-xl text-primary mt-3">{member.firstName} {member.lastName}</h3><p className="text-primary">{fr ? member.roleFr : member.roleEn}</p><details className="mt-2"><summary className="cursor-pointer text-primary">{fr ? 'Lire la bio' : 'Read bio'}</summary><p className="mt-3 whitespace-pre-line">{fr ? member.descriptionFr : member.descriptionEn}</p></details></article>)}</div>
+      </section>
+      <section className={`${inner} pb-12 md:pb-20`}>
+        <div className="border-t border-secondary pt-10 grid md:grid-cols-2 gap-8 items-center">
+          <Photo image={roots.image} className="aspect-[4/3]" />
+          <div><p className={`${label} text-primary`}>06 / {fr ? 'Nos liens' : 'Our connections'}</p><h2 className={`${heading} text-primary mb-6`}>{fr ? roots.titleFr : roots.titleEn}</h2><Body blockEn={roots.TextEn} blockFr={roots.textFr} /></div>
+        </div>
+      </section>
+      <section className="bg-apple-light py-12 md:py-20"><div className={inner}><h2 className={`${heading} text-primary mb-6`}>{fr ? 'Faites partie de l’histoire.' : 'Be part of the story.'}</h2><Link href="/community" className="rakonto-button rakonto-button-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'} →</Link></div></section>
+    </main>
+  );
+}
