@@ -98,6 +98,10 @@ export default function CommunityContent({ membershipLink }: { membershipLink: s
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">Rakonto / Community</p>
       <h1 className="max-w-5xl font-francoisOne text-4xl uppercase leading-tight text-primary md:text-6xl">{fr ? 'Trouvez votre place chez Rakonto.' : 'Find your place in Rakonto.'}</h1>
       <p className="mt-6 max-w-3xl font-josefin text-lg">{fr ? 'Il existe plusieurs façons de faire partie de Rakonto. Ces formes d’engagement ne constituent pas un parcours obligatoire : choisissez celle qui correspond à vos envies et à votre disponibilité.' : 'There are many ways to be part of Rakonto. These forms of involvement are not a compulsory pathway: choose the one that suits your interests and availability.'}</p>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <a href={membershipLink || '/contact'} className="rakonto-button rakonto-button-primary">{fr ? 'Devenir adhérent' : 'Become a member'} ↗</a>
+        <Link href="/contact" className="rakonto-button border-primary text-primary hover:bg-primary hover:text-background">{fr ? 'Demander le lien Discord' : 'Request the Discord link'} ↗</Link>
+      </div>
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-2">
         <div className="flex flex-col items-center gap-2">
           {levels.map((item, index) => (
@@ -125,6 +129,13 @@ export default function CommunityContent({ membershipLink }: { membershipLink: s
         <h2 className="mt-3 font-francoisOne text-3xl uppercase md:text-4xl">{fr ? 'Équipe technique' : 'Operational team'}</h2>
         <p className="mt-4 max-w-3xl font-josefin text-lg">{fr ? 'Salariés, volontaires du Corps européen de solidarité et stagiaires : rejoignez l’équipe qui contribue au fonctionnement quotidien de Rakonto et à la réalisation de ses projets. Pour postuler, consultez nos offres.' : 'Employees, European Solidarity Corps volunteers and interns: join the team contributing to Rakonto’s daily operations and projects. To apply, explore our open opportunities.'}</p>
         <Link href="/offers" className="rakonto-button mt-6 border-tertiary bg-tertiary text-primary">{fr ? 'Voir les opportunités' : 'Explore opportunities'} ↗</Link>
+      </div>
+      <div className="mt-12 flex flex-col items-start gap-6 border-t border-primary/30 pt-8 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl">
+          <h2 className="font-francoisOne text-2xl uppercase text-primary md:text-3xl">{fr ? 'Soutenir Rakonto' : 'Support Rakonto'}</h2>
+          <p className="mt-3 font-josefin text-lg">{fr ? 'Vous pouvez aussi contribuer financièrement à nos initiatives et aider à faire vivre nos projets associatifs.' : 'You can also contribute financially to our initiatives and help sustain our community projects.'}</p>
+        </div>
+        <Link href="/make-a-donation" className="rakonto-button rakonto-button-primary shrink-0">{fr ? 'Faire un don' : 'Make a donation'} ↗</Link>
       </div>
     </section>
   );
