@@ -56,6 +56,7 @@ export default defineType({
           type: 'object',
           name: 'Dates',
           fields: [
+            defineField({ name: 'image', title: 'Archive photograph', type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', type: 'string', title: 'Alternative text' })] }),
             {
               name: 'date',
               title: 'Date',
