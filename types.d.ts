@@ -407,6 +407,8 @@ export interface ITeam extends SanityDocument {
 }
 
 export interface IOurHistoryTextSection {
+  keywordsEn?: string;
+  keywordsFr?: string;
   _type: string;
   _key: string;
   titleEn: string;
