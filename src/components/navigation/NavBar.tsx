@@ -41,9 +41,9 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
       {/* DESKTOP NAVBAR */}
       <div className="font-josefin  items-center  space-x-4 hidden md:flex">
         <LinkButton
-          link="/make-a-donation"
-          textEn="Make a donation"
-          textFr="Faire un don"
+          link="/community"
+          textEn="Join the community"
+          textFr="Rejoindre la communauté"
         />
 
         {desktopNavLinks.map((item) => (
