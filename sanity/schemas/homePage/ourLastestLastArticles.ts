@@ -5,6 +5,7 @@ export default defineType({
   type: 'object',
   title: 'Our Lastest Articles',
   fields: [
+    defineField({ name: 'featuredArticles', title: 'Featured articles (display order)', description: 'Leave empty to show the latest articles automatically.', type: 'array', of: [{ type: 'reference', to: [{ type: 'articles' }] }], validation: Rule => Rule.max(4).unique() }),
     defineField({
       name: 'titleEn',
       title: 'Section Title EN',
