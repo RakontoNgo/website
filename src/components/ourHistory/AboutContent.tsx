@@ -111,7 +111,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
           {sections[0] && <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.15, ease: 'easeOut' }} className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
       </section>
-      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
+      <section id="vision" className="scroll-mt-28 bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
           <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
@@ -134,14 +134,14 @@ export default function AboutContent({ banner, sections, roots, mission, history
           </div>
         </div>
       </section>
-      <section className={`${inner} py-12 md:py-20`}>
+      <section id="approach" className={`scroll-mt-28 ${inner} py-12 md:py-20`}>
         <p className={`${label} text-primary`}>02 / {fr ? 'Notre démarche' : 'Our approach'}</p>
         <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</motion.h2>
         <div className="grid md:grid-cols-3 gap-8">
           {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : index * 0.18 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><div className="mt-6 border-t border-primary/20 pt-4 flex flex-wrap gap-2">{((fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking')) || '').split('·').map(keyword => keyword.trim()).filter(Boolean).map((keyword, keywordIndex) => <motion.span initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(keywordIndex, 6) * 0.09, ease: 'easeOut' }} key={keyword} className="bg-apple-light/60 text-forest-dark px-3 py-1.5 text-sm font-bold leading-snug">{keyword}</motion.span>)}</div></motion.article>)}
         </div>
       </section>
-      <section ref={timelineRef} className="bg-apple-light/50" style={scrollStory && dates.length > 1 ? { minHeight: `calc(100vh + ${(dates.length - 1) * 45}vh)` } : undefined}>
+      <section id="history" ref={timelineRef} className="scroll-mt-28 bg-apple-light/50" style={scrollStory && dates.length > 1 ? { minHeight: `calc(100vh + ${(dates.length - 1) * 45}vh)` } : undefined}>
         <div ref={timelinePanelRef} className={`${inner} py-8 md:py-10 ${scrollStory ? 'md:sticky md:top-28' : ''}`}>
           <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</motion.h2>
@@ -150,7 +150,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
           {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.55 }} className="grid md:grid-cols-2 gap-8 mt-5"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video max-h-[38vh]" /></motion.div>}
         </div>
       </section>
-      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
+      <section id="impact" className="scroll-mt-28 bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
           <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'} — 2025–2026</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} mb-10`}>{fr ? 'Un collectif. ' : 'Small collective. '}<span className="text-[#febe10]">{fr ? 'De grandes ambitions.' : 'Big ambitions.'}</span></motion.h2>
@@ -180,13 +180,13 @@ export default function AboutContent({ banner, sections, roots, mission, history
           <p className="mt-6 text-sm">{fr ? 'Bilan de l’exercice associatif · Septembre 2025 – août 2026' : 'Annual activity figures · September 2025 – August 2026'}</p>
         </div>
       </section>
-      <section className={`${inner} py-12 md:py-20`}>
+      <section id="team" className={`scroll-mt-28 ${inner} py-12 md:py-20`}>
         <p className={`${label} text-primary`}>05 / {fr ? 'Les personnes' : 'Our people'}</p>
         <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{fr ? 'Les personnes derrière Rakonto.' : 'The people behind Rakonto.'}</motion.h2>
         <div className="flex flex-wrap gap-2 mb-8">{[{ id: 'all', en: 'Everyone', fr: 'Tout le monde' }, ...categories].map(item => <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className={`border border-primary px-4 py-2 ${category === item.id ? 'bg-primary text-background' : 'text-primary'}`}>{fr ? item.fr : item.en}</button>)}</div>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">{team.filter(member => category === 'all' || group(member) === category).map((member, index) => <motion.article initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : index % 4 * 0.12, ease: 'easeOut' }} key={member._id}><Photo image={member.profilPicture} className="aspect-square" /><h3 className="font-francoisOne text-xl text-primary mt-3">{member.firstName} {member.lastName}</h3><p className="text-primary">{fr ? member.roleFr : member.roleEn}</p><details className="mt-2"><summary className="cursor-pointer text-primary">{fr ? 'Lire la bio' : 'Read bio'}</summary><p className="mt-3 whitespace-pre-line">{fr ? member.descriptionFr : member.descriptionEn}</p></details></motion.article>)}</div>
       </section>
-      <section className={`${inner} pb-12 md:pb-20`}>
+      <section id="home" className={`scroll-mt-28 ${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
           <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{fr ? 'Un lieu où ' : 'A place to '}<span className="bg-[#febe10] px-1">{fr ? 'prendre racine.' : 'call home.'}</span></motion.h2>
