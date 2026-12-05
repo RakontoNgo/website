@@ -8,7 +8,7 @@ export default function SecretPage() {
   const fr = selectedLanguage === 'Fr';
   const reduced = useReducedMotion();
   return (
-    <main className="relative isolate overflow-hidden bg-[#184f39] text-[#fffff8] pt-16">
+    <main className="relative left-1/2 w-screen -translate-x-1/2 isolate overflow-hidden bg-[#184f39] text-[#fffff8] pt-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div initial={reduced ? false : { scale: 0.3, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ duration: reduced ? 0 : 2 }} className="absolute -left-[20vw] top-[10%] h-[70vw] w-[70vw] rounded-full border border-[#91c98c]/30" />
         <motion.div initial={reduced ? false : { scale: 0.2 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.8 }} className="absolute -right-[25vw] bottom-0 h-[75vw] w-[75vw] rounded-full border border-[#febe10]/40" />
