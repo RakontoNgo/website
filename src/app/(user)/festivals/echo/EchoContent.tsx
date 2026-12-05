@@ -44,7 +44,8 @@ export default function EchoContent({ festival, lab, homePhotos, content }: { fe
   const [fr, setFr] = useState(true);
   const copy = (key: string, french: string, english: string): string => {
     const value = content?.[`${key}${fr ? 'Fr' : 'En'}`];
-    return typeof value === 'string' && value.trim() ? value : (fr ? french : english);
+    if (typeof value === 'string' && value.trim()) return value;
+    return fr ? french : english;
   };
   const chapters = defaultChapters.map((chapter, index) => {
     const item = content?.chapters?.[index];
