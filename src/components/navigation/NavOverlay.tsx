@@ -57,6 +57,9 @@ function NavOverlay({
                 </Link>
               </div>
             ))}
+            <div className="mt-3 font-francoisOne uppercase text-4xl">Festivals</div>
+            <Link href="/festivals/echo" onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link font-josefin text-xl">Ec(h)o Film Festival</Link>
+            <Link href="/festivals/our-little-secret" onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link font-josefin text-xl">{selectedLanguage === 'Fr' ? 'Notre petit secret' : 'Our little secret'}</Link>
           </div>
         </div>
 
