@@ -33,7 +33,7 @@ type FestivalContent = {
   instagram?: string;
 };
 
-export default function EchoContent({ festival, homePhotos, content }: { festival: IOffer | null; lab: IOffer | null; homePhotos: string[]; content: FestivalContent | null }) {
+export default function EchoContent({ festival, homePhotos, content }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null }) {
   const [fr, setFr] = useState(true);
   const copy = (key: string, french: string, english: string): string => {
     const value = content?.[`${key}${fr ? 'Fr' : 'En'}`];
