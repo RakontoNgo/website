@@ -8,15 +8,6 @@ import CloseButton from '../global/buttons/CloseButton';
 import SocialMedia from '../global/SocialMedia';
 import LangButton from '../global/buttons/LangButton';
 
-const storyChapters = [
-  { id: 'vision', en: 'Our vision', fr: 'Notre vision' },
-  { id: 'approach', en: 'Our approach', fr: 'Notre démarche' },
-  { id: 'history', en: 'Our history', fr: 'Notre histoire' },
-  { id: 'impact', en: 'Our impact', fr: 'Notre impact' },
-  { id: 'team', en: 'Our team', fr: 'Notre équipe' },
-  { id: 'home', en: 'Our home', fr: 'Notre maison' },
-];
-
 interface IProps {
   isOverlayOpen: boolean;
   setIsOverlayOpen: Dispatch<SetStateAction<boolean>>;
@@ -54,7 +45,7 @@ function NavOverlay({
                 {selectedLanguage === 'Fr' ? 'Rejoindre la communauté' : 'Join the community'}
               </Link>
             )}
-            {navLinks.map((item) => (
+            {navLinks.filter(item => !/^(our values|nos valeurs)$/i.test(item.nameEn.trim()) && !/^(our values|nos valeurs)$/i.test(item.nameFr.trim()) && !/\/ourvalues\/?(?:[?#].*)?$/i.test(item.link)).map((item) => (
               <div
                 className="font-francoisOne uppercase text-[50px] lg:text-[65px] leading-none text-background"
                 key={item.nameFr}
@@ -64,7 +55,6 @@ function NavOverlay({
                     {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
                   </h1>
                 </Link>
-                {(/ourhistory/i.test(item.link) || /^(our story|our history|about us)$/i.test(item.nameEn.trim())) && <div className="grid grid-cols-2 gap-x-4 gap-y-2 my-4 font-josefin normal-case text-base leading-normal">{storyChapters.map(chapter => <Link key={chapter.id} href={`/ourhistory#${chapter.id}`} onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link">{selectedLanguage === 'Fr' ? chapter.fr : chapter.en}</Link>)}</div>}
               </div>
             ))}
           </div>
