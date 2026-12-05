@@ -10,6 +10,15 @@ import { INavLinks, ISocialMedia } from '../../../types';
 import LangButton from '../global/buttons/LangButton';
 import LinkButton from '../global/buttons/LinkButton';
 
+const storyChapters = [
+  { id: 'vision', en: 'Our vision', fr: 'Notre vision' },
+  { id: 'approach', en: 'Our approach', fr: 'Notre démarche' },
+  { id: 'history', en: 'Our history', fr: 'Notre histoire' },
+  { id: 'impact', en: 'Our impact', fr: 'Notre impact' },
+  { id: 'team', en: 'Our team', fr: 'Notre équipe' },
+  { id: 'home', en: 'Our home', fr: 'Notre maison' },
+];
+
 interface IProps {
   navLinks: INavLinks[];
   socialMedia: ISocialMedia[];
@@ -23,6 +32,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
   };
+  const [storyOpen, setStoryOpen] = useState(false);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
@@ -62,6 +72,14 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
 
                 {/* {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn} */}
               </button>
+            ) : item.link.replace(/\/$/, '').toLowerCase() === '/ourhistory' ? (
+              <div className="relative group" onMouseEnter={() => setStoryOpen(true)} onMouseLeave={() => setStoryOpen(false)} onKeyDown={event => { if (event.key === 'Escape') setStoryOpen(false); }}>
+                <div className="flex items-center gap-1">
+                  <Link href="/ourhistory" aria-current={isCurrent('/ourhistory') ? 'page' : undefined} className="rakonto-nav-link" onClick={() => setStoryOpen(false)}>{selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}</Link>
+                  <button type="button" aria-label={selectedLanguage === 'Fr' ? 'Rubriques de notre histoire' : 'Our story chapters'} aria-expanded={storyOpen} onClick={() => setStoryOpen(!storyOpen)} className="text-primary px-1 py-2"><span aria-hidden="true">⌄</span></button>
+                </div>
+                {storyOpen && <div className="absolute top-full left-0 pt-3 min-w-[220px]"><div className="bg-background border border-primary/20 shadow-lg py-2">{storyChapters.map((chapter, index) => <Link key={chapter.id} href={`/ourhistory#${chapter.id}`} onClick={() => setStoryOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-primary hover:bg-apple-light focus-visible:bg-apple-light"><span className="text-xs">0{index + 1}</span>{selectedLanguage === 'Fr' ? chapter.fr : chapter.en}</Link>)}</div></div>}
+              </div>
             ) : (
               <Link href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-nav-link">
                 {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
