@@ -79,54 +79,54 @@ export default function AboutContent({ banner, sections, roots, mission, history
       <section className={`${inner} pb-12 md:pb-20`}>
         <p className={`${label} text-primary`}>{fr ? 'À propos — Association indépendante' : 'About us — An independent nonprofit'}</p>
         <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-3xl sm:text-4xl md:text-[clamp(1.6rem,3.3vw,3.5rem)] uppercase text-primary leading-[1.1] lg:whitespace-nowrap mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
-        <Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" />
+        <motion.div initial={reduced ? false : { clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.2, ease: 'easeInOut' }}><Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" /></motion.div>
         <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
-          <h2 className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</h2>
-          {sections[0] && <div className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></div>}
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</motion.h2>
+          {sections[0] && <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.15, ease: 'easeOut' }} className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
       </section>
       <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
           <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
-          <h2 className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></h2>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
           <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
             <div className="flex justify-center">
               <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
                 <g fill="none" stroke="#91c98c" strokeWidth="2.5">
-                  <ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" />
-                  <ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" />
-                  <ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" />
-                  <ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" />
-                  <ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" />
-                  <ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" />
-                  <ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" />
+                  <motion.ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0 }} />
+                  <motion.ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.2 }} />
+                  <motion.ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4 }} />
+                  <motion.ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.6 }} />
+                  <motion.ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.8 }} />
+                  <motion.ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1 }} />
+                  <motion.ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1.2 }} />
                 </g>
-                <circle cx="75" cy="80" r="13" fill="#febe10" />
+                <motion.circle cx="75" cy="80" r="13" fill="#febe10" initial={reduced ? false : { opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 1.1 }} />
               </svg>
             </div>
-            <div><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></div>
+            <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.2, ease: 'easeOut' }}><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></motion.div>
           </div>
         </div>
       </section>
       <section className={`${inner} py-12 md:py-20`}>
         <p className={`${label} text-primary`}>02 / {fr ? 'Notre démarche' : 'Our approach'}</p>
-        <h2 className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</h2>
+        <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</motion.h2>
         <div className="grid md:grid-cols-3 gap-8">
-          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><div className="mt-6 border-t border-primary/20 pt-4 flex flex-wrap gap-2">{((fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking')) || '').split('·').map(keyword => keyword.trim()).filter(Boolean).map(keyword => <span key={keyword} className="bg-apple-light/60 text-forest-dark px-3 py-1.5 text-sm font-bold leading-snug">{keyword}</span>)}</div></motion.article>)}
+          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : index * 0.18 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><div className="mt-6 border-t border-primary/20 pt-4 flex flex-wrap gap-2">{((fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking')) || '').split('·').map(keyword => keyword.trim()).filter(Boolean).map((keyword, index) => <motion.span initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(index, 6) * 0.09, ease: 'easeOut' }} key={keyword} className="bg-apple-light/60 text-forest-dark px-3 py-1.5 text-sm font-bold leading-snug">{keyword}</motion.span>)}</div></motion.article>)}
         </div>
       </section>
       <section className="bg-apple-light/50 py-12 md:py-20">
         <div className={inner}>
           <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
-          <h2 className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</h2>
-          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <button key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => setDateIndex(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</button>)}</div>
-          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</motion.h2>
+          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <motion.button initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(index, 8) * 0.07, ease: 'easeOut' }} key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => setDateIndex(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</motion.button>)}</div>
+          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.55 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
         </div>
       </section>
       <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
           <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'} — 2025–2026</p>
-          <h2 className={`${heading} mb-10`}>{fr ? 'Un collectif. ' : 'Small collective. '}<span className="text-[#febe10]">{fr ? 'De grandes ambitions.' : 'Big ambitions.'}</span></h2>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} mb-10`}>{fr ? 'Un collectif. ' : 'Small collective. '}<span className="text-[#febe10]">{fr ? 'De grandes ambitions.' : 'Big ambitions.'}</span></motion.h2>
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-5">
             <motion.div initial={reduced ? false : { opacity: 0, y: 35, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, delay: reduced ? 0 : 0 }} whileHover={reduced ? undefined : { y: -4 }} className="relative overflow-hidden col-span-2 lg:col-span-7 bg-[#febe10] text-forest-dark p-6 md:p-10 min-h-[230px] flex flex-col justify-between">
               <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute right-0 bottom-0 w-1/2 h-full opacity-30" fill="none" stroke="currentColor" strokeWidth="2">
@@ -155,23 +155,23 @@ export default function AboutContent({ banner, sections, roots, mission, history
       </section>
       <section className={`${inner} py-12 md:py-20`}>
         <p className={`${label} text-primary`}>05 / {fr ? 'Les personnes' : 'Our people'}</p>
-        <h2 className={`${heading} text-primary mb-8`}>{fr ? 'Les personnes derrière Rakonto.' : 'The people behind Rakonto.'}</h2>
+        <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{fr ? 'Les personnes derrière Rakonto.' : 'The people behind Rakonto.'}</motion.h2>
         <div className="flex flex-wrap gap-2 mb-8">{[{ id: 'all', en: 'Everyone', fr: 'Tout le monde' }, ...categories].map(item => <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className={`border border-primary px-4 py-2 ${category === item.id ? 'bg-primary text-background' : 'text-primary'}`}>{fr ? item.fr : item.en}</button>)}</div>
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">{team.filter(member => category === 'all' || group(member) === category).map(member => <article key={member._id}><Photo image={member.profilPicture} className="aspect-square" /><h3 className="font-francoisOne text-xl text-primary mt-3">{member.firstName} {member.lastName}</h3><p className="text-primary">{fr ? member.roleFr : member.roleEn}</p><details className="mt-2"><summary className="cursor-pointer text-primary">{fr ? 'Lire la bio' : 'Read bio'}</summary><p className="mt-3 whitespace-pre-line">{fr ? member.descriptionFr : member.descriptionEn}</p></details></article>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">{team.filter(member => category === 'all' || group(member) === category).map((member, index) => <motion.article initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : index % 4 * 0.12, ease: 'easeOut' }} key={member._id}><Photo image={member.profilPicture} className="aspect-square" /><h3 className="font-francoisOne text-xl text-primary mt-3">{member.firstName} {member.lastName}</h3><p className="text-primary">{fr ? member.roleFr : member.roleEn}</p><details className="mt-2"><summary className="cursor-pointer text-primary">{fr ? 'Lire la bio' : 'Read bio'}</summary><p className="mt-3 whitespace-pre-line">{fr ? member.descriptionFr : member.descriptionEn}</p></details></motion.article>)}</div>
       </section>
       <section className={`${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
           <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
-          <h2 className={`${heading} text-primary mb-8`}>{fr ? 'Un lieu où ' : 'A place to '}<span className="bg-[#febe10] px-1">{fr ? 'prendre racine.' : 'call home.'}</span></h2>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{fr ? 'Un lieu où ' : 'A place to '}<span className="bg-[#febe10] px-1">{fr ? 'prendre racine.' : 'call home.'}</span></motion.h2>
           <div className="relative md:flow-root">
             <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-[78%]' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
             {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:absolute md:right-0 md:bottom-0 md:w-[27%] md:mt-0 md:translate-y-[12%] bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
           </div>
-          <div className="max-w-3xl md:max-w-[68%] pt-4 pb-6 md:pt-5 md:pb-8 space-y-4 text-lg">
+          <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="max-w-3xl md:max-w-[68%] pt-4 pb-6 md:pt-5 md:pb-8 space-y-4 text-lg">
             <h3 className="font-francoisOne text-3xl md:text-5xl text-primary">La Ferme Guilhembaqué</h3>
             <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
             <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
-          </div>
+          </motion.div>
           <div className="grid md:grid-cols-12 gap-4 md:gap-5 items-start">
             <HomePhoto image={roots.homePhotos?.[1]} className={`${roots.homePhotos?.[2]?.asset ? 'md:col-span-5 md:mt-5' : 'md:col-span-12'} [--home-ratio:3/4]`} caption={fr ? '03 — Le vivant' : '03 — Living things'} />
             <HomePhoto image={roots.homePhotos?.[2]} className={`${roots.homePhotos?.[1]?.asset ? 'md:col-span-7' : 'md:col-span-12'} [--home-ratio:16/10]`} caption={fr ? '04 — Faire ensemble' : '04 — Doing things together'} />
@@ -179,7 +179,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
               <h3 className="font-francoisOne text-3xl md:text-5xl leading-tight">{fr ? 'Là où les ' : 'Where '}<span className="text-[#febe10]">{fr ? 'futurs désirables' : 'desirable futures'}</span>{fr ? ' prennent forme.' : ' take shape.'}</h3>
             </motion.div>
           </div>
-          <div className="max-w-3xl mx-auto py-6 md:py-9 text-lg"><p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p></div>
+          <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="max-w-3xl mx-auto py-6 md:py-9 text-lg"><p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p></motion.div>
           <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-start">
             <HomePhoto image={roots.homePhotos?.[3]} className={`${roots.homePhotos?.[4]?.asset ? 'md:col-span-7 md:mt-4' : 'md:col-span-12'} [--home-ratio:16/10]`} caption={fr ? '05 — Habiter autrement' : '05 — Living differently'} />
             <HomePhoto image={roots.homePhotos?.[4]} className={`${roots.homePhotos?.[3]?.asset ? 'md:col-span-5' : 'md:col-span-12'} [--home-ratio:4/3]`} caption={fr ? '06 — Expérimenter' : '06 — Experimenting'} />
@@ -189,11 +189,11 @@ export default function AboutContent({ banner, sections, roots, mission, history
       <section className="bg-apple-light py-12 md:py-20">
         <div className={`${inner} grid md:grid-cols-2 gap-8 md:gap-12 items-center`}>
           <div>
-            <h2 className={`${heading} text-primary mb-5`}>{fr ? 'Faites partie de l’histoire.' : 'Be part of the story.'}</h2>
+            <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-5`}>{fr ? 'Faites partie de l’histoire.' : 'Be part of the story.'}</motion.h2>
             <p className="text-lg mb-6">{fr ? 'Des idées, des envies, un peu de temps ? Venez imaginer et créer d’autres futurs avec nous.' : 'Ideas, curiosity, a little time? Come imagine and create other futures with us.'}</p>
             <Link href="/community" className="rakonto-button rakonto-button-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'} →</Link>
           </div>
-          <motion.div initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><Photo image={roots.communityPhoto || banner.introImage} className="aspect-[4/3]" /></motion.div>
+          <motion.div initial={reduced ? false : { opacity: 0, scale: 0.94, clipPath: 'inset(0 0 100% 0)' }} whileInView={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.9 }}><Photo image={roots.communityPhoto || banner.introImage} className="aspect-[4/3]" /></motion.div>
         </div>
       </section>
     </main>
