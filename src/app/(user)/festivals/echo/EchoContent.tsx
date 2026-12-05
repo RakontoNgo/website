@@ -93,11 +93,11 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
         <button type="button" onClick={() => setFr(!fr)} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
-      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-4 py-12 md:px-6">
+      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
         {content?.heroBackground && <div className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
-          <h1 className="relative mx-auto h-[min(65vw,65vh)] min-h-[220px] w-full max-w-[1600px]"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
+          <h1 className="relative mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
       </section>
