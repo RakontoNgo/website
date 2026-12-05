@@ -5,6 +5,7 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
+    defineField({ name: 'communityPhoto', title: 'Join the community — team photograph', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }] }),
     defineField({
       name: 'homePhotos',
       title: 'Our home — additional photographs (up to 5)',
