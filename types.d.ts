@@ -407,6 +407,7 @@ export interface ITeam extends SanityDocument {
 }
 
 export interface IOurHistoryTextSection {
+  homePhotos?: SanityImage[];
   keywordsEn?: string;
   keywordsFr?: string;
   _type: string;
