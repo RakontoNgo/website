@@ -48,6 +48,12 @@ function ImpactNumber({ value, fr = false, percent = false }: { value: number; f
   return <motion.span onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>{fr ? formatted.replace('.', ',') : formatted}{percent && (fr ? ' %' : '%')}</motion.span>;
 }
 
+function HomePhoto({ image, className, caption }: { image?: SanityImage; className: string; caption: string }) {
+  const reduced = useReducedMotion();
+  if (!image?.asset) return null;
+  return <motion.figure className={className} initial={reduced ? false : { opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.85, ease: 'easeOut' }}><Photo image={image} className="aspect-[4/3] md:aspect-[var(--home-ratio,4/3)]" /><figcaption className="mt-2 text-xs tracking-wide text-primary">{caption}</figcaption></motion.figure>;
+}
+
 function Photo({ image, className }: { image?: SanityImage; className: string }) {
   if (!image?.asset) return null;
   return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
@@ -69,27 +75,33 @@ export default function AboutContent({ banner, sections, roots, mission, history
     <main className="w-full pt-28 font-josefin">
       <section className={`${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
-          <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'}</p>
-          <h2 className={`${heading} text-primary mb-3`}>La Ferme Guilhembaqué</h2>
-          <p className="font-francoisOne text-2xl text-primary mb-8">{fr ? 'Un lieu où nos imaginaires prennent racine.' : 'A place where our imagination takes root.'}</p>
-          <motion.div initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-            <Photo image={roots.image} className="aspect-[16/9] md:aspect-[21/9]" />
-            <p className="mt-3 text-sm text-primary">La Ferme Guilhembaqué · Laroin, France</p>
-          </motion.div>
-          <div className="grid md:grid-cols-2 gap-8 md:gap-14 mt-10 items-start">
-            <div className="space-y-5 text-lg">
-              <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
-              <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
-              <Photo image={roots.homePhotos?.[0]} className="aspect-[4/3]" />
-            </div>
-            <Photo image={roots.homePhotos?.[1]} className="aspect-[3/4] md:mt-10" />
+          <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
+          <div className="flex items-center justify-between gap-6 mb-10">
+            <h2 className="font-francoisOne text-primary text-5xl md:text-7xl xl:text-8xl leading-tight">{fr ? 'Un lieu où' : 'A place to'}<br /><span className="bg-[#febe10] px-2">{fr ? 'prendre racine.' : 'call home.'}</span></h2>
+            <svg viewBox="0 0 100 100" className="w-20 md:w-36 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <ellipse cx="50" cy="50" rx="18" ry="46" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(45 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(90 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(135 50 50)" />
+            </svg>
           </div>
-          <div className="max-w-3xl mx-auto text-center py-12 md:py-16 text-lg">
-            <h3 className="font-francoisOne text-3xl md:text-5xl text-primary mb-6">{fr ? 'Là où les futurs désirables prennent forme.' : 'Where desirable futures take shape.'}</h3>
-            <p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p>
+          <div className="relative">
+            <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-4/5' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
+            {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:w-1/3 md:-mt-40 bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
-            {(roots.homePhotos || []).slice(2, 5).map((image, index) => <motion.div key={image.asset?._ref} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }}><Photo image={image} className="aspect-square" /></motion.div>)}
+          <div className="max-w-3xl md:ml-[8%] py-10 md:py-16 space-y-5 text-lg">
+            <h3 className="font-francoisOne text-3xl md:text-5xl text-primary">La Ferme Guilhembaqué</h3>
+            <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
+            <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
+          </div>
+          <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-start">
+            <HomePhoto image={roots.homePhotos?.[1]} className="md:col-span-5 md:mt-16 [--home-ratio:3/4]" caption={fr ? '03 — Le vivant' : '03 — Living things'} />
+            <HomePhoto image={roots.homePhotos?.[2]} className="md:col-span-7 [--home-ratio:16/10]" caption={fr ? '04 — Faire ensemble' : '04 — Doing things together'} />
+            <motion.div initial={reduced ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="relative md:col-start-5 md:col-span-8 bg-primary text-background brand-lens-texture p-8 md:p-12">
+              <h3 className="font-francoisOne text-3xl md:text-5xl leading-tight">{fr ? 'Là où les ' : 'Where '}<span className="text-[#febe10]">{fr ? 'futurs désirables' : 'desirable futures'}</span>{fr ? ' prennent forme.' : ' take shape.'}</h3>
+            </motion.div>
+          </div>
+          <div className="max-w-3xl mx-auto py-10 md:py-16 text-lg"><p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p></div>
+          <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-start">
+            <HomePhoto image={roots.homePhotos?.[3]} className="md:col-span-7 md:mt-10 [--home-ratio:16/10]" caption={fr ? '05 — Habiter autrement' : '05 — Living differently'} />
+            <HomePhoto image={roots.homePhotos?.[4]} className="md:col-span-5 [--home-ratio:4/3]" caption={fr ? '06 — Expérimenter' : '06 — Experimenting'} />
           </div>
         </div>
       </section>
