@@ -31,6 +31,11 @@ type FestivalContent = {
   programmeFile?: string;
   partnerLogos?: { name: string; logo?: string; website?: string }[];
   instagram?: string;
+  heroBackground?: string;
+  heroCustomLogo?: string;
+  heroLogoVersion?: string;
+  heroTextColor?: string;
+  heroOverlay?: number;
 };
 
 export default function EchoContent({ festival, homePhotos, content }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null }) {
@@ -56,6 +61,8 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
   const filmX = useTransform(filmProgress, [0, 1], ['0%', '-55%']);
   const [active, setActive] = useState(0);
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
+  const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
+  const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
@@ -66,10 +73,11 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
         <button type="button" onClick={() => setFr(!fr)} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
-      <section ref={hero} id="echo-top" className="relative flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
+      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"] }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
+        {content?.heroBackground && <div className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
-          <h1 className="relative mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl"><Image src="/echo/logo-yellow.webp" alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
+          <h1 className="relative mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
       </section>
