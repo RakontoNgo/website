@@ -345,7 +345,17 @@ body:has(.echo-world) { background: #283225; }
 .echo-world a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .echo-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.13' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-.echo-world .echo-grain { background-image: url('/echo/texture-green.webp'); background-size: cover; background-position: center; }
-.echo-world .echo-yellow { background-image: url('/echo/texture-yellow.webp'); }
-.echo-world .echo-ochre { background-image: url('/echo/texture-ochre.webp'); }
 .echo-world .echo-frame { background: url('/echo/frame-yellow.webp') center / 100% 100% no-repeat; }
+
+/* Fine paper fibres, independent of image resolution. */
+.echo-world .echo-paper, .echo-world.echo-paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72 .92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.065' filter='url(%23paper)'/%3E%3C/svg%3E"); background-size:160px 160px; background-repeat:repeat; }
+.echo-serif { font-family: var(--preview-fraunces), Georgia, serif; font-weight: 600; letter-spacing:-.045em; }
+.echo-ticket { display:inline-block; border:1px solid currentColor; padding:.7rem 1.1rem; font-weight:600; }
+.echo-ticket:hover { text-decoration:underline; }
+.echo-copy { font-size:1.1rem; line-height:1.65; overflow-wrap:anywhere; }
+.echo-copy p,.echo-copy ul,.echo-copy ol { margin:1em 0; }
+.echo-copy ul { list-style:disc; padding-left:1.5em; }
+.echo-copy ol { list-style:decimal; padding-left:1.5em; }
+.echo-copy h2,.echo-copy h3 { font-weight:700; font-size:1.5em; margin-top:1.4em; }
+.echo-copy a { text-decoration:underline; }
+.echo-film { border-block: 12px solid transparent; padding:16px 0; background: repeating-linear-gradient(90deg,#f7eb78 0 18px,transparent 18px 30px) top/100% 7px no-repeat,repeating-linear-gradient(90deg,#f7eb78 0 18px,transparent 18px 30px) bottom/100% 7px no-repeat; }
