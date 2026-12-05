@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { animate, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { animate, motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { Block, ITeam, IOurHistoryTextSection, SanityImage } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
@@ -69,6 +69,32 @@ export default function AboutContent({ banner, sections, roots, mission, history
   const [dateIndex, setDateIndex] = useState(0);
   const [category, setCategory] = useState('all');
   const dates = history.Dates || [];
+  const timelineRef = useRef<HTMLElement>(null);
+  const timelinePanelRef = useRef<HTMLDivElement>(null);
+  const [scrollStory, setScrollStory] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const update = () => {
+      const panel = timelinePanelRef.current;
+      setScrollStory(media.matches && !reduced && !!panel && panel.scrollHeight <= window.innerHeight - 112);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [reduced, dateIndex, fr]);
+  const { scrollYProgress: storyProgress } = useScroll({ target: timelineRef, offset: ['start 112px', 'end end'] });
+  useMotionValueEvent(storyProgress, 'change', progress => {
+    if (scrollStory && dates.length > 1) setDateIndex(Math.min(dates.length - 1, Math.max(0, Math.round(progress * (dates.length - 1)))));
+  });
+  const selectYear = (index: number) => {
+    setDateIndex(index);
+    const section = timelineRef.current;
+    if (scrollStory && section && dates.length > 1) {
+      const start = section.getBoundingClientRect().top + window.scrollY - 112;
+      const distance = section.offsetHeight - window.innerHeight + 112;
+      window.scrollTo({ top: start + distance * index / (dates.length - 1), behavior: 'auto' });
+    }
+  };
   const date = dates[dateIndex];
   const heading = 'font-francoisOne text-3xl md:text-5xl leading-tight';
   const label = 'font-josefin uppercase tracking-widest text-sm mb-4';
@@ -115,12 +141,13 @@ export default function AboutContent({ banner, sections, roots, mission, history
           {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : index * 0.18 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><div className="mt-6 border-t border-primary/20 pt-4 flex flex-wrap gap-2">{((fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking')) || '').split('·').map(keyword => keyword.trim()).filter(Boolean).map((keyword, keywordIndex) => <motion.span initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(keywordIndex, 6) * 0.09, ease: 'easeOut' }} key={keyword} className="bg-apple-light/60 text-forest-dark px-3 py-1.5 text-sm font-bold leading-snug">{keyword}</motion.span>)}</div></motion.article>)}
         </div>
       </section>
-      <section className="bg-apple-light/50 py-12 md:py-20">
-        <div className={inner}>
+      <section ref={timelineRef} className="bg-apple-light/50" style={scrollStory && dates.length > 1 ? { minHeight: `calc(100vh + ${(dates.length - 1) * 45}vh)` } : undefined}>
+        <div ref={timelinePanelRef} className={`${inner} py-8 md:py-10 ${scrollStory ? 'md:sticky md:top-28' : ''}`}>
           <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</motion.h2>
-          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <motion.button initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(index, 8) * 0.07, ease: 'easeOut' }} key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => setDateIndex(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</motion.button>)}</div>
-          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.55 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
+          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <motion.button initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(index, 8) * 0.07, ease: 'easeOut' }} key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => selectYear(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</motion.button>)}</div>
+          {scrollStory && dates.length > 1 && <div className="h-1 bg-secondary/40 overflow-hidden"><motion.div className="h-full bg-[#febe10] origin-left" style={{ scaleX: storyProgress }} /></div>}
+          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.55 }} className="grid md:grid-cols-2 gap-8 mt-5"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video max-h-[38vh]" /></motion.div>}
         </div>
       </section>
       <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
