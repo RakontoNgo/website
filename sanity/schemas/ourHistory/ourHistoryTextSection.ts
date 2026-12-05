@@ -5,6 +5,13 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
+    defineField({
+      name: 'homePhotos',
+      title: 'Our home — additional photographs (up to 5)',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Alternative text' }] }],
+      validation: Rule => Rule.max(5),
+    }),
     defineField({ name: 'keywordsEn', title: 'Keywords EN (separate with ·)', type: 'string' }),
     defineField({ name: 'keywordsFr', title: 'Keywords FR (separate with ·)', type: 'string' }),
     defineField({
