@@ -38,6 +38,7 @@ import noOffers from './schemas/ourOffers/noOffers';
 import serviceOffer from './schemas/serviceOffer';
 import communityPage from './schemas/communityPage';
 import echoFestival from './schemas/echoFestival';
+import { echoEdition, echoFilm, echoVenue, echoGuest, echoEvent, echoAward, echoCall, echoPartner, echoNews } from './schemas/echoCollections';
 
 // ourHistory
 import team from './schemas/team';
@@ -88,6 +89,15 @@ const schema: { types: SchemaTypeDefinition[] } = {
     serviceOffer,
     communityPage,
     echoFestival,
+    echoEdition,
+    echoFilm,
+    echoVenue,
+    echoGuest,
+    echoEvent,
+    echoAward,
+    echoCall,
+    echoPartner,
+    echoNews,
   ],
 };
 
