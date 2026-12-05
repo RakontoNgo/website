@@ -64,7 +64,7 @@ function NavOverlay({
                     {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
                   </h1>
                 </Link>
-                {item.link.replace(/\/$/, '').toLowerCase() === '/ourhistory' && <div className="grid grid-cols-2 gap-x-4 gap-y-2 my-4 font-josefin normal-case text-base leading-normal">{storyChapters.map(chapter => <Link key={chapter.id} href={`/ourhistory#${chapter.id}`} onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link">{selectedLanguage === 'Fr' ? chapter.fr : chapter.en}</Link>)}</div>}
+                {(/ourhistory/i.test(item.link) || /^(our story|our history|about us)$/i.test(item.nameEn.trim())) && <div className="grid grid-cols-2 gap-x-4 gap-y-2 my-4 font-josefin normal-case text-base leading-normal">{storyChapters.map(chapter => <Link key={chapter.id} href={`/ourhistory#${chapter.id}`} onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link">{selectedLanguage === 'Fr' ? chapter.fr : chapter.en}</Link>)}</div>}
               </div>
             ))}
           </div>
