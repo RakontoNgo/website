@@ -68,20 +68,28 @@ export default function AboutContent({ banner, sections, roots, mission, history
   return (
     <main className="w-full pt-28 font-josefin">
       <section className={`${inner} pb-12 md:pb-20`}>
-        <div className="border-t border-secondary pt-10 grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+        <div className="border-t border-secondary pt-10">
+          <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'}</p>
+          <h2 className={`${heading} text-primary mb-3`}>La Ferme Guilhembaqué</h2>
+          <p className="font-francoisOne text-2xl text-primary mb-8">{fr ? 'Un lieu où nos imaginaires prennent racine.' : 'A place where our imagination takes root.'}</p>
           <motion.div initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-            <Photo image={roots.image} className="aspect-[4/3]" />
+            <Photo image={roots.image} className="aspect-[16/9] md:aspect-[21/9]" />
             <p className="mt-3 text-sm text-primary">La Ferme Guilhembaqué · Laroin, France</p>
           </motion.div>
-          <div>
-            <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'}</p>
-            <h2 className={`${heading} text-primary mb-3`}>La Ferme Guilhembaqué</h2>
-            <p className="font-francoisOne text-2xl text-primary mb-6">{fr ? 'Un lieu où nos imaginaires prennent racine.' : 'A place where our imagination takes root.'}</p>
-            <div className="space-y-4 text-lg">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-14 mt-10 items-start">
+            <div className="space-y-5 text-lg">
               <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
               <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
-              <p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p>
+              <Photo image={roots.homePhotos?.[0]} className="aspect-[4/3]" />
             </div>
+            <Photo image={roots.homePhotos?.[1]} className="aspect-[3/4] md:mt-10" />
+          </div>
+          <div className="max-w-3xl mx-auto text-center py-12 md:py-16 text-lg">
+            <h3 className="font-francoisOne text-3xl md:text-5xl text-primary mb-6">{fr ? 'Là où les futurs désirables prennent forme.' : 'Where desirable futures take shape.'}</h3>
+            <p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+            {(roots.homePhotos || []).slice(2, 5).map((image, index) => <motion.div key={image.asset?._ref} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }}><Photo image={image} className="aspect-square" /></motion.div>)}
           </div>
         </div>
       </section>
