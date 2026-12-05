@@ -98,7 +98,11 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
         <Link href="/" className="text-xs">← Rakonto</Link>
         <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={transparentNav && content?.heroTextColor === "green" ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
         <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
-        <button type="button" onClick={() => { sessionStorage.setItem("echo-language", fr ? "en" : "fr"); setFr(!fr); }} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
+        <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="flex shrink-0 items-center gap-2 text-sm">
+          <button type="button" lang="fr" aria-pressed={fr} onClick={() => { sessionStorage.setItem('echo-language', 'fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
+          <span aria-hidden="true" className="opacity-50">/</span>
+          <button type="button" lang="en" aria-pressed={!fr} onClick={() => { sessionStorage.setItem('echo-language', 'en'); setFr(false); }} className={!fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>EN</button>
+        </div>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
       {page !== 'home' && <section ref={hero} />}
