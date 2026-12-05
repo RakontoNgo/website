@@ -92,14 +92,14 @@ export default async function RootLayout({
         className={`${josefin.variable} ${francoisOne.variable} ${fraunces.variable} ${space.variable} ${syne.variable} ${manrope.variable} flex flex-col items-center justify-center  text-textColor`}
       >
         <ReduxProvider>
-          <NavBar
+          <div className="rakonto-site-chrome contents"><NavBar
             navLinks={previewNavLinks}
             desktopNavLinks={previewDesktopNavLinks}
             socialMedia={socialMedia}
-          />
+          /></div>
           {children}
-          <TypographyPreview />
-          <Footer contactInfos={contactInfos[0]} socialMedia={socialMedia} />
+          <div className="rakonto-site-chrome contents"><TypographyPreview />
+          <Footer contactInfos={contactInfos[0]} socialMedia={socialMedia} /></div>
         </ReduxProvider>
         <Analytics />
       </body>
