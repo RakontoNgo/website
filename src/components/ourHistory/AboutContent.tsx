@@ -48,15 +48,15 @@ function ImpactNumber({ value, fr = false, percent = false }: { value: number; f
   return <motion.span onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>{fr ? formatted.replace('.', ',') : formatted}{percent && (fr ? ' %' : '%')}</motion.span>;
 }
 
+function Photo({ image, className }: { image?: SanityImage; className: string }) {
+  if (!image?.asset) return null;
+  return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
+}
+
 function HomePhoto({ image, className, caption }: { image?: SanityImage; className: string; caption: string }) {
   const reduced = useReducedMotion();
   if (!image?.asset) return null;
   return <motion.figure className={className} initial={reduced ? false : { opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.85, ease: 'easeOut' }}><Photo image={image} className="aspect-[4/3] md:aspect-[var(--home-ratio,4/3)]" /><figcaption className="mt-2 text-xs tracking-wide text-primary">{caption}</figcaption></motion.figure>;
-}
-
-function Photo({ image, className }: { image?: SanityImage; className: string }) {
-  if (!image?.asset) return null;
-  return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
 }
 
 export default function AboutContent({ banner, sections, roots, mission, history, team }: Props) {
@@ -73,6 +73,89 @@ export default function AboutContent({ banner, sections, roots, mission, history
   const group = (member: ITeam) => member.teamGroup || 'other';
   return (
     <main className="w-full pt-28 font-josefin">
+      <section className={`${inner} pb-12 md:pb-20`}>
+        <p className={`${label} text-primary`}>{fr ? 'À propos — Association indépendante' : 'About us — An independent nonprofit'}</p>
+        <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-3xl sm:text-4xl md:text-[clamp(1.6rem,3.3vw,3.5rem)] uppercase text-primary leading-[1.1] lg:whitespace-nowrap mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
+        <Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" />
+        <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
+          <h2 className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</h2>
+          {sections[0] && <div className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></div>}
+        </div>
+      </section>
+      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
+        <div className={inner}>
+          <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
+          <h2 className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></h2>
+          <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
+            <div className="flex justify-center">
+              <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
+                <g fill="none" stroke="#91c98c" strokeWidth="2.5">
+                  <ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" />
+                  <ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" />
+                  <ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" />
+                  <ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" />
+                  <ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" />
+                  <ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" />
+                  <ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" />
+                </g>
+                <circle cx="75" cy="80" r="13" fill="#febe10" />
+              </svg>
+            </div>
+            <div><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></div>
+          </div>
+        </div>
+      </section>
+      <section className={`${inner} py-12 md:py-20`}>
+        <p className={`${label} text-primary`}>02 / {fr ? 'Notre démarche' : 'Our approach'}</p>
+        <h2 className={`${heading} text-primary mb-10`}>{fr ? 'De l’imagination à l’action.' : 'From imagination to action.'}</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {sections.slice(1).map((section, index) => <motion.article key={section._key} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.08 }}><Photo image={section.image} className="aspect-square bg-apple-light/30" /><p className="text-primary mt-5">0{index + 1}</p><h3 className="font-francoisOne text-2xl text-primary my-3">{fr ? section.titleFr : section.titleEn}</h3><Body blockEn={section.TextEn} blockFr={section.textFr} /><div className="mt-6 border-t border-primary/20 pt-4 flex flex-wrap gap-2">{((fr ? section.keywordsFr : section.keywordsEn) || (index === 0 && (fr ? 'Ateliers · Éducation non formelle · Pensée critique · Pensée utopique' : 'Workshops · Non-formal education · Critical thinking · Utopian thinking')) || '').split('·').map(keyword => keyword.trim()).filter(Boolean).map(keyword => <span key={keyword} className="bg-apple-light/60 text-forest-dark px-3 py-1.5 text-sm font-bold leading-snug">{keyword}</span>)}</div></motion.article>)}
+        </div>
+      </section>
+      <section className="bg-apple-light/50 py-12 md:py-20">
+        <div className={inner}>
+          <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
+          <h2 className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</h2>
+          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <button key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => setDateIndex(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</button>)}</div>
+          {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-8 mt-8"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-video" /></motion.div>}
+        </div>
+      </section>
+      <section className="bg-primary text-background brand-lens-texture py-12 md:py-20">
+        <div className={inner}>
+          <p className={label}>04 / {fr ? 'Notre impact' : 'Our impact'} — 2025–2026</p>
+          <h2 className={`${heading} mb-10`}>{fr ? 'Un collectif. ' : 'Small collective. '}<span className="text-[#febe10]">{fr ? 'De grandes ambitions.' : 'Big ambitions.'}</span></h2>
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-5">
+            <motion.div initial={reduced ? false : { opacity: 0, y: 35, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, delay: reduced ? 0 : 0 }} whileHover={reduced ? undefined : { y: -4 }} className="relative overflow-hidden col-span-2 lg:col-span-7 bg-[#febe10] text-forest-dark p-6 md:p-10 min-h-[230px] flex flex-col justify-between">
+              <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute right-0 bottom-0 w-1/2 h-full opacity-30" fill="none" stroke="currentColor" strokeWidth="2">
+                <motion.circle cx="140" cy="110" r="90" initial={reduced ? false : { scale: 0.15, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: reduced ? 0 : 0 }} style={{ transformOrigin: '140px 110px' }} /><motion.circle cx="140" cy="110" r="70" initial={reduced ? false : { scale: 0.15, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: reduced ? 0 : 0.2 }} style={{ transformOrigin: '140px 110px' }} /><motion.circle cx="140" cy="110" r="50" initial={reduced ? false : { scale: 0.15, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: reduced ? 0 : 0.4 }} style={{ transformOrigin: '140px 110px' }} /><motion.circle cx="140" cy="110" r="30" initial={reduced ? false : { scale: 0.15, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: reduced ? 0 : 0.6 }} style={{ transformOrigin: '140px 110px' }} />
+              </svg>
+              <p className="relative font-francoisOne text-7xl md:text-9xl leading-none"><ImpactNumber value={251} /></p>
+              <p className="relative text-xl md:text-2xl font-bold">{fr ? 'Participations physiques' : 'In-person participations'}</p>
+            </motion.div>
+            <motion.div initial={reduced ? false : { opacity: 0, y: 35, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, delay: reduced ? 0 : 0.12 }} whileHover={reduced ? undefined : { y: -4 }} className="col-span-2 lg:col-span-5 bg-forest-dark p-6 md:p-8 flex items-center gap-5">
+              <svg viewBox="0 0 120 120" className="w-2/5 shrink-0" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#91c98c" strokeOpacity=".35" strokeWidth="12" />
+                <motion.circle cx="60" cy="60" r="48" fill="none" stroke="#febe10" strokeWidth="12" initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 0.606 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.6, ease: 'easeOut' }} transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="19" fill="#91c98c" />
+              </svg>
+              <div><p className="font-francoisOne text-4xl md:text-6xl text-[#febe10]"><ImpactNumber value={60.6} fr={fr} percent /></p><p className="mt-3">{fr ? 'Participations de personnes ayant moins d’opportunités' : 'Participations by people with fewer opportunities'}</p></div>
+            </motion.div>
+            {[
+              { value: '94', en: 'Artworks created', fr: 'Œuvres artistiques créées', style: 'bg-apple-light text-forest-dark' },
+              { value: '22', en: 'International projects', fr: 'Projets internationaux', style: 'bg-[#dd6d48] text-forest-dark' },
+              { value: '10', en: 'Countries hosting projects', fr: 'Pays accueillant des projets', style: 'bg-forest-dark text-background' },
+              { value: '7', en: 'Educational works created', fr: 'Ressources éducatives créées', style: 'bg-background text-primary' },
+            ].map((item, index) => <motion.div initial={reduced ? false : { opacity: 0, y: 35, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, delay: reduced ? 0 : 0.22 + index * 0.1 }} whileHover={reduced ? undefined : { y: -4 }} key={item.en} className={`lg:col-span-3 p-5 md:p-7 min-h-[160px] flex flex-col justify-between ${item.style}`}><p className="font-francoisOne text-5xl md:text-7xl leading-none"><ImpactNumber value={Number(item.value)} /></p><p className="mt-4 font-bold">{fr ? item.fr : item.en}</p></motion.div>)}
+          </div>
+          <p className="mt-6 text-sm">{fr ? 'Bilan de l’exercice associatif · Septembre 2025 – août 2026' : 'Annual activity figures · September 2025 – August 2026'}</p>
+        </div>
+      </section>
+      <section className={`${inner} py-12 md:py-20`}>
+        <p className={`${label} text-primary`}>05 / {fr ? 'Les personnes' : 'Our people'}</p>
+        <h2 className={`${heading} text-primary mb-8`}>{fr ? 'Les personnes derrière Rakonto.' : 'The people behind Rakonto.'}</h2>
+        <div className="flex flex-wrap gap-2 mb-8">{[{ id: 'all', en: 'Everyone', fr: 'Tout le monde' }, ...categories].map(item => <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)} className={`border border-primary px-4 py-2 ${category === item.id ? 'bg-primary text-background' : 'text-primary'}`}>{fr ? item.fr : item.en}</button>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">{team.filter(member => category === 'all' || group(member) === category).map(member => <article key={member._id}><Photo image={member.profilPicture} className="aspect-square" /><h3 className="font-francoisOne text-xl text-primary mt-3">{member.firstName} {member.lastName}</h3><p className="text-primary">{fr ? member.roleFr : member.roleEn}</p><details className="mt-2"><summary className="cursor-pointer text-primary">{fr ? 'Lire la bio' : 'Read bio'}</summary><p className="mt-3 whitespace-pre-line">{fr ? member.descriptionFr : member.descriptionEn}</p></details></article>)}</div>
+      </section>
       <section className={`${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
           <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
