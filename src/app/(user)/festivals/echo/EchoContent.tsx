@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -51,6 +51,25 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
   });
   const reduced = useReducedMotion();
   const hero = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const [navHeight, setNavHeight] = useState(0);
+  const [overHero, setOverHero] = useState(true);
+  const { scrollY } = useScroll();
+  useEffect(() => {
+    const element = nav.current;
+    if (!element) return undefined;
+    const measure = () => {
+      setNavHeight(element.offsetHeight);
+      setOverHero((hero.current?.getBoundingClientRect().bottom ?? 0) > element.getBoundingClientRect().bottom);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  useMotionValueEvent(scrollY, 'change', () => {
+    if (hero.current && nav.current) setOverHero(hero.current.getBoundingClientRect().bottom > nav.current.getBoundingClientRect().bottom);
+  });
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
   const logoScale = useTransform(heroProgress, [0, 1], [1, 1.45]);
   const logoY = useTransform(heroProgress, [0, 1], [0, 120]);
@@ -63,21 +82,22 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
+  const transparentNav = Boolean(content?.heroBackground && overHero);
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
-      <nav aria-label="Ec(h)o" className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current bg-[#283225] px-5 py-3 md:px-10">
+      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : "#283225", color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : "#f7eb78", borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
         <Link href="/" className="text-xs">← Rakonto</Link>
-        <a href="#echo-top" className="relative block h-10 w-24"><Image src="/echo/logo-yellow.webp" alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></a>
+        <a href="#echo-top" className="relative block h-10 w-24"><Image src={transparentNav && content?.heroTextColor === "green" ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></a>
         <div className="flex flex-wrap gap-4 text-sm"><a href="#echo-manifesto">{fr ? 'Écocinéma' : 'Ecocinema'}</a><a href="#echo-home">{fr ? 'Le lieu' : 'The place'}</a><a href="#echo-programme">Programme</a><Link href={labPath}>Lab ↗</Link><Link href={festivalPath}>Infos ↗</Link></div>
         <button type="button" onClick={() => setFr(!fr)} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
-      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"] }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
+      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-4 py-12 md:px-6">
         {content?.heroBackground && <div className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
-          <h1 className="relative mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
+          <h1 className="relative mx-auto h-[min(65vw,65vh)] min-h-[220px] w-full max-w-[1600px]"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></h1>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
       </section>
