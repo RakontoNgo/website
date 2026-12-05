@@ -162,12 +162,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
       <section className={`${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
           <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
-          <div className="flex items-center justify-between gap-6 mb-10">
-            <h2 className="font-francoisOne text-primary text-5xl md:text-7xl xl:text-8xl leading-tight">{fr ? 'Un lieu où' : 'A place to'}<br /><span className="bg-[#febe10] px-2">{fr ? 'prendre racine.' : 'call home.'}</span></h2>
-            <svg viewBox="0 0 100 100" className="w-20 md:w-36 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <ellipse cx="50" cy="50" rx="18" ry="46" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(45 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(90 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(135 50 50)" />
-            </svg>
-          </div>
+          <h2 className={`${heading} text-primary mb-8`}>{fr ? 'Un lieu où ' : 'A place to '}<span className="bg-[#febe10] px-1">{fr ? 'prendre racine.' : 'call home.'}</span></h2>
           <div className="relative md:flow-root">
             <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-[78%]' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
             {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:absolute md:right-0 md:bottom-0 md:w-[27%] md:mt-0 md:translate-y-[12%] bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
@@ -191,7 +186,16 @@ export default function AboutContent({ banner, sections, roots, mission, history
           </div>
         </div>
       </section>
-      <section className="bg-apple-light py-12 md:py-20"><div className={inner}><h2 className={`${heading} text-primary mb-6`}>{fr ? 'Faites partie de l’histoire.' : 'Be part of the story.'}</h2><Link href="/community" className="rakonto-button rakonto-button-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'} →</Link></div></section>
+      <section className="bg-apple-light py-12 md:py-20">
+        <div className={`${inner} grid md:grid-cols-2 gap-8 md:gap-12 items-center`}>
+          <div>
+            <h2 className={`${heading} text-primary mb-5`}>{fr ? 'Faites partie de l’histoire.' : 'Be part of the story.'}</h2>
+            <p className="text-lg mb-6">{fr ? 'Des idées, des envies, un peu de temps ? Venez imaginer et créer d’autres futurs avec nous.' : 'Ideas, curiosity, a little time? Come imagine and create other futures with us.'}</p>
+            <Link href="/community" className="rakonto-button rakonto-button-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'} →</Link>
+          </div>
+          <motion.div initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><Photo image={roots.communityPhoto || banner.introImage} className="aspect-[4/3]" /></motion.div>
+        </div>
+      </section>
     </main>
   );
 }
