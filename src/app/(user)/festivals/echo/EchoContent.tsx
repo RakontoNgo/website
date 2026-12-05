@@ -38,8 +38,9 @@ type FestivalContent = {
   heroOverlay?: number;
 };
 
-export default function EchoContent({ festival, homePhotos, content }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null }) {
+export default function EchoContent({ festival, homePhotos, content, page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; page?: string }) {
   const [fr, setFr] = useState(true);
+  useEffect(() => { setFr(sessionStorage.getItem('echo-language') !== 'en'); }, []);
   const copy = (key: string, french: string, english: string): string => {
     const value = content?.[`${key}${fr ? 'Fr' : 'En'}`];
     if (typeof value === 'string' && value.trim()) return value;
@@ -82,18 +83,21 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
-  const transparentNav = Boolean(content?.heroBackground && overHero);
+  const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
       <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : "#283225", color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : "#f7eb78", borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
         <Link href="/" className="text-xs">← Rakonto</Link>
-        <a href="#echo-top" className="relative block h-10 w-24"><Image src={transparentNav && content?.heroTextColor === "green" ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></a>
-        <div className="flex flex-wrap gap-4 text-sm"><a href="#echo-manifesto">{fr ? 'Écocinéma' : 'Ecocinema'}</a><a href="#echo-home">{fr ? 'Le lieu' : 'The place'}</a><a href="#echo-programme">Programme</a><Link href={labPath}>Lab ↗</Link><Link href={festivalPath}>Infos ↗</Link></div>
-        <button type="button" onClick={() => setFr(!fr)} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
+        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={transparentNav && content?.heroTextColor === "green" ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
+        <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
+        <button type="button" onClick={() => { sessionStorage.setItem("echo-language", fr ? "en" : "fr"); setFr(!fr); }} className="border-b border-current text-sm">{fr ? 'EN' : 'FR'}</button>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
-      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
+      {page !== 'home' && <section ref={hero} />}
+      {page !== 'about' && <section ref={story} />}
+      {page !== 'programme' && <section ref={film} />}
+      {page === 'home' && <>      <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
         {content?.heroBackground && <div className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
@@ -105,7 +109,9 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
         <h2 className="echo-serif max-w-6xl text-5xl leading-[1.05] md:text-[8vw]">{copy('manifestoTitle', 'Un festival d’écocinéma, au-delà de ce qu’on raconte à l’écran.', 'An ecocinema festival that goes beyond what we tell on screen.')}</h2>
         <p className="ml-auto mt-12 max-w-2xl text-xl md:text-3xl">{copy('manifestoText', 'L’écocinéma interroge les histoires, les formes, les pratiques de création, les futurs imaginés et les liens que le cinéma tisse.', 'Ecocinema questions stories, forms, creative practices, imagined futures and the connections cinema creates.')}</p>
       </section>
-      <section ref={story} className={reduced ? 'relative' : 'relative md:h-[350vh]'}>
+<div className="bg-[#f7eb78] px-6 pb-16 text-[#283225] md:px-16"><Link href="/festivals/echo/about" className="echo-ticket">{fr ? 'Découvrir notre vision' : 'Discover our vision'} ↗</Link></div>
+      { [['programme',fr ? 'Cinq jours d’écocinéma.' : 'Five days of ecocinema.'],['lab',fr ? 'Au-delà de l’écran.' : 'Beyond the screen.'],['about',fr ? 'Un festival ancré dans son territoire.' : 'Rooted in a territory.'],['get-involved',fr ? 'Faire partie d’Ec(h)o.' : 'Be part of Ec(h)o.']].map(([slug,label]) => <section key={slug} className="border-t border-current px-6 py-24 md:px-16"><h2 className="echo-serif mb-8 text-5xl">{label}</h2><Link href={`/festivals/echo/${slug}`} className="echo-ticket">{fr ? 'Découvrir' : 'Explore'} ↗</Link></section>)}</>}
+      {page === 'about' && <>      <section ref={story} className={reduced ? 'relative' : 'relative md:h-[350vh]'}>
         <div className={reduced ? 'px-6 py-16' : 'px-6 py-16 md:sticky md:top-24 md:flex md:h-[calc(100vh-6rem)] md:flex-col md:justify-center'}>
           <div className="hidden md:block">
             <p className="text-center uppercase tracking-widest">{copy('definitionTitle', 'Notre définition de l’écocinéma', 'Our definition of ecocinema')}</p>
@@ -128,7 +134,8 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
           <div className="max-w-xl text-xl"><h3 className="mb-5 text-3xl">{copy('venueName', 'La Ferme Guilhembaqué', 'La Ferme Guilhembaqué')}</h3><p>{copy('venueText', 'Une ancienne ferme réhabilitée autour de la transition écologique, un espace de vie et d’expérimentation collective. Le festival s’inscrit dans cette démarche : faire du cinéma autrement, dans un lieu qui expérimente d’autres manières d’habiter et de créer ensemble.', 'A former farm transformed around ecological transition, a space for collective life and experimentation. The festival extends this approach: making cinema differently in a place exploring other ways to live and create together.')}</p><Link href="/ourhistory#home" className="mt-6 inline-block underline">La Ferme ↗</Link></div>
         </div>
       </section>
-      <section ref={film} id="echo-programme" className={reduced ? 'relative py-20' : 'relative md:h-[200vh]'}>
+</>}
+      {page === 'programme' && <>      <section ref={film} id="echo-programme" className={reduced ? 'relative py-20' : 'relative md:h-[200vh]'}>
         <div className={reduced ? 'px-6' : 'overflow-hidden px-6 py-20 md:sticky md:top-24 md:h-[calc(100vh-6rem)]'}>
           <h2 className="echo-serif text-5xl md:text-8xl">{copy('programmeTitle', 'En cours de montage.', 'In the editing room.')}</h2><p className="mt-6 text-xl">{copy('programmeText', 'Le programme du festival est à venir.', 'The festival programme is coming soon.')}</p>
           {content?.programmeFile && <a className="echo-ticket mt-6" href={content.programmeFile}>{fr ? 'Télécharger le programme' : 'Download programme'} ↗</a>}
@@ -136,6 +143,10 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
           <div className="echo-film mt-10 flex aspect-video items-center justify-center border border-current md:hidden">COMING SOON</div>
         </div>
       </section>
+</>}
+      {page === 'lab' && <section className="px-6 py-24 md:px-16"><p>27.02 — 09.03.2027</p><h1 className="echo-serif my-8 text-6xl">Ecocinema Lab</h1><p className="mb-8 text-2xl">0% AI — 100% creativity.</p>{content?.labPhoto && <div className="relative mb-8 aspect-video max-w-4xl"><Image src={content.labPhoto} alt="Ecocinema Lab" fill sizes="90vw" className="object-cover" /></div>}<p className="mb-8 max-w-2xl text-xl">{copy('labTagline','Un laboratoire international de création collective et d’animation artisanale.','An international laboratory for collective creation and handmade animation.')}</p><Link href={labPath} className="echo-ticket">{fr ? 'Découvrir la résidence et candidater' : 'Discover the residency and apply'} ↗</Link></section>}
+      {page === 'get-involved' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Participer' : 'Get involved'}</h1><div className="flex flex-wrap gap-8"><Apply offer={festival} path={festivalPath} label={copy('submit','Soumettre un film','Submit a film')} closed={closed} /><Link href="/festivals/echo/lab" className="echo-ticket">Ecocinema Lab ↗</Link><Link href="/contact" className="echo-ticket">{fr ? 'Bénévolat et partenariats' : 'Volunteering and partnerships'} ↗</Link></div></section>}
+      {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
       <section id="echo-partners" className="px-6 py-24 text-center"><p className="uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p><h2 className="echo-serif my-8 text-6xl">Rakonto</h2><p>{copy('partnersText', 'Partenaires — à venir', 'Partners — coming soon')}</p><div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-8">{content?.partnerLogos?.map(partner => <div key={partner.name} className="w-40">{partner.logo && <div className="relative h-24"><Image src={partner.logo} alt={partner.name} fill sizes="160px" className="object-contain" /></div>}{partner.website ? <a href={partner.website}>{partner.name}</a> : <p>{partner.name}</p>}</div>)}</div></section>
       <footer className="echo-paper flex flex-wrap items-end justify-between gap-8 bg-[#f7eb78] px-6 py-12 text-[#283225] md:px-16"><div className="relative h-28 w-56"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="224px" className="object-contain" /></div><p>{copy('footerText', '', '')}</p><a href={content?.instagram || "https://www.instagram.com/echofilmfestival/"}>Instagram ↗</a><Link href="/">← Rakonto</Link></footer>
     </main>
