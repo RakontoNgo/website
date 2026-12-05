@@ -4,7 +4,7 @@ export default defineType({
   name: 'echoFestival',
   title: 'Ec(h)o Film Festival',
   type: 'document',
-  groups: [{ name: 'hero', title: 'hero' }, { name: 'about', title: 'about' }, { name: 'definition', title: 'definition' }, { name: 'venue', title: 'venue' }, { name: 'programme', title: 'programme' }, { name: 'lab', title: 'lab' }, { name: 'practical', title: 'practical' }, { name: 'partners', title: 'partners' }, { name: 'footer', title: 'footer' }],
+  groups: [{ name: 'hero', title: 'Homepage — Hero' }, { name: 'about', title: 'Homepage — Manifesto' }, { name: 'definition', title: 'About — Ecocinema' }, { name: 'venue', title: 'About — Territory' }, { name: 'programme', title: 'Programme' }, { name: 'lab', title: 'The Lab' }, { name: 'practical', title: 'Visit' }, { name: 'partners', title: 'Partners' }, { name: 'footer', title: 'Footer & social media' }],
   fields: [
     defineField({ name: 'heroBackground', title: 'Background image', type: 'image', group: 'hero', options: { hotspot: true } }),
     defineField({ name: 'heroLogoVersion', title: 'Logo version', type: 'string', group: 'hero', options: { list: [{ title: 'Yellow', value: 'yellow' }, { title: 'Green', value: 'green' }], layout: 'radio' } }),
