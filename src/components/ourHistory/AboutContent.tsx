@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { animate, motion, useReducedMotion } from 'framer-motion';
+import { animate, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { Block, ITeam, IOurHistoryTextSection, SanityImage } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
@@ -55,8 +55,11 @@ function Photo({ image, className }: { image?: SanityImage; className: string })
 
 function HomePhoto({ image, className, caption }: { image?: SanityImage; className: string; caption: string }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
   if (!image?.asset) return null;
-  return <motion.figure className={className} initial={reduced ? false : { opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.85, ease: 'easeOut' }}><Photo image={image} className="aspect-[4/3] md:aspect-[var(--home-ratio,4/3)]" /><figcaption className="mt-2 text-xs tracking-wide text-primary">{caption}</figcaption></motion.figure>;
+  return <motion.figure ref={ref} className={className} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, ease: 'easeOut' }}><div className="relative overflow-hidden aspect-[4/3] md:aspect-[var(--home-ratio,4/3)]"><motion.div className="absolute inset-0 scale-[1.14]" style={{ y: reduced ? 0 : y }}><Photo image={image} className="h-full w-full" /></motion.div></div><figcaption className="mt-2 text-xs tracking-wide text-primary">{caption}</figcaption></motion.figure>;
 }
 
 export default function AboutContent({ banner, sections, roots, mission, history, team }: Props) {
@@ -167,24 +170,24 @@ export default function AboutContent({ banner, sections, roots, mission, history
           </div>
           <div className="relative">
             <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-4/5' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
-            {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:w-1/3 md:-mt-40 bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
+            {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:w-1/3 md:-mt-24 bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
           </div>
-          <div className="max-w-3xl md:ml-[8%] py-10 md:py-16 space-y-5 text-lg">
+          <div className="max-w-3xl md:ml-[8%] py-6 md:py-9 space-y-5 text-lg">
             <h3 className="font-francoisOne text-3xl md:text-5xl text-primary">La Ferme Guilhembaqué</h3>
             <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
             <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
           </div>
-          <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-start">
-            <HomePhoto image={roots.homePhotos?.[1]} className="md:col-span-5 md:mt-16 [--home-ratio:3/4]" caption={fr ? '03 — Le vivant' : '03 — Living things'} />
-            <HomePhoto image={roots.homePhotos?.[2]} className="md:col-span-7 [--home-ratio:16/10]" caption={fr ? '04 — Faire ensemble' : '04 — Doing things together'} />
-            <motion.div initial={reduced ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="relative md:col-start-5 md:col-span-8 bg-primary text-background brand-lens-texture p-8 md:p-12">
+          <div className="grid md:grid-cols-12 gap-4 md:gap-5 items-start">
+            <HomePhoto image={roots.homePhotos?.[1]} className={`${roots.homePhotos?.[2]?.asset ? 'md:col-span-5 md:mt-5' : 'md:col-span-12'} [--home-ratio:3/4]`} caption={fr ? '03 — Le vivant' : '03 — Living things'} />
+            <HomePhoto image={roots.homePhotos?.[2]} className={`${roots.homePhotos?.[1]?.asset ? 'md:col-span-7' : 'md:col-span-12'} [--home-ratio:16/10]`} caption={fr ? '04 — Faire ensemble' : '04 — Doing things together'} />
+            <motion.div initial={reduced ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="relative md:col-span-12 bg-primary text-background brand-lens-texture p-6 md:p-9">
               <h3 className="font-francoisOne text-3xl md:text-5xl leading-tight">{fr ? 'Là où les ' : 'Where '}<span className="text-[#febe10]">{fr ? 'futurs désirables' : 'desirable futures'}</span>{fr ? ' prennent forme.' : ' take shape.'}</h3>
             </motion.div>
           </div>
-          <div className="max-w-3xl mx-auto py-10 md:py-16 text-lg"><p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p></div>
+          <div className="max-w-3xl mx-auto py-6 md:py-9 text-lg"><p>{fr ? 'Un lieu où la culture, l’écologie et le lien social ne sont pas des mondes séparés, mais les dimensions d’une même aventure collective. Un espace où l’on peut expérimenter d’autres manières de vivre, de créer et de faire ensemble. Où l’on peut se permettre d’imaginer, mais aussi commencer à construire, un avenir en harmonie avec les autres et notre planète.' : 'A place where culture, ecology and social connection are not separate worlds, but dimensions of the same collective adventure. A space to experiment with other ways of living, creating and doing things together. Where we can allow ourselves to imagine, and begin to build, a future in harmony with one another and our planet.'}</p></div>
           <div className="grid md:grid-cols-12 gap-5 md:gap-8 items-start">
-            <HomePhoto image={roots.homePhotos?.[3]} className="md:col-span-7 md:mt-10 [--home-ratio:16/10]" caption={fr ? '05 — Habiter autrement' : '05 — Living differently'} />
-            <HomePhoto image={roots.homePhotos?.[4]} className="md:col-span-5 [--home-ratio:4/3]" caption={fr ? '06 — Expérimenter' : '06 — Experimenting'} />
+            <HomePhoto image={roots.homePhotos?.[3]} className={`${roots.homePhotos?.[4]?.asset ? 'md:col-span-7 md:mt-4' : 'md:col-span-12'} [--home-ratio:16/10]`} caption={fr ? '05 — Habiter autrement' : '05 — Living differently'} />
+            <HomePhoto image={roots.homePhotos?.[4]} className={`${roots.homePhotos?.[3]?.asset ? 'md:col-span-5' : 'md:col-span-12'} [--home-ratio:4/3]`} caption={fr ? '06 — Expérimenter' : '06 — Experimenting'} />
           </div>
         </div>
       </section>
