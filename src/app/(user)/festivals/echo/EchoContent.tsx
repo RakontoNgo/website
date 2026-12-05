@@ -36,6 +36,11 @@ type FestivalContent = {
   heroLogoVersion?: string;
   heroTextColor?: string;
   heroOverlay?: number;
+  homeScreeningsPhoto?: string;
+  homeEncountersPhoto?: string;
+  homeWorkshopsPhoto?: string;
+  homeLabPhoto?: string;
+  homeTerritoryPhoto?: string;
 };
 
 export default function EchoContent({ festival, homePhotos, content, page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; page?: string }) {
@@ -110,7 +115,28 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
         <p className="ml-auto mt-12 max-w-2xl text-xl md:text-3xl">{copy('manifestoText', 'L’écocinéma interroge les histoires, les formes, les pratiques de création, les futurs imaginés et les liens que le cinéma tisse.', 'Ecocinema questions stories, forms, creative practices, imagined futures and the connections cinema creates.')}</p>
       </section>
 <div className="bg-[#f7eb78] px-6 pb-16 text-[#283225] md:px-16"><Link href="/festivals/echo/about" className="echo-ticket">{fr ? 'Découvrir notre vision' : 'Discover our vision'} ↗</Link></div>
-      { [['programme',fr ? 'Cinq jours d’écocinéma.' : 'Five days of ecocinema.'],['lab',fr ? 'Au-delà de l’écran.' : 'Beyond the screen.'],['about',fr ? 'Un festival ancré dans son territoire.' : 'Rooted in a territory.'],['get-involved',fr ? 'Faire partie d’Ec(h)o.' : 'Be part of Ec(h)o.']].map(([slug,label]) => <section key={slug} className="border-t border-current px-6 py-24 md:px-16"><h2 className="echo-serif mb-8 text-5xl">{label}</h2><Link href={`/festivals/echo/${slug}`} className="echo-ticket">{fr ? 'Découvrir' : 'Explore'} ↗</Link></section>)}</>}
+      <section className="echo-paper px-6 py-24 md:px-16 md:py-36">
+        <p className="text-sm uppercase tracking-widest">02 / {fr ? 'Édition 2027' : '2027 edition'}</p>
+        <motion.h2 initial={reduced ? false : { opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="echo-serif my-12 max-w-6xl text-5xl leading-none md:text-[8vw]">{copy('homeProgrammeTitle','Cinq jours d’écocinéma.','Five days of ecocinema.')}</motion.h2>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-6">
+          {[{key:'Screenings',label:copy('homeScreenings','Projections','Screenings'),src:content?.homeScreeningsPhoto},{key:'Encounters',label:copy('homeEncounters','Rencontres','Encounters'),src:content?.homeEncountersPhoto},{key:'Workshops',label:copy('homeWorkshops','Ateliers','Workshops'),src:content?.homeWorkshopsPhoto}].map((item,index) => <motion.div key={item.key} initial={reduced ? false : {opacity:0,y:50}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:index*0.12}} className={index === 1 ? 'md:mt-24' : 'md:mt-0'}><Link href="/festivals/echo/programme" className="group block"><div className="echo-film relative aspect-[4/3] overflow-hidden border border-current">{item.src ? <Image src={item.src} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <span className="absolute inset-0 flex items-center justify-center text-5xl opacity-50">0{index+1}</span>}</div><div className="mt-4 flex justify-between text-2xl"><span>{item.label}</span><span>↗</span></div></Link></motion.div>)}
+        </div>
+        <p className="mt-12 max-w-xl text-xl">{copy('homeProgrammeText','Le programme complet sera dévoilé prochainement.','The full programme will be announced soon.')}</p><Link href="/festivals/echo/programme" className="echo-ticket mt-8 inline-block">{copy('homeProgrammeLink','Découvrir le programme','Explore the programme')} ↗</Link>
+      </section>
+      <section className="echo-paper overflow-hidden bg-[#aa6028] px-6 py-24 text-[#f1e8d5] md:px-16 md:py-32">
+        <p className="text-sm uppercase tracking-widest">03 / ECOCINEMA LAB</p>
+        <div className="mt-12 grid items-center gap-12 md:grid-cols-2">
+          <div><h2 className="echo-serif text-5xl leading-none md:text-[7vw]">{copy('homeLabTitle','Au-delà de l’écran.','Beyond the screen.')}</h2><p className="my-8 text-xl">{copy('homeLabText','Un laboratoire international pour expérimenter d’autres manières de fabriquer des films.','An international laboratory exploring other ways of making films.')}</p><Link href="/festivals/echo/lab" className="echo-ticket inline-block">{copy('homeLabLink','Découvrir le Lab','Discover the Lab')} ↗</Link></div>
+          <motion.div initial={reduced ? false : {y:60}} whileInView={{y:0}} viewport={{once:true}} className="relative aspect-[4/5] overflow-hidden border border-current">{(content?.homeLabPhoto || content?.labPhoto) ? <Image src={content.homeLabPhoto || content.labPhoto || ''} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" /> : <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center"><span className="text-6xl font-bold md:text-8xl">0% AI</span><span className="mt-6 text-3xl">100% creativity.</span></div>}</motion.div>
+        </div>
+      </section>
+      <section className="echo-paper bg-[#f1e8d5] px-6 py-24 text-[#283225] md:px-16 md:py-32">
+        <p className="text-sm uppercase tracking-widest">04 / LAROIN</p>
+        <h2 className="echo-serif my-12 max-w-5xl text-5xl leading-none md:text-[8vw]">{copy('homeTerritoryTitle','Ancré dans un territoire.','Rooted in a territory.')}</h2>
+        <div className="grid items-end gap-10 md:grid-cols-5"><motion.div initial={reduced ? false : {opacity:0,y:50}} whileInView={{opacity:1,y:0}} viewport={{once:true}} className="relative aspect-[16/10] md:col-span-3">{(content?.homeTerritoryPhoto || content?.venuePhotos?.[0] || homePhotos[0]) && <Image src={content?.homeTerritoryPhoto || content?.venuePhotos?.[0] || homePhotos[0]} alt="La Ferme Guilhembaqué" fill sizes="(min-width: 768px) 60vw, 90vw" className="object-cover" />}</motion.div><div className="md:col-span-2"><p className="mb-8 text-xl">{copy('homeTerritoryText','À Laroin, le festival prend racine à la Ferme Guilhembaqué, un lieu de transition écologique et d’expérimentation collective.','In Laroin, the festival takes root at La Ferme Guilhembaqué, a place for ecological transition and collective experimentation.')}</p><Link href="/festivals/echo/about#echo-home" className="echo-ticket inline-block">{copy('homeTerritoryLink','Découvrir le lieu','Discover the place')} ↗</Link></div></div>
+      </section>
+      <section className="echo-paper bg-[#f7eb78] px-6 py-24 text-[#283225] md:px-16 md:py-32"><p className="text-sm uppercase tracking-widest">05 / {fr ? 'Participer' : 'Get involved'}</p><h2 className="echo-serif my-12 max-w-6xl text-5xl leading-none md:text-[8vw]">{copy('homeInvolvedTitle','Faire partie d’Ec(h)o.','Be part of Ec(h)o.')}</h2><div className="flex flex-wrap gap-4"><Link href="/festivals/echo/get-involved" className="echo-ticket">{copy('homeInvolvedLink','Appels à candidatures · Bénévolat · Partenariats','Open calls · Volunteering · Partnerships')} ↗</Link></div></section>
+      </>}
       {page === 'about' && <>      <section ref={story} className={reduced ? 'relative' : 'relative md:h-[350vh]'}>
         <div className={reduced ? 'px-6 py-16' : 'px-6 py-16 md:sticky md:top-24 md:flex md:h-[calc(100vh-6rem)] md:flex-col md:justify-center'}>
           <div className="hidden md:block">
