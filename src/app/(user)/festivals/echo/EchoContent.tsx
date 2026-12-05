@@ -111,8 +111,8 @@ export default function EchoContent({ festival, homePhotos, content }: { festiva
             <p className="text-center uppercase tracking-widest">{copy('definitionTitle', 'Notre définition de l’écocinéma', 'Our definition of ecocinema')}</p>
             <div className="relative mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center">
               <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-between">
-                <svg viewBox="0 0 90 360" className="h-[85%] w-[9%] text-[#aa6028]" fill="none"><path d="M76 8 C 4 95, 4 265, 76 352 M86 8 C 14 95, 14 265, 86 352" stroke="currentColor" strokeWidth="5" /></svg>
-                <svg viewBox="0 0 90 360" className="h-[85%] w-[9%] text-[#aa6028]" fill="none"><path d="M14 8 C 86 95, 86 265, 14 352 M4 8 C 76 95, 76 265, 4 352" stroke="currentColor" strokeWidth="5" /></svg>
+                <div className="relative h-[85%] w-[10%]"><Image src="/echo/echo-parenthesis-left.webp" alt="" fill sizes="10vw" className="object-contain" /></div>
+                <div className="relative h-[85%] w-[10%]"><Image src="/echo/echo-parenthesis-right.webp" alt="" fill sizes="10vw" className="object-contain" /></div>
               </div>
               <motion.div key={`text-${active}`} initial={reduced ? false : { opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} className="relative max-w-[65%] text-center"><p>0{active + 1} / 05</p><h3 className="echo-serif my-6 text-5xl md:text-7xl">{chapters[active][fr ? 0 : 1]}</h3><p className="text-xl">{chapters[active][fr ? 2 : 3]}</p></motion.div>
             </div>
