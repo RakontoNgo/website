@@ -37,6 +37,7 @@ import offers from './schemas/ourOffers/offers';
 import noOffers from './schemas/ourOffers/noOffers';
 import serviceOffer from './schemas/serviceOffer';
 import communityPage from './schemas/communityPage';
+import echoFestival from './schemas/echoFestival';
 
 // ourHistory
 import team from './schemas/team';
@@ -86,6 +87,7 @@ const schema: { types: SchemaTypeDefinition[] } = {
     noOffers,
     serviceOffer,
     communityPage,
+    echoFestival,
   ],
 };
 
