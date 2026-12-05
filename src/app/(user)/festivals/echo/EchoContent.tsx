@@ -143,7 +143,31 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
       </section>
       <section className="echo-paper bg-[#f7eb78] px-6 py-24 text-[#283225] md:px-16 md:py-32"><p className="text-sm uppercase tracking-widest">05 / {fr ? 'Participer' : 'Get involved'}</p><motion.h2 initial={reduced ? false : { opacity: 0, y: 55, clipPath: 'inset(0 0 18% 0)' }} whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="echo-serif my-12 max-w-6xl text-5xl leading-none md:text-[8vw]">{copy('homeInvolvedTitle','Faire partie d’Ec(h)o.','Be part of Ec(h)o.')}</motion.h2><div className="flex flex-wrap gap-4"><Link href="/festivals/echo/get-involved" className="echo-ticket">{copy('homeInvolvedLink','Appels à candidatures · Bénévolat · Partenariats','Open calls · Volunteering · Partnerships')} ↗</Link></div></section>
       </>}
-      {page === 'about' && <>      <section ref={story} className={reduced ? 'relative' : 'relative md:h-[350vh]'}>
+      {page === 'about' && <>
+      <section id="echo-why" className="echo-paper bg-[#f7eb78] px-6 py-20 text-[#283225] md:px-16 md:py-32">
+        <h1 className="echo-serif max-w-6xl text-5xl leading-none md:text-[9vw]">{copy('whyTitle', 'Pourquoi Ec(h)o ?', 'Why Ec(h)o?')}</h1>
+        <div className="mt-12 grid gap-10 md:grid-cols-5 md:gap-16">
+          <p className="whitespace-pre-line text-2xl leading-snug md:col-span-2 md:text-3xl">{copy('whyLead', 'Un film peut-il être écologique si la manière dont il est réalisé ne l’est pas ? Le cinéma peut-il questionner notre rapport au vivant tout en reproduisant les systèmes qu’il critique ?', 'Can a film be ecological if the way it is made isn’t? Can cinema challenge our relationship with the living world while reproducing the very systems it criticises?')}</p>
+          <div className="max-w-prose whitespace-pre-line text-lg leading-relaxed md:col-span-3 md:text-xl">{copy('whyBody', `À l’heure de la crise écosociale, la manière dont le cinéma est produit, consommé et partagé mérite d’être questionnée autant que les histoires qu’il raconte. Des productions gourmandes en ressources à la glorification de l’auteur individuel, en passant par une consommation de films de plus en plus individualisée, nombre des logiques du cinéma semblent en décalage avec les transformations dont notre société a besoin.
+
+Et puis il y a les histoires elles-mêmes. Nous avons déjà beaucoup d’images de la fin du monde. Qu’en est-il des alternatives qui se construisent déjà, des pratiques de résistance et de soin, et des futurs que nous avons encore du mal à imaginer ?
+
+Ec(h)o est né de ces questions. Nous voulons explorer collectivement ce que pourrait devenir le cinéma si nous l’abordions de manière écologique à chaque étape de son existence. Un cinéma moins gourmand en ressources, moins exclusif, plus collectif et plus attentif aux lieux et aux communautés dans lesquels il prend forme.`, `At a time of ecosocial crisis, the way cinema is produced, consumed and shared deserves to be questioned as much as the stories it tells. From resource-intensive productions and the glorification of individual authorship to the increasingly individualised consumption of films, many of the logics surrounding cinema seem at odds with the transformations we need as a society.
+
+And then there are the stories themselves. We already have plenty of images of the end of the world. What about the alternatives that are already being built, the practices of resistance and care, and the futures we still struggle to imagine?
+
+Ec(h)o was born out of these questions. We want to collectively explore what cinema could become if we approached it ecologically at every stage of its existence. A cinema that is less resource-intensive, less exclusive, more collective and more attentive to the places and communities in which it comes into being.`)}</div>
+        </div>
+        <div className="mt-20 grid gap-8 border-t border-current pt-12 md:grid-cols-5 md:gap-16">
+          <h2 className="echo-serif text-4xl leading-none md:col-span-2 md:text-6xl">{copy('whyEchoTitle', 'Éco et écho.', 'Eco and echo.')}</h2>
+          <div className="max-w-prose whitespace-pre-line text-lg leading-relaxed md:col-span-3 md:text-xl">{copy('whyEchoText', `Le nom joue avec l’écologie, mais aussi avec la résonance et la réverbération : la manière dont une image ou une histoire peut se prolonger au-delà du moment où elle advient.
+
+Le festival lui-même est conçu autour de ces échos : entre les films et les nouvelles créations, entre les participant·es internationaux et les habitant·es, entre le lac et le village, entre les crises écologiques et les futurs possibles, entre ce qui se passe à l’écran et ce que nous faisons ensuite.`, `The name plays with ecology, but also with resonance and reverberation: how an image or a story can continue beyond the moment in which it happens.
+
+The festival itself is conceived around these echoes: between films and new creations, between international participants and local residents, between the lake and the village, between ecological crises and possible futures, and between what happens on the screen and what we do afterwards.`)}</div>
+        </div>
+      </section>
+      <section ref={story} className={reduced ? 'relative' : 'relative md:h-[350vh]'}>
         <div className={reduced ? 'px-6 py-16' : 'px-6 py-16 md:sticky md:top-24 md:flex md:h-[calc(100vh-6rem)] md:flex-col md:justify-center'}>
           <div className="hidden md:block">
             <p className="text-center uppercase tracking-widest">{copy('definitionTitle', 'Notre définition de l’écocinéma', 'Our definition of ecocinema')}</p>
