@@ -6,6 +6,11 @@ export default defineType({
   type: 'document',
   groups: [{ name: 'hero', title: 'hero' }, { name: 'about', title: 'about' }, { name: 'definition', title: 'definition' }, { name: 'venue', title: 'venue' }, { name: 'programme', title: 'programme' }, { name: 'lab', title: 'lab' }, { name: 'practical', title: 'practical' }, { name: 'partners', title: 'partners' }, { name: 'footer', title: 'footer' }],
   fields: [
+    defineField({ name: 'heroBackground', title: 'Background image', type: 'image', group: 'hero', options: { hotspot: true } }),
+    defineField({ name: 'heroLogoVersion', title: 'Logo version', type: 'string', group: 'hero', options: { list: [{ title: 'Yellow', value: 'yellow' }, { title: 'Green', value: 'green' }], layout: 'radio' } }),
+    defineField({ name: 'heroCustomLogo', title: 'Custom logo (optional, overrides logo version)', type: 'image', group: 'hero' }),
+    defineField({ name: 'heroTextColor', title: 'Text colour', type: 'string', group: 'hero', options: { list: [{ title: 'Yellow', value: 'yellow' }, { title: 'Green', value: 'green' }, { title: 'Cream', value: 'cream' }] } }),
+    defineField({ name: 'heroOverlay', title: 'Dark overlay (%)', description: 'Optional overlay to improve readability. 0 = none.', type: 'number', group: 'hero', validation: Rule => Rule.min(0).max(100) }),
     defineField({ name: 'editionFr', title: 'edition — Fr', type: 'string', group: 'hero' }),
     defineField({ name: 'editionEn', title: 'edition — En', type: 'string', group: 'hero' }),
     defineField({ name: 'locationFr', title: 'location — Fr', type: 'string', group: 'hero' }),
