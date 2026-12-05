@@ -408,6 +408,7 @@ export interface ITeam extends SanityDocument {
 
 export interface IOurHistoryTextSection {
   homePhotos?: SanityImage[];
+  communityPhoto?: SanityImage;
   keywordsEn?: string;
   keywordsFr?: string;
   _type: string;
