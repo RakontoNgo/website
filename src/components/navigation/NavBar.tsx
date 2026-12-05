@@ -32,6 +32,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
   };
+  const [festivalsOpen, setFestivalsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
@@ -59,7 +60,14 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
         {desktopNavLinks.map((item) => {
           const isStory = /ourhistory/i.test(item.link) || /^(our story|our history|about us)$/i.test(item.nameEn.trim());
           return (
-          <div className="" key={item.nameEn}>
+          <div className="flex items-center gap-4" key={item.nameEn}>
+            {item.nameEn === 'Explore' && <div className="relative" onMouseEnter={() => setFestivalsOpen(true)} onMouseLeave={() => setFestivalsOpen(false)}>
+          <button type="button" aria-expanded={festivalsOpen} onClick={() => setFestivalsOpen(!festivalsOpen)} className="rakonto-nav-link">Festivals <span aria-hidden="true">⌄</span></button>
+          {festivalsOpen && <div className="absolute z-[100] top-full right-0 pt-1 min-w-[240px]"><div className="bg-background border border-primary/20 shadow-lg py-2">
+            <Link href="/festivals/echo" onClick={() => setFestivalsOpen(false)} className="block px-4 py-3 text-primary hover:bg-apple-light">Ec(h)o Film Festival</Link>
+            <Link href="/festivals/our-little-secret" onClick={() => setFestivalsOpen(false)} className="block px-4 py-3 text-primary hover:bg-apple-light">{selectedLanguage === 'Fr' ? 'Notre petit secret' : 'Our little secret'}</Link>
+          </div></div>}
+        </div>}
             {item.nameEn === 'Explore' ? (
               <button
                 onClick={() => setIsOverlayOpen(true)}
