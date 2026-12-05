@@ -168,11 +168,11 @@ export default function AboutContent({ banner, sections, roots, mission, history
               <ellipse cx="50" cy="50" rx="18" ry="46" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(45 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(90 50 50)" /><ellipse cx="50" cy="50" rx="18" ry="46" transform="rotate(135 50 50)" />
             </svg>
           </div>
-          <div className="relative">
-            <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-4/5' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
-            {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:w-1/3 md:-mt-24 bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
+          <div className="relative md:flow-root">
+            <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-[78%]' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
+            {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:absolute md:right-0 md:bottom-0 md:w-[27%] md:mt-0 md:translate-y-[12%] bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
           </div>
-          <div className="max-w-3xl md:ml-[8%] py-6 md:py-9 space-y-5 text-lg">
+          <div className="max-w-3xl md:max-w-[68%] pt-4 pb-6 md:pt-5 md:pb-8 space-y-4 text-lg">
             <h3 className="font-francoisOne text-3xl md:text-5xl text-primary">La Ferme Guilhembaqué</h3>
             <p>{fr ? 'Depuis nos premiers projets à Laroin, nous avons vu la Ferme Guilhembaqué prendre forme, se transformer et devenir un lieu de vie et d’expérimentation.' : 'Since our first projects in Laroin, we have watched La Ferme Guilhembaqué take shape, transform and become a place for living and experimenting together.'}</p>
             <p>{fr ? 'En 2027, nous y installons nos bureaux, avec une immense fierté de pouvoir habiter et contribuer à faire vivre un lieu qui incarne notre vision des futurs désirables.' : 'In 2027, we are moving our offices here, immensely proud to make our home in a place that embodies our vision of desirable futures and to contribute to its collective life.'}</p>
