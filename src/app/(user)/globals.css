@@ -344,3 +344,8 @@ body:has(.echo-world) { background: #283225; }
 .echo-world section[id] { scroll-margin-top: 90px; }
 .echo-world a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .echo-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.13' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.echo-world .echo-grain { background-image: url('/echo/texture-green.webp'); background-size: cover; background-position: center; }
+.echo-world .echo-yellow { background-image: url('/echo/texture-yellow.webp'); }
+.echo-world .echo-ochre { background-image: url('/echo/texture-ochre.webp'); }
+.echo-world .echo-frame { background: url('/echo/frame-yellow.webp') center / 100% 100% no-repeat; }
