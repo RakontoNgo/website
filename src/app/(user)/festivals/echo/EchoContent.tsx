@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent 
 import Image from 'next/image';
 import Link from 'next/link';
 import type { IOffer } from '../../../../../types';
+import EchoLab from './EchoLab';
 import EchoProgramme, { type ProgrammeEvent } from './EchoProgramme';
 
 const defaultChapters = [
@@ -17,7 +18,6 @@ const defaultChapters = [
 
 
 const festivalPath = '/offers/festival-international-de-cinema-ec-h-o';
-const labPath = '/offers/france-ecocinema-lab';
 
 function Apply({ offer, path, label, closed }: { offer: IOffer | null; path: string; label: string; closed: string }) {
   if (offer && offer.PlacesAvailable - offer.placesOccupied <= 0) return <span className="echo-ticket">{closed}</span>;
@@ -29,6 +29,9 @@ type FestivalContent = {
   chapters?: { titleFr?: string; titleEn?: string; textFr?: string; textEn?: string }[];
   venuePhotos?: string[];
   labPhoto?: string;
+  labGallery?: string[];
+  labTechniques?: { _key: string; titleFr?: string; titleEn?: string; textFr?: string; textEn?: string; image?: string; video?: string }[];
+  labCreations?: { _key: string; title: string; image?: string; video?: string; year?: number }[];
   programmeFile?: string;
   partnerLogos?: { name: string; logo?: string; website?: string }[];
   instagram?: string;
@@ -194,7 +197,7 @@ The festival itself is conceived around these echoes: between films and new crea
       </section>
 </>}
       {page === 'programme' && <section ref={film}><EchoProgramme fr={fr} events={programmeEvents} photos={[content?.homeScreeningsPhoto, content?.homeEncountersPhoto, content?.homeWorkshopsPhoto, ...homePhotos].filter((photo): photo is string => Boolean(photo))} navHeight={navHeight} pdf={content?.programmeFile} /></section>}
-      {page === 'lab' && <section className="px-6 py-24 md:px-16"><p>27.02 — 09.03.2027</p><h1 className="echo-serif my-8 text-6xl">Ecocinema Lab</h1><p className="mb-8 text-2xl">0% AI — 100% creativity.</p>{content?.labPhoto && <div className="relative mb-8 aspect-video max-w-4xl"><Image src={content.labPhoto} alt="Ecocinema Lab" fill sizes="90vw" className="object-cover" /></div>}<p className="mb-8 max-w-2xl text-xl">{copy('labTagline','Un laboratoire international de création collective et d’animation artisanale.','An international laboratory for collective creation and handmade animation.')}</p><Link href={labPath} className="echo-ticket">{fr ? 'Découvrir la résidence et candidater' : 'Discover the residency and apply'} ↗</Link></section>}
+      {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Participer' : 'Get involved'}</h1><div className="flex flex-wrap gap-8"><Apply offer={festival} path={festivalPath} label={copy('submit','Soumettre un film','Submit a film')} closed={closed} /><Link href="/festivals/echo/lab" className="echo-ticket">Ecocinema Lab ↗</Link><Link href="/contact" className="echo-ticket">{fr ? 'Bénévolat et partenariats' : 'Volunteering and partnerships'} ↗</Link></div></section>}
       {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
       <section id="echo-partners" className="px-6 py-24 text-center"><p className="uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p><h2 className="echo-serif my-8 text-6xl">Rakonto</h2><p>{copy('partnersText', 'Partenaires — à venir', 'Partners — coming soon')}</p><div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-8">{content?.partnerLogos?.map(partner => <div key={partner.name} className="w-40">{partner.logo && <div className="relative h-24"><Image src={partner.logo} alt={partner.name} fill sizes="160px" className="object-contain" /></div>}{partner.website ? <a href={partner.website}>{partner.name}</a> : <p>{partner.name}</p>}</div>)}</div></section>
