@@ -109,17 +109,16 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
       {page !== 'about' && <section ref={story} />}
       {page !== 'programme' && <section ref={film} />}
       {page === 'home' && <>
-      {!reduced && <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60] overflow-hidden">
-        {[0.48, 0.76, 1.04].map(delay => (
-          <motion.div key={delay} initial={{ opacity: 0, scale: 0.08 }} animate={{ opacity: [0, 0.65, 0.32, 0], scale: [0.08, 0.28, 0.85, 1.5] }} transition={{ delay, duration: 2.1, times: [0, 0.12, 0.55, 1], ease: 'easeOut' }} className="absolute left-1/2 top-[46%] h-[150vmax] w-[150vmax] rounded-full border-[3px] border-[#f7eb78]" style={{ x: '-50%', y: '-50%', boxShadow: '0 0 28px rgba(247,235,120,0.22), inset 0 0 28px rgba(247,235,120,0.15)' }} />
-        ))}
-      </div>}
       <section ref={hero} id="echo-top" style={{ color: heroColors[content?.heroTextColor || "yellow"], marginTop: -navHeight, paddingTop: navHeight + 48 }} className="relative isolate flex min-h-[85vh] flex-col justify-between overflow-hidden px-6 py-12 md:px-16">
+        {!reduced && <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+          <svg className="absolute h-0 w-0" aria-hidden="true"><defs><filter id="echo-shock-distortion" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="1" seed="8" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="38" xChannelSelector="R" yChannelSelector="G" /></filter></defs></svg>
+          {[0.24, 0.48].map(delay => <motion.div key={delay} initial={{ opacity: 0, scale: 0.04 }} animate={{ opacity: [0, 1, 0.85, 0], scale: [0.04, 0.22, 0.9, 1.65] }} transition={{ delay, duration: 0.95, times: [0, 0.1, 0.65, 1], ease: 'easeOut' }} className="absolute left-1/2 top-1/2 h-[145vmax] w-[145vmax] rounded-full" style={{ x: '-50%', y: '-50%', backdropFilter: 'url(#echo-shock-distortion)', WebkitBackdropFilter: 'url(#echo-shock-distortion)', maskImage: 'radial-gradient(circle, transparent 56%, black 63%, black 66%, transparent 71%)', WebkitMaskImage: 'radial-gradient(circle, transparent 56%, black 63%, black 66%, transparent 71%)' }} />)}
+        </div>}
         {content?.heroBackground && <motion.div style={{ scale: reduced ? 1 : backgroundScale, y: reduced ? 0 : backgroundY }} className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></motion.div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
-        <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
+        <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative z-10 my-12">
           <div className="relative isolate mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl">
-            <motion.h1 initial={reduced ? false : { opacity: 0, scale: 1.28 }} animate={{ opacity: 1, scale: reduced ? 1 : [1.28, 0.96, 1.025, 1] }} transition={{ duration: reduced ? 0 : 0.85, times: [0, 0.56, 0.78, 1], ease: 'easeOut' }} className="relative z-10 h-full w-full"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
+            <motion.h1 initial={reduced ? false : { opacity: 0, scale: 1.65 }} animate={{ opacity: 1, scale: reduced ? 1 : [1.65, 0.92, 1.035, 1] }} transition={{ duration: reduced ? 0 : 0.48, times: [0, 0.5, 0.73, 1], ease: 'easeOut' }} className="relative z-10 h-full w-full"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
           </div>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
