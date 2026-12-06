@@ -112,7 +112,14 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
         {content?.heroBackground && <motion.div style={{ scale: reduced ? 1 : backgroundScale, y: reduced ? 0 : backgroundY }} className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></motion.div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative my-12">
-          <motion.h1 initial={reduced ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
+          <div className="relative isolate mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl">
+            {!reduced && [0.48, 0.72, 0.96].map(delay => (
+              <motion.div key={delay} aria-hidden="true" initial={{ opacity: 0, scale: 1 }} animate={{ opacity: [0, 0.38, 0.18, 0], scale: [1, 1.08, 1.35, 1.75] }} transition={{ delay, duration: 1.65, times: [0, 0.12, 0.48, 1], ease: 'easeOut' }} className="pointer-events-none absolute inset-0">
+                <Image src={heroLogo} alt="" fill sizes="90vw" className="object-contain" />
+              </motion.div>
+            ))}
+            <motion.h1 initial={reduced ? false : { opacity: 0, scale: 1.28 }} animate={{ opacity: 1, scale: reduced ? 1 : [1.28, 0.96, 1.025, 1] }} transition={{ duration: reduced ? 0 : 0.85, times: [0, 0.56, 0.78, 1], ease: 'easeOut' }} className="relative z-10 h-full w-full"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
+          </div>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
       </section>
