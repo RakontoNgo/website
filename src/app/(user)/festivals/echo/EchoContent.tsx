@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent 
 import Image from 'next/image';
 import Link from 'next/link';
 import type { IOffer } from '../../../../../types';
+import EchoProgramme, { type ProgrammeEvent } from './EchoProgramme';
 
 const defaultChapters = [
   ['Les histoires qu’on raconte', 'The stories we tell', 'Quelles voix entend-on ? Quelles histoires restent à raconter ?', 'Whose voices do we hear? Which stories remain untold?'],
@@ -43,7 +44,7 @@ type FestivalContent = {
   homeTerritoryPhoto?: string;
 };
 
-export default function EchoContent({ festival, homePhotos, content, page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; page?: string }) {
+export default function EchoContent({ festival, homePhotos, content, programmeEvents = [], page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; programmeEvents?: ProgrammeEvent[]; page?: string }) {
   const [fr, setFr] = useState(true);
   useEffect(() => { setFr(sessionStorage.getItem('echo-language') !== 'en'); }, []);
   const copy = (key: string, french: string, english: string): string => {
@@ -84,8 +85,6 @@ export default function EchoContent({ festival, homePhotos, content, page = 'hom
   const story = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: story, offset: ['start start', 'end end'] });
   const film = useRef<HTMLElement>(null);
-  const { scrollYProgress: filmProgress } = useScroll({ target: film, offset: ['start start', 'end end'] });
-  const filmX = useTransform(filmProgress, [0, 1], ['0%', '-55%']);
   const [active, setActive] = useState(0);
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
@@ -194,15 +193,7 @@ The festival itself is conceived around these echoes: between films and new crea
         </div>
       </section>
 </>}
-      {page === 'programme' && <>      <section ref={film} id="echo-programme" className={reduced ? 'relative py-20' : 'relative md:h-[200vh]'}>
-        <div className={reduced ? 'px-6' : 'overflow-hidden px-6 py-20 md:sticky md:top-24 md:h-[calc(100vh-6rem)]'}>
-          <h2 className="echo-serif text-5xl md:text-8xl">{copy('programmeTitle', 'En cours de montage.', 'In the editing room.')}</h2><p className="mt-6 text-xl">{copy('programmeText', 'Le programme du festival est à venir.', 'The festival programme is coming soon.')}</p>
-          {content?.programmeFile && <a className="echo-ticket mt-6" href={content.programmeFile}>{fr ? 'Télécharger le programme' : 'Download programme'} ↗</a>}
-          <motion.div style={{ x: reduced ? '0%' : filmX }} className="echo-film mt-12 hidden w-[180%] gap-5 md:flex">{['01','02','03','04','05'].map(frame => <div key={frame} className="flex aspect-video flex-1 items-center justify-center border border-current text-4xl opacity-70">{frame}</div>)}</motion.div>
-          <div className="echo-film mt-10 flex aspect-video items-center justify-center border border-current md:hidden">COMING SOON</div>
-        </div>
-      </section>
-</>}
+      {page === 'programme' && <section ref={film}><EchoProgramme fr={fr} events={programmeEvents} photos={[content?.homeScreeningsPhoto, content?.homeEncountersPhoto, content?.homeWorkshopsPhoto, ...homePhotos].filter((photo): photo is string => Boolean(photo))} navHeight={navHeight} pdf={content?.programmeFile} /></section>}
       {page === 'lab' && <section className="px-6 py-24 md:px-16"><p>27.02 — 09.03.2027</p><h1 className="echo-serif my-8 text-6xl">Ecocinema Lab</h1><p className="mb-8 text-2xl">0% AI — 100% creativity.</p>{content?.labPhoto && <div className="relative mb-8 aspect-video max-w-4xl"><Image src={content.labPhoto} alt="Ecocinema Lab" fill sizes="90vw" className="object-cover" /></div>}<p className="mb-8 max-w-2xl text-xl">{copy('labTagline','Un laboratoire international de création collective et d’animation artisanale.','An international laboratory for collective creation and handmade animation.')}</p><Link href={labPath} className="echo-ticket">{fr ? 'Découvrir la résidence et candidater' : 'Discover the residency and apply'} ↗</Link></section>}
       {page === 'get-involved' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Participer' : 'Get involved'}</h1><div className="flex flex-wrap gap-8"><Apply offer={festival} path={festivalPath} label={copy('submit','Soumettre un film','Submit a film')} closed={closed} /><Link href="/festivals/echo/lab" className="echo-ticket">Ecocinema Lab ↗</Link><Link href="/contact" className="echo-ticket">{fr ? 'Bénévolat et partenariats' : 'Volunteering and partnerships'} ↗</Link></div></section>}
       {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
