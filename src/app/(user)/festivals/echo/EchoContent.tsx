@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { IOffer } from '../../../../../types';
 import EchoInvolved, { type Opportunity } from './EchoInvolved';
 import EchoLab from './EchoLab';
+import EchoSculpture from './EchoSculpture';
 import EchoProgramme, { type ProgrammeEvent } from './EchoProgramme';
 
 const defaultChapters = [
@@ -123,6 +124,7 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
       </section>
+      <EchoSculpture />
       <section id="echo-manifesto" className="echo-paper relative bg-[#f7eb78] px-6 pb-24 pt-32 text-[#283225] md:px-16">
         <motion.h2 initial={reduced ? false : { opacity: 1, y: 85 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }} className="echo-serif max-w-6xl text-4xl leading-[1.05] md:text-[clamp(2.75rem,5vw,4.75rem)]">{copy('manifestoTitle', 'Un festival d’écocinéma, au-delà de ce qu’on raconte à l’écran.', 'An ecocinema festival that goes beyond what we tell on screen.')}</motion.h2>
         <motion.p initial={reduced ? false : { opacity: 1, y: 65 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.85, delay: 0.2 }} className="ml-auto mt-12 max-w-3xl whitespace-pre-line text-lg leading-relaxed md:text-xl md:leading-relaxed">{copy('manifestoText', 'L’écocinéma interroge les histoires, les formes, les pratiques de création, les futurs imaginés et les liens que le cinéma tisse.', 'Ecocinema questions stories, forms, creative practices, imagined futures and the connections cinema creates.')}</motion.p>
