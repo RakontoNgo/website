@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent 
 import Image from 'next/image';
 import Link from 'next/link';
 import type { IOffer } from '../../../../../types';
+import EchoInvolved, { type Opportunity } from './EchoInvolved';
 import EchoLab from './EchoLab';
 import EchoProgramme, { type ProgrammeEvent } from './EchoProgramme';
 
@@ -26,6 +27,7 @@ function Apply({ offer, path, label, closed }: { offer: IOffer | null; path: str
 
 type FestivalContent = {
   [key: string]: unknown;
+  involvedOpportunities?: Opportunity[];
   chapters?: { titleFr?: string; titleEn?: string; textFr?: string; textEn?: string }[];
   venuePhotos?: string[];
   labPhoto?: string;
@@ -198,7 +200,7 @@ The festival itself is conceived around these echoes: between films and new crea
 </>}
       {page === 'programme' && <section ref={film}><EchoProgramme fr={fr} events={programmeEvents} photos={[content?.homeScreeningsPhoto, content?.homeEncountersPhoto, content?.homeWorkshopsPhoto, ...homePhotos].filter((photo): photo is string => Boolean(photo))} navHeight={navHeight} pdf={content?.programmeFile} /></section>}
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
-      {page === 'get-involved' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Participer' : 'Get involved'}</h1><div className="flex flex-wrap gap-8"><Apply offer={festival} path={festivalPath} label={copy('submit','Soumettre un film','Submit a film')} closed={closed} /><Link href="/festivals/echo/lab" className="echo-ticket">Ecocinema Lab ↗</Link><Link href="/contact" className="echo-ticket">{fr ? 'Bénévolat et partenariats' : 'Volunteering and partnerships'} ↗</Link></div></section>}
+      {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
       {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
       <section id="echo-partners" className="px-6 py-24 text-center"><p className="uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p><h2 className="echo-serif my-8 text-6xl">Rakonto</h2><p>{copy('partnersText', 'Partenaires — à venir', 'Partners — coming soon')}</p><div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-8">{content?.partnerLogos?.map(partner => <div key={partner.name} className="w-40">{partner.logo && <div className="relative h-24"><Image src={partner.logo} alt={partner.name} fill sizes="160px" className="object-contain" /></div>}{partner.website ? <a href={partner.website}>{partner.name}</a> : <p>{partner.name}</p>}</div>)}</div></section>
       <footer className="echo-paper flex flex-wrap items-end justify-between gap-8 bg-[#f7eb78] px-6 py-12 text-[#283225] md:px-16"><div className="relative h-28 w-56"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="224px" className="object-contain" /></div><p>{copy('footerText', '', '')}</p><a href={content?.instagram || "https://www.instagram.com/echofilmfestival/"}>Instagram ↗</a><Link href="/">← Rakonto</Link></footer>
