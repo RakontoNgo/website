@@ -64,11 +64,11 @@ function effective(item: Opportunity) {
   if (item.opensAt && item.opensAt > now) return 'soon';
   return item.status || '';
 }
-function safeLink(url?: string) { return url && (/^https?:\/\//i.test(url) || /^\/(?![\/\\])/.test(url)) ? url : undefined; }
+function safeLink(url?: string) { return url && (/^https?:\/\//i.test(url) || (url.startsWith('/') && !url.startsWith('//') && !url.includes('\\'))) ? url : undefined; }
 export default function EchoInvolved({fr, opportunities, photos, title, intro}: {fr:boolean; opportunities?: Opportunity[]; photos:Record<string,string|undefined>; title?:string; intro?:string}) {
   const reduced = useReducedMotion();
   const items = defaults.map(d => ({...d,...opportunities?.find(o=>o.kind===d.kind)})).filter(o=>o.visible!==false).sort((a,b)=>Number(effective(b)==='open')-Number(effective(a)==='open') || (a.order??0)-(b.order??0));
-  const date = (value:string) => new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+  const date = (value:string) => new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${value}T00:00:00Z`));
   return <>
     <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
       <motion.h1 initial={reduced?false:{y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,6vw,6rem)]">{title || (fr?'Participer':'Get involved')}</motion.h1>
