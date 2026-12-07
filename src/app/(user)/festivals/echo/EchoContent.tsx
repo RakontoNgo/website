@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { IOffer } from '../../../../../types';
@@ -83,16 +83,6 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
     if (hero.current && nav.current) setOverHero(hero.current.getBoundingClientRect().bottom > nav.current.getBoundingClientRect().bottom);
   });
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const smoothX = useSpring(tiltX, { stiffness: 100, damping: 20 });
-  const smoothY = useSpring(tiltY, { stiffness: 100, damping: 20 });
-  const collage = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: collageProgress } = useScroll({ target: collage, offset: ['start end', 'end start'] });
-  const collageLeft = useTransform(collageProgress, [0, 0.5, 1], [70, 0, -70]);
-  const collageMiddle = useTransform(collageProgress, [0, 0.5, 1], [130, 0, -130]);
-  const collageRight = useTransform(collageProgress, [0, 0.5, 1], [35, 0, -35]);
-  const collageTurn = useTransform(collageProgress, [0, 0.5, 1], [-14, 0, 14]);
   const logoScale = useTransform(heroProgress, [0, 1], [1, 1.45]);
   const logoY = useTransform(heroProgress, [0, 1], [0, 120]);
   const backgroundScale = useTransform(heroProgress, [0, 1], [1, 1.12]);
@@ -127,8 +117,8 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
         {content?.heroBackground && <motion.div style={{ scale: reduced ? 1 : backgroundScale, y: reduced ? 0 : backgroundY }} className="pointer-events-none absolute inset-0 -z-10"><Image src={content.heroBackground} alt="" fill priority sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-black" style={{ opacity: (content.heroOverlay ?? 0) / 100 }} /></motion.div>}
         <div className="flex justify-between text-sm uppercase tracking-widest"><span>{copy('edition', 'Première édition', 'First edition')}</span><span>{copy('location', 'Laroin · France', 'Laroin · France')}</span></div>
         <motion.div style={{ scale: reduced ? 1 : logoScale, y: reduced ? 0 : logoY }} className="relative z-10 my-12">
-          <div style={{ perspective: 1000 }} onPointerMove={event => { const rect = event.currentTarget.getBoundingClientRect(); tiltX.set((0.5 - (event.clientY - rect.top) / rect.height) * 24); tiltY.set(((event.clientX - rect.left) / rect.width - 0.5) * 32); }} onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }} className="relative isolate mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl">
-            <motion.h1 style={{ rotateX: reduced ? 0 : smoothX, rotateY: reduced ? 0 : smoothY, transformStyle: 'preserve-3d' }} initial={reduced ? false : { opacity: 1, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 1.05, ease: [0.22, 1, 0.36, 1] }} className="relative z-10 h-full w-full">{[8, 6, 4, 2].map(depth => <div key={depth} aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ transform: `translateZ(-${depth * 2}px)`, filter: 'brightness(0.55)' }}><Image src={heroLogo} alt="" fill sizes="90vw" className="object-contain" /></div>)}<Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
+          <div className="relative isolate mx-auto h-[min(48vw,460px)] min-h-[180px] w-full max-w-6xl">
+            <motion.h1 initial={reduced ? false : { opacity: 1, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 1.05, ease: [0.22, 1, 0.36, 1] }} className="relative z-10 h-full w-full"><Image src={heroLogo} alt="Ec(h)o Film Festival" fill priority sizes="90vw" className="object-contain" /></motion.h1>
           </div>
         </motion.div>
         <div className="relative flex flex-wrap items-end justify-between gap-6"><div><p className="text-3xl md:text-6xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p><p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p></div><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
@@ -141,8 +131,8 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
       <section className="echo-paper px-6 py-24 md:px-16 md:py-20">
         <p className="text-sm uppercase tracking-widest">02 / {fr ? 'Édition 2027' : '2027 edition'}</p>
         <motion.h2 initial={reduced ? false : { opacity: 1, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="echo-serif my-12 max-w-6xl text-4xl leading-none md:text-[clamp(2.75rem,5vw,4.75rem)]">{copy('homeProgrammeTitle','Cinq jours d’écocinéma.','Five days of ecocinema.')}</motion.h2>
-        <div ref={collage} style={{ perspective: 1200 }} className="grid gap-10 md:grid-cols-3 md:gap-6 md:py-20">
-          {[{key:'Screenings',label:copy('homeScreenings','Projections','Screenings'),src:content?.homeScreeningsPhoto},{key:'Encounters',label:copy('homeEncounters','Rencontres','Encounters'),src:content?.homeEncountersPhoto},{key:'Workshops',label:copy('homeWorkshops','Ateliers','Workshops'),src:content?.homeWorkshopsPhoto}].map((item,index) => <motion.div key={item.key} style={{ y: reduced ? 0 : [collageLeft, collageMiddle, collageRight][index], rotateY: reduced ? 0 : collageTurn, rotateZ: reduced ? 0 : [-5, 4, -3][index], transformStyle: 'preserve-3d' }} className={index === 1 ? 'md:mt-24' : 'md:mt-0'}><Link href="/festivals/echo/programme" className="group block"><motion.div initial={false} className="echo-film relative aspect-[4/3] overflow-hidden border border-current shadow-2xl">{item.src ? <Image src={item.src} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <span className="absolute inset-0 flex items-center justify-center text-4xl opacity-50">0{index+1}</span>}</motion.div><div className="mt-4 flex justify-between text-2xl"><span>{item.label}</span><span>↗</span></div></Link></motion.div>)}
+        <div className="grid gap-10 md:grid-cols-3 md:gap-6">
+          {[{key:'Screenings',label:copy('homeScreenings','Projections','Screenings'),src:content?.homeScreeningsPhoto},{key:'Encounters',label:copy('homeEncounters','Rencontres','Encounters'),src:content?.homeEncountersPhoto},{key:'Workshops',label:copy('homeWorkshops','Ateliers','Workshops'),src:content?.homeWorkshopsPhoto}].map((item,index) => <motion.div key={item.key} initial={reduced ? false : {opacity: 1,y:110,rotate:index % 2 ? 6 : -6}} whileInView={{opacity:1,y:0,rotate:0}} viewport={{once:true,amount:0.15}} transition={{duration:1,delay:index*0.18,ease:[0.22,1,0.36,1]}} className={index === 1 ? 'md:mt-24' : 'md:mt-0'}><Link href="/festivals/echo/programme" className="group block"><motion.div initial={false} className="echo-film relative aspect-[4/3] overflow-hidden border border-current">{item.src ? <Image src={item.src} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <span className="absolute inset-0 flex items-center justify-center text-4xl opacity-50">0{index+1}</span>}</motion.div><div className="mt-4 flex justify-between text-2xl"><span>{item.label}</span><span>↗</span></div></Link></motion.div>)}
         </div>
         <motion.p initial={reduced ? false : { opacity: 1, y: 65 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.85, delay: 0.2 }} className="mt-12 max-w-xl text-xl">{copy('homeProgrammeText','Le programme complet sera dévoilé prochainement.','The full programme will be announced soon.')}</motion.p><Link href="/festivals/echo/programme" className="echo-ticket mt-8 inline-block">{copy('homeProgrammeLink','Découvrir le programme','Explore the programme')} ↗</Link>
       </section>
