@@ -41,7 +41,7 @@ export default async function Home() {
 
   return (
     <PageContainer>
-      <Header data={homePageContent.pageBuilder[7]} />
+      <Header data={homePageContent.pageBuilder[7]} gallery={homePageContent.pageBuilder[5].gallery} />
       <WorkWithUs cards={homePageContent.pageBuilder[7].engagementCards} />
       <Presentation data={homePageContent.pageBuilder[0]} />
       {/* <OurGoals data={homePageContent.pageBuilder[1]} /> */}
