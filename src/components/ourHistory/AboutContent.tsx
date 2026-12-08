@@ -96,7 +96,7 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
   return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
     <div className={`isolate overflow-hidden flex items-center justify-center bg-primary ${reduced ? 'relative min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.22}}/>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.08}}/>
       <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center z-[1] ${reduced ? 'relative text-4xl md:text-6xl px-5 text-[#febe10]' : 'absolute inset-x-0 flex flex-col justify-center gap-5 md:gap-8 text-[clamp(3.5rem,12vw,14rem)]'}`}>
         {reduced ? title : [
           {id:'top',color:'text-[#febe10]',x:firstX},
