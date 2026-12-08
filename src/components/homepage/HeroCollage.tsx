@@ -7,15 +7,15 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 const inks = ['#febe10', '#91c98c', '#dd6d48', '#fffff8'];
 type Point = { x: number; y: number; time: number; ink: string; start: boolean };
 
-function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: ReturnType<typeof useSpring> }) {
+function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: ReturnType<typeof useMotionValue<number>> }) {
   const reduced = useReducedMotion();
-  const left = useTransform(phase, value => `${50 + Math.cos(angle + value) * 39}%`);
-  const top = useTransform(phase, value => `${50 + Math.sin(angle + value) * 32}%`);
+  const left = useTransform(phase, value => `${50 + Math.cos(angle + value) * 37 - Math.sin(angle + value) * 5}%`);
+  const top = useTransform(phase, value => `${50 + Math.sin(angle + value) * 29 + Math.cos(angle + value) * 13}%`);
   const depth = useTransform(phase, value => Math.sin(angle + value));
   const scale = useTransform(depth, value => 0.78 + (value + 1) * 0.22);
   const rotateY = useTransform(phase, value => Math.cos(angle + value) * -32);
   const zIndex = useTransform(depth, value => value > 0.45 ? 30 + Math.round(value * 10) : 2 + Math.round((value + 1) * 5));
-  return <motion.div className="absolute hidden h-[19%] w-[16%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
+  return <motion.div className="absolute hidden h-[23%] w-[16%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
     <motion.div className="relative h-full w-full shadow-xl" whileHover={reduced ? undefined : {scale:1.15,rotateY:0}} transition={{type:'spring',stiffness:140,damping:20}}>
       <Image src={src} alt="" fill sizes="19vw" className="object-cover"/>
     </motion.div>
@@ -29,8 +29,22 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
   const points = useRef<Point[]>([]);
   const last = useRef(0);
   const raw = useMotionValue(0);
-  const phase = useSpring(raw,{stiffness:35,damping:18});
-  const textX = useTransform(phase,value=>value * -18);
+  const pointer = useSpring(raw,{stiffness:35,damping:18});
+  const orbit = useMotionValue(0);
+  const phase = useTransform([pointer, orbit], values => Number(values[0]) + Number(values[1]));
+  useEffect(() => {
+    if (reduced) return undefined;
+    let frame = 0;
+    let previous = 0;
+    const tick = (now: number) => {
+      if (previous && !document.hidden) orbit.set(orbit.get() + Math.min(now - previous, 50) * 2 * Math.PI / 85000);
+      previous = now;
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [orbit, reduced]);
+  const textX = useTransform(pointer,value=>value * -18);
   const images = photos.slice(0,7);
   useEffect(()=>{
     const el = canvas.current;
@@ -86,7 +100,7 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
     last.current=now;
     if(points.current.length>600) points.current.shift();
   }} onPointerLeave={()=>{raw.set(0);last.current=0;}}>
-    <div className="relative isolate min-h-[420px] lg:min-h-[clamp(560px,49vw,760px)]">
+    <div className="relative isolate min-h-[420px] lg:min-h-[clamp(440px,39vw,600px)]">
       <svg aria-hidden="true" viewBox="0 0 1200 650" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M92 170 Q108 144 119 166 T151 159" stroke="#febe10" strokeWidth="3"/>
         <path d="M1030 76 L1041 96 L1063 85 M1041 96 L1035 116" stroke="#91c98c" strokeWidth="3"/>
@@ -96,7 +110,7 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
         <path d="M350 65 L356 79 M340 76 L369 69" stroke="#dd6d48" strokeWidth="3"/>
       </svg>
       {images.map((src,index)=><OrbitPhoto key={src} src={src} angle={index*2*Math.PI/images.length-0.35} phase={phase}/>)}
-      <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[280px] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(560px,49vw,760px)]">
+      <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[280px] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(440px,39vw,600px)]">
         {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block" whileHover={reduced?undefined:{scale:1.035,color:'#febe10'}} style={{textShadow:'0 2px 12px rgba(19,121,95,.8)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
       </motion.h1>
       <div className="grid grid-cols-3 gap-2 lg:hidden">{images.slice(0,3).map(src=><div key={src} className="relative aspect-[3/4]"><Image src={src} alt="" fill sizes="33vw" className="object-cover"/></div>)}</div>
