@@ -85,7 +85,7 @@ export default function CommunityContent({ membershipLink, content }: { membersh
   const level = levels[active];
   const memberHref = content?.membershipLink || membershipLink || '/contact';
   return (
-    <main className="bg-primary text-background">
+    <main className="rakonto-community-green bg-primary text-background">
     <section id="rakonto-community-hero" className="bg-primary text-background">
       <div className="mx-auto w-full max-w-content px-5 pb-16 pt-28 md:px-10 xl:px-12">
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-background">Rakonto / Community</p>
@@ -98,11 +98,12 @@ export default function CommunityContent({ membershipLink, content }: { membersh
       <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="mb-6 font-josefin text-sm text-background">{fr ? content?.diagramLabelFr || 'Explorez les cercles d’engagement' : content?.diagramLabelEn || 'Explore the circles of involvement'}</p>
+          <p className="mb-2 font-josefin text-sm text-background/90">{fr ? "Cliquez sur un cercle pour découvrir ce niveau." : "Click a circle to explore this level."}</p>
           <div className="relative mx-auto aspect-square w-full max-w-[580px]">
             <div className="absolute inset-[4%]">
             {levels.map((item, index) => (
-              <motion.button key={item[1]} type="button" aria-pressed={active === index} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduced ? 0 : 0.65, ease: 'easeOut' }} style={{ width: `${100 - index * 19}%`, height: `${100 - index * 19}%`, left: `${index * 9.5}%`, top: `${index * 17}%`, backgroundColor: active === index ? "#febe10" : colors[index], color: active === index || index < 3 ? '#184f39' : '#fffff8', border: '2px solid #13795f' }} className={`absolute transition-colors duration-300 flex flex-col items-center rounded-full pt-[3%] text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary ${active === index ? 'ring-2 ring-inset ring-forest-dark' : 'hover:ring-2 hover:ring-inset hover:ring-tertiary cursor-pointer'} ${index === 4 ? 'justify-center px-1 pt-0' : ''}`}>
-                <span className={`font-francoisOne leading-tight ${index === 4 ? 'text-[clamp(9px,1.2vw,15px)]' : 'text-[clamp(12px,2vw,22px)]'}`}>{item[fr ? 0 : 1]}</span>
+              <motion.button key={item[1]} type="button" aria-pressed={active === index} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduced ? 0 : 0.65, ease: 'easeOut' }} style={{ width: `${100 - index * 19}%`, height: `${100 - index * 19}%`, left: `${index * 9.5}%`, top: `${index * 17}%`, backgroundColor: active === index ? "#febe10" : colors[index], color: active === index || index < 3 ? '#184f39' : '#fffff8', border: '2px solid #13795f' }} className={`absolute group cursor-pointer transition-all duration-200 flex flex-col items-center rounded-full pt-[3%] text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary ${active === index ? 'ring-2 ring-inset ring-forest-dark' : 'hover:ring-4 hover:ring-inset hover:ring-tertiary cursor-pointer hover:brightness-110'} ${index === 4 ? 'justify-center px-1 pt-0' : ''}`}>
+                <span className={`font-francoisOne leading-tight ${index === 4 ? 'text-[clamp(9px,1.2vw,15px)]' : 'text-[clamp(12px,2vw,22px)]'}`}>{item[fr ? 0 : 1]} <span aria-hidden="true" className="inline-block text-[0.7em] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">{active === index ? "✓" : "↗"}</span></span>
                 {index !== 4 && <span className="mt-1 font-josefin text-[clamp(9px,1.2vw,13px)]">{item[fr ? 2 : 3]}</span>}
               </motion.button>
             ))}
@@ -125,11 +126,11 @@ export default function CommunityContent({ membershipLink, content }: { membersh
       </div>
     </section>
     <section className="mx-auto w-full max-w-content px-5 pb-20 md:px-10 xl:px-12">
-      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-0 border-t border-background/40 py-12 text-background md:py-16">
-        <p className="font-josefin text-sm uppercase tracking-widest text-tertiary">{fr ? content?.teamLabelFr || 'Une autre forme d’engagement' : content?.teamLabelEn || 'Another way to get involved'}</p>
+      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="rakonto-community-team mt-0 bg-[#91c98c] p-7 text-[#184f39] md:p-12">
+        <p className="font-josefin text-sm uppercase tracking-widest text-[#184f39]">{fr ? content?.teamLabelFr || 'Une autre forme d’engagement' : content?.teamLabelEn || 'Another way to get involved'}</p>
         <h2 className="mt-3 font-francoisOne text-3xl uppercase md:text-4xl">{fr ? content?.teamTitleFr || 'Équipe technique' : content?.teamTitleEn || 'Operational team'}</h2>
         <p className="mt-4 max-w-3xl font-josefin text-lg">{fr ? content?.teamTextFr || 'Salariés, volontaires du Corps européen de solidarité et stagiaires : rejoignez l’équipe qui contribue au fonctionnement quotidien de Rakonto et à la réalisation de ses projets. Pour postuler, consultez nos offres.' : content?.teamTextEn || 'Employees, European Solidarity Corps volunteers and interns: join the team contributing to Rakonto’s daily operations and projects. To apply, explore our open opportunities.'}</p>
-        <Link href={content?.teamLink || "/offers"} className="rakonto-button mt-6 border-tertiary bg-tertiary text-primary">{fr ? content?.teamButtonFr || 'Voir les opportunités' : content?.teamButtonEn || 'Explore opportunities'} ↗</Link>
+        <Link href={content?.teamLink || "/offers"} className="rakonto-button mt-6 border-[#184f39] bg-[#184f39] text-background">{fr ? content?.teamButtonFr || 'Voir les opportunités' : content?.teamButtonEn || 'Explore opportunities'} ↗</Link>
       </motion.div>
       <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-12 flex flex-col items-start gap-6 border-t border-background/40 pt-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
