@@ -77,8 +77,8 @@ function SideBar({
       </div>
       <div className="mt-5 flex flex-col lg:space-y-5">
         <OverlayMenu
-          nameEn="Categories"
-          nameFr="Catégories"
+          nameEn="Artistic fields"
+          nameFr="Domaines artistiques"
           isOpen={selected}
           setIsOpen={setSelected}
         >
@@ -104,8 +104,8 @@ function SideBar({
           ))}
         </OverlayMenu>
         <OverlayMenu
-          nameEn="Subjects"
-          nameFr="Sujets"
+          nameEn="Themes"
+          nameFr="Thématiques"
           isOpen={selected}
           setIsOpen={setSelected}
         >
