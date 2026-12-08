@@ -45,9 +45,6 @@ function Header({ data, gallery = [] }: IProps) {
                 <motion.span key={line} initial={entrance(0.15 + index * 0.15, 0, 36).initial} animate={entrance(0.15 + index * 0.15, 0, 36).animate} transition={entrance(0.15 + index * 0.15, 0, 36).transition} className="block">{line}{index === headline.length - 1 && !line.endsWith('.') && <span className="text-tertiary">.</span>}</motion.span>
               ))}
             </h1>
-            <motion.p initial={entrance(0.65).initial} animate={entrance(0.65).animate} transition={entrance(0.65).transition} className="mt-6 max-w-lg font-josefin text-xl font-bold text-primary md:text-2xl">
-              {fr ? data.subtitleFr || 'À travers l’art et l’éducation non-formelle' : data.subtitleEn || 'Through art and non-formal education'}
-            </motion.p>
           </div>
           <motion.div initial={entrance(0.2, 24, 0).initial} animate={entrance(0.2, 24, 0).animate} transition={entrance(0.2, 24, 0).transition} className="relative">
             <Image
