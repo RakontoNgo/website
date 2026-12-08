@@ -58,7 +58,38 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const scale = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [1, 1, 0.37, 0.25]);
-  const photoY = useTransform(scrollYProgress, [0, 0.75, 1], ['0%', '0%', '-12%']);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const trail = useRef<{x:number;y:number;time:number}[]>([]);
+  useEffect(() => {
+    const photo = photoRef.current;
+    if (!photo || reduced || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    let frame = 0;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = photo.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (event.clientX - rect.left) / rect.width * 100;
+      const y = (event.clientY - rect.top) / rect.height * 100;
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      const prev = trail.current[trail.current.length - 1];
+      if (prev && Math.hypot(x-prev.x,y-prev.y)<1.2) return;
+      trail.current.push({x,y,time:performance.now()});
+      if (trail.current.length > 28) trail.current.shift();
+    };
+    const draw = (now: number) => {
+      trail.current = trail.current.filter(point => now-point.time<950);
+      const masks = trail.current.map(point => {
+        const radius = Math.max(0,1-(now-point.time)/950)*95;
+        return `radial-gradient(circle ${radius}px at ${point.x}% ${point.y}%, transparent 65%, #000 100%)`;
+      });
+      photo.style.maskImage = masks.length ? masks.join(',') : 'none';
+      photo.style.maskComposite = 'intersect';
+      frame = requestAnimationFrame(draw);
+    };
+    window.addEventListener('pointermove',move,{passive:true});
+    frame = requestAnimationFrame(draw);
+    return () => {window.removeEventListener('pointermove',move);cancelAnimationFrame(frame);photo.style.maskImage='none';trail.current=[];};
+  }, [reduced]);
   const veil = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [0, 0, 0.48, 0.65]);
   const firstX = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
   const secondX = useTransform(scrollYProgress, [0, 1], ['12%', '-12%']);
@@ -70,7 +101,7 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
         <motion.span className="block" style={{x:reduced ? 0 : firstX}}>{first}</motion.span>
         <motion.span className="block" style={{x:reduced ? 0 : secondX}}>{second}</motion.span>
       </h1>
-      {image?.asset && <motion.div style={{scale:reduced ? 1 : scale,y:reduced ? 0 : photoY}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
+      {image?.asset && <motion.div ref={photoRef} style={{scale:reduced ? 1 : scale}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
         <Image src={urlForImage(image.asset).width(2200).url()} alt={image.alt || ''} fill priority sizes="100vw" className="object-cover"/>
         <motion.div aria-hidden="true" className="absolute inset-0 bg-primary" style={{opacity:reduced ? 0 : veil}}/>
       </motion.div>}
