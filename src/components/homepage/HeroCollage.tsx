@@ -15,9 +15,9 @@ function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: 
   const scale = useTransform(depth, value => 0.78 + (value + 1) * 0.22);
   const rotateY = useTransform(phase, value => Math.cos(angle + value) * -32);
   const zIndex = useTransform(depth, value => value > 0.45 ? 30 + Math.round(value * 10) : 2 + Math.round((value + 1) * 5));
-  return <motion.div className="absolute hidden h-[24%] w-[22%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
+  return <motion.div className="absolute hidden h-[19%] w-[16%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
     <motion.div className="relative h-full w-full shadow-xl" whileHover={reduced ? undefined : {scale:1.15,rotateY:0}} transition={{type:'spring',stiffness:140,damping:20}}>
-      <Image src={src} alt="" fill sizes="25vw" className="object-cover"/>
+      <Image src={src} alt="" fill sizes="19vw" className="object-cover"/>
     </motion.div>
   </motion.div>;
 }
@@ -31,7 +31,7 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
   const raw = useMotionValue(0);
   const phase = useSpring(raw,{stiffness:35,damping:18});
   const textX = useTransform(phase,value=>value * -18);
-  const images = photos.slice(0,8);
+  const images = photos.slice(0,7);
   useEffect(()=>{
     const el = canvas.current;
     const host = root.current;
@@ -87,6 +87,14 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
     if(points.current.length>600) points.current.shift();
   }} onPointerLeave={()=>{raw.set(0);last.current=0;}}>
     <div className="relative isolate min-h-[420px] lg:min-h-[clamp(560px,49vw,760px)]">
+      <svg aria-hidden="true" viewBox="0 0 1200 650" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M92 170 Q108 144 119 166 T151 159" stroke="#febe10" strokeWidth="3"/>
+        <path d="M1030 76 L1041 96 L1063 85 M1041 96 L1035 116" stroke="#91c98c" strokeWidth="3"/>
+        <path d="M1050 488 C1082 462 1100 494 1075 505 C1052 515 1041 494 1064 480" stroke="#dd6d48" strokeWidth="3"/>
+        <path d="M160 490 L172 477 M178 496 L192 482 M190 510 L203 496" stroke="#f7eb67" strokeWidth="3"/>
+        <path d="M845 565 Q865 550 885 564 Q905 578 922 559" stroke="#91c98c" strokeWidth="2.5"/>
+        <path d="M350 65 L356 79 M340 76 L369 69" stroke="#dd6d48" strokeWidth="3"/>
+      </svg>
       {images.map((src,index)=><OrbitPhoto key={src} src={src} angle={index*2*Math.PI/images.length-0.35} phase={phase}/>)}
       <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[280px] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(560px,49vw,760px)]">
         {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block" whileHover={reduced?undefined:{scale:1.035,color:'#febe10'}} style={{textShadow:'0 2px 12px rgba(19,121,95,.8)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
