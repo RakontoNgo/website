@@ -50,7 +50,7 @@ function ArticlesSection({ subjects, articles }: IProps) {
 
   return (
     <SectionContainer className=" w-full pt-20 font-josefin">
-      <H1 contentEn="Our Articles" contentFr="Nos Articles" />
+      <H1 contentEn="Journal" contentFr="Le journal" />
       <div className="flex flex-col lg:flex-row lg:mt-5">
         <SideBar
           setIsAnimate={setIsAnimate}
