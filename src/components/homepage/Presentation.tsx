@@ -21,6 +21,15 @@ function Presentation({ data }: IProps) {
   const headline = (fr ? data.headlineFr || 'L’avenir n’est pas\nquelque chose que\nl’on attend.' : data.headlineEn || 'The future is not\nsomething\nwe wait for.').split('\n').filter(line => line.trim());
   const items = data.contentType || [];
   const current = items[active] || items[0];
+  const keywords = fr ? [
+    ['Éducation non-formelle', 'Imagination collective', 'Apprendre ensemble', 'Pensée critique'],
+    ['Artivisme', 'Résidences', 'Futurs désirables', 'Création collective'],
+    ['Cinéma', 'Récits', 'Communication', 'Production audiovisuelle'],
+  ] : [
+    ['Non-formal education', 'Collective imagination', 'Learning together', 'Critical thinking'],
+    ['Artivism', 'Residencies', 'Desirable futures', 'Collective creation'],
+    ['Cinema', 'Storytelling', 'Communication', 'Audiovisual production'],
+  ];
 
   return (
     <SectionContainer id="presentation" className="py-12 md:py-20">
@@ -34,32 +43,36 @@ function Presentation({ data }: IProps) {
         {fr ? data.textFr : data.textEn}
       </p>
       {current && (
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="relative aspect-[4/3] overflow-hidden bg-primary/5 lg:sticky lg:top-28">
-            {items.map((item, index) => item.image?.asset && (
-              <motion.div key={item._key} initial={false} animate={{ opacity: index === active ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.45 }} className="absolute inset-0" aria-hidden={index !== active}>
-                <Image src={urlForImage(item.image.asset).width(1200).url()} alt={item.image.alt || (fr ? item.nameFr : item.nameEn)} fill sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
-              </motion.div>
-            ))}
-            <Image src="/patternTL3.svg" alt="" aria-hidden="true" width={100} height={100} className="pointer-events-none absolute left-0 top-0 h-14 w-14" />
-            <Image src="/patternBR3.svg" alt="" aria-hidden="true" width={100} height={100} className="pointer-events-none absolute bottom-0 right-0 h-14 w-14" />
-          </div>
-          <div className="border-t border-primary/40">
-            {items.map((item, index) => (
-              <div key={item._key} className="border-b border-primary/40">
-                <button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} className="flex w-full items-center gap-4 py-5 text-left text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                  <span className="font-josefin text-sm">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="flex-1 font-francoisOne text-3xl uppercase leading-tight md:text-4xl">{fr ? item.nameFr : item.nameEn}</span>
-                  <span aria-hidden="true" className="text-2xl">{active === index ? '−' : '+'}</span>
-                </button>
-                <div id={`approach-${item._key}`} hidden={active !== index} className="pb-6 pl-9">
-                  <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? item.descriptionFr : item.descriptionEn}</p>
-                  {item.nameFr === 'Création' && (
-                    <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant" />
-                  )}
+        <div className="mt-12">
+          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1.15fr_1fr]">
+            <div className="relative z-10 flex flex-col gap-3 py-12 lg:gap-7">
+              {items.map((item, index) => (
+                <div key={item._key} className="relative">
+                  <motion.button type="button" aria-expanded={active === index} aria-controls="approach-description" onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
+                    {fr ? item.nameFr : item.nameEn}
+                  </motion.button>
+                  {active === index && <div aria-hidden="true" className="pointer-events-none relative flex flex-wrap gap-x-4 gap-y-1 pb-2 lg:absolute lg:inset-0 lg:block">
+                    {(keywords[index] || []).map((word, n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-6,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="font-josefin text-xs font-bold text-quaternary lg:absolute lg:whitespace-nowrap lg:text-sm" style={{left:['4%','53%','16%','66%'][n],top:['-17px','-23px','100%','105%'][n]}}>{word}</motion.span>)}
+                  </div>}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <div className="relative aspect-[5/4]">
+              <svg aria-hidden="true" className="absolute h-0 w-0"><defs><filter id="rakonto-approach-cloud" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="45" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+              {items.map((item,index) => item.image?.asset && (
+                <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
+                  <motion.div animate={reduceMotion ? {y:0,rotate:0} : {y:[0,-10,0],rotate:[-2,1,-2]}} transition={{duration:6,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'}} className="absolute inset-0" style={{filter:'url(#rakonto-approach-cloud)'}}>
+                    <div className="absolute inset-0" style={{maskImage:'radial-gradient(ellipse 48% 46% at 50% 50%, black 48%, rgba(0,0,0,.85) 65%, transparent 100%)'}}>
+                      <Image src={urlForImage(item.image.asset).width(1200).url()} alt={item.image.alt || (fr ? item.nameFr : item.nameEn)} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover"/>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <div id="approach-description" className="mt-5 max-w-3xl border-t border-primary/30 pt-5">
+            <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? current.descriptionFr : current.descriptionEn}</p>
+            {current.nameFr === 'Création' && <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant"/>}
           </div>
         </div>
       )}
