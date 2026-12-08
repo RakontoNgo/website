@@ -20,7 +20,17 @@ function Header({ data, gallery = [] }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const [variant, setVariant] = useState('editorial');
-  useEffect(() => { const saved = sessionStorage.getItem('rakonto-hero-preview'); if (saved && ['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'].includes(saved)) setVariant(saved); }, []);
+  useEffect(() => {
+    const options = ['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'];
+    const requested = new URLSearchParams(window.location.search).get('hero');
+    if (requested && options.includes(requested)) {
+      setVariant(requested);
+      sessionStorage.setItem('rakonto-hero-preview', requested);
+      return;
+    }
+    const saved = sessionStorage.getItem('rakonto-hero-preview');
+    if (saved && options.includes(saved)) setVariant(saved);
+  }, []);
   const reduced = useReducedMotion();
   useEffect(() => { document.body.dataset.heroPreview = variant; return () => { delete document.body.dataset.heroPreview; }; }, [variant]);
   const headline = (fr ? data.headlineFr || 'Imaginons\ndes futurs\ndésirables' : data.headlineEn || 'Envisioning\ndesirable\nfutures').split('\n').filter(line => line.trim());
