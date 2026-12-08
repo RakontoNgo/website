@@ -43,7 +43,7 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
     <div className="relative min-h-[420px] lg:min-h-[clamp(480px,46vw,720px)]">
       {photos.slice(0,4).map((src,index)=><FloatingPhoto key={src} src={src} index={index} px={px} py={py}/>)}
       <motion.h1 style={{x:reduced?0:textX,y:reduced?0:textY,rotateY:reduced?0:textTilt}} className="pointer-events-none relative z-10 flex min-h-[280px] flex-col justify-center font-francoisOne text-[clamp(2.8rem,8.5vw,9rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(480px,46vw,720px)]">
-        {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block w-fit" whileHover={reduced?undefined:{x:12,scale:1.025,color:'#febe10'}} transition={{type:'spring',stiffness:150,damping:20}} style={{marginLeft:index===1?'8%':index===2?'3%':0,textShadow:'0 2px 12px rgba(24,79,57,.65)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
+        {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block w-fit" whileHover={reduced?undefined:{x:12,scale:1.025,color:'#febe10'}} transition={{type:'spring',stiffness:150,damping:20}} style={{marginLeft:['0','8%','3%'][index] || 0,textShadow:'0 2px 12px rgba(24,79,57,.65)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
       </motion.h1>
       <div className="relative -mt-8 h-[270px] lg:hidden">
         {photos.slice(0,3).map((src,index)=><div key={src} className={`absolute ${placements[index].mobile}`} style={{transform:`rotate(${placements[index].angle}deg)`}}><Image src={src} alt="" fill sizes="60vw" className="object-cover"/></div>)}
