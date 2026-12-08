@@ -11,26 +11,26 @@ const offers = [
   {
     titleEn: 'Project Communication & Dissemination',
     titleFr: 'Communication et diffusion de projets',
-    textEn: 'Communication strategies, visual identities, campaigns and dissemination resources for European and international projects.',
-    textFr: 'Stratégies de communication, identités visuelles, campagnes et ressources de diffusion pour les projets européens et internationaux.',
+    textEn: 'Communication strategies and creative content for European and international projects.',
+    textFr: 'Stratégies de communication et contenus créatifs pour les projets européens et internationaux.',
   },
   {
     titleEn: 'International Training Courses',
     titleFr: 'Formations internationales',
-    textEn: 'Experiential training in digital storytelling, creative methods and non-formal education, including tailor-made programmes for teams.',
-    textFr: 'Des formations participatives en narration numérique, pratiques créatives et éducation non formelle, dont des programmes sur mesure pour les équipes.',
+    textEn: 'Tailor-made training in storytelling, creative practices and non-formal education.',
+    textFr: 'Formations sur mesure en narration, pratiques créatives et éducation non formelle.',
   },
   {
     titleEn: 'Futures & Imagination Workshops',
     titleFr: 'Ateliers sur les futurs et les imaginaires',
-    textEn: 'Talks, participatory workshops and creative labs exploring how art and media shape our visions of the future.',
-    textFr: 'Conférences, ateliers participatifs et laboratoires créatifs pour explorer comment l’art et les médias façonnent nos visions du futur.',
+    textEn: 'Talks and creative workshops to collectively imagine desirable futures.',
+    textFr: 'Conférences et ateliers créatifs pour imaginer collectivement des futurs désirables.',
   },
   {
     titleEn: 'Audiovisual Storytelling & Event Documentation',
     titleFr: 'Création audiovisuelle et documentation d’événements',
-    textEn: 'Photography, short films, interviews and event documentation that make collective initiatives visible.',
-    textFr: 'Photographie, courts métrages, entretiens et documentation d’événements pour rendre visibles les initiatives collectives.',
+    textEn: 'Photography and filmmaking to tell the stories behind your projects and events.',
+    textFr: 'Photographie et vidéo pour raconter vos projets et événements.',
   },
 ];
 
@@ -105,6 +105,8 @@ interface EditableService {
   titleFr: string;
   textEn: string;
   textFr: string;
+  shortDescriptionFr?: string;
+  shortDescriptionEn?: string;
   image?: ServiceImage;
   details?: Partial<(typeof details)[number]> & { actionLink?: string };
 }
@@ -157,7 +159,7 @@ export default function ServicesContent({
             <div>
               {visibleOffers.map((offer,index) => <Link key={offer.id} href={`#service-${index+1}`} onMouseEnter={()=>setActive(index)} onFocus={()=>setActive(index)} className={`group block border-t border-background/35 py-4 transition-colors ${active===index?'text-[#febe10]':'text-background'}`}>
                 <div className="flex items-center gap-4"><span className="font-josefin text-sm">0{index+1}</span><span className="flex-1 font-francoisOne text-2xl md:text-3xl leading-tight">{fr?offer.titleFr:offer.titleEn}</span><span className="text-2xl transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span></div>
-                <motion.div initial={false} animate={{height:active===index?'auto':0}} transition={{duration:reduceMotion?0:0.3}} className="overflow-hidden"><p className="pl-9 pt-3 font-josefin text-base text-background">{fr?offer.textFr:offer.textEn}</p></motion.div>
+                <motion.div initial={false} animate={{height:active===index?'auto':0}} transition={{duration:reduceMotion?0:0.3}} className="overflow-hidden"><p className="pl-9 pt-3 font-josefin text-base text-background">{fr ? offer.shortDescriptionFr?.trim() || offer.textFr : offer.shortDescriptionEn?.trim() || offer.textEn}</p></motion.div>
               </Link>)}
               <div className="border-t border-background/35 pt-6"><Link href="/contact" className="inline-flex bg-[#febe10] text-[#184f39] px-5 py-3 font-josefin font-bold hover:bg-background transition-colors">{fr?'Parlons de votre projet':'Discuss your project'} ↗</Link></div>
             </div>
