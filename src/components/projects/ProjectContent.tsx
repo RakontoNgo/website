@@ -43,7 +43,7 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
       )}
       {(sections.length > 0 || resources || !!project.partners?.length) && (
         <nav aria-label={label('On this page','Sur cette page')} className="mt-5 border-y border-primary/20 py-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary">
-          {sections.map((s,i) => <a key={s._key} href={'#'+s._key} className="hover:underline"><span className="opacity-60 mr-2">{String(i+1).padStart(2,'0')}</span>{fr?s.title:s.titleEn}</a>)}
+          {sections.map((s,i) => <a key={s._key} href={`#${s._key}`} className="hover:underline"><span className="opacity-60 mr-2">{String(i+1).padStart(2,'0')}</span>{fr?s.title:s.titleEn}</a>)}
           {resources && <a href="#project-resources" className="hover:underline">{label('Resources','Ressources')}</a>}
           {!!project.partners?.length && <a href="#project-partners" className="hover:underline">{label('Partners','Partenaires')}</a>}
         </nav>
@@ -60,7 +60,7 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
       </section>}
       {!!project.partners?.length && <section id="project-partners" className="mt-16 scroll-mt-28 border-t border-primary/25 pt-10"><h2 className="font-francoisOne text-primary text-3xl">{label('Our partners','Nos partenaires')}</h2><Partners partners={project.partners}/></section>}
       {!!project.subjects?.length && <div className="mt-12 flex flex-wrap gap-2">{project.subjects.map(s => <span key={s._id} className="border border-primary/25 px-3 py-1 text-xs text-primary">{fr?s.titleFr:s.titleEn}</span>)}</div>}
-      {next && <Link href={'/projects/'+next.slug.current} className="group mt-16 grid md:grid-cols-2 bg-primary text-white overflow-hidden">
+      {next && <Link href={`/projects/${next.slug.current}`} className="group mt-16 grid md:grid-cols-2 bg-primary text-white overflow-hidden">
         <div className="p-8 md:p-12 flex flex-col justify-center gap-4"><span className="text-xs uppercase tracking-widest">{label('Discover another project','Découvrir un autre projet')}</span><h2 className="font-francoisOne text-3xl md:text-5xl">{fr?next.title:next.titleEn}</h2><span className="text-3xl group-hover:translate-x-2 transition-transform">↗</span></div>
         <div className="relative aspect-[16/10] overflow-hidden"><Image src={urlForImage(next.mainImage.asset).url()} alt={next.mainImage.alt || (fr?next.title:next.titleEn)} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105"/></div>
       </Link>}
