@@ -109,6 +109,7 @@
 
 
 /* Experimental typography: existing components retain their layout and colors. */
+body { font-family: var(--font-josefin), sans-serif; }
 body[data-typography='editorial'] {
   --font-josefin: var(--preview-space);
   --font-francois_one: var(--preview-fraunces);
