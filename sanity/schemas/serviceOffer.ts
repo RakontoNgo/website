@@ -20,6 +20,8 @@ export default defineType({
     defineField({ name: 'actionLink', title: 'Contact button link', type: 'string' }),
     defineField({ name: 'titleFr', title: 'Titre français', type: 'string', validation: (Rule) => Rule.required() }),
     defineField({ name: 'titleEn', title: 'English title', type: 'string', validation: (Rule) => Rule.required() }),
+    defineField({ name: 'shortDescriptionFr', title: 'Description courte FR (survol)', type: 'string', description: 'Une seule phrase synthétique pour présenter le service dans le haut de la page.', validation: (Rule) => Rule.max(160) }),
+    defineField({ name: 'shortDescriptionEn', title: 'Short description EN (hover)', type: 'string', description: 'One concise sentence introducing the service at the top of the page.', validation: (Rule) => Rule.max(160) }),
     defineField({ name: 'descriptionFr', title: 'Description française', type: 'text', rows: 4, validation: (Rule) => Rule.required() }),
     defineField({ name: 'descriptionEn', title: 'English description', type: 'text', rows: 4, validation: (Rule) => Rule.required() }),
     defineField({
