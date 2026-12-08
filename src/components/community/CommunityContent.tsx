@@ -85,7 +85,7 @@ export default function CommunityContent({ membershipLink, content }: { membersh
   const level = levels[active];
   const memberHref = content?.membershipLink || membershipLink || '/contact';
   return (
-    <main>
+    <main className="bg-primary text-background">
     <section id="rakonto-community-hero" className="bg-primary text-background">
       <div className="mx-auto w-full max-w-content px-5 pb-16 pt-28 md:px-10 xl:px-12">
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-background">Rakonto / Community</p>
@@ -125,18 +125,18 @@ export default function CommunityContent({ membershipLink, content }: { membersh
       </div>
     </section>
     <section className="mx-auto w-full max-w-content px-5 pb-20 md:px-10 xl:px-12">
-      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-16 border-l-4 border-tertiary bg-primary p-6 text-background md:p-10">
+      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-0 border-t border-background/40 py-12 text-background md:py-16">
         <p className="font-josefin text-sm uppercase tracking-widest text-tertiary">{fr ? content?.teamLabelFr || 'Une autre forme d’engagement' : content?.teamLabelEn || 'Another way to get involved'}</p>
         <h2 className="mt-3 font-francoisOne text-3xl uppercase md:text-4xl">{fr ? content?.teamTitleFr || 'Équipe technique' : content?.teamTitleEn || 'Operational team'}</h2>
         <p className="mt-4 max-w-3xl font-josefin text-lg">{fr ? content?.teamTextFr || 'Salariés, volontaires du Corps européen de solidarité et stagiaires : rejoignez l’équipe qui contribue au fonctionnement quotidien de Rakonto et à la réalisation de ses projets. Pour postuler, consultez nos offres.' : content?.teamTextEn || 'Employees, European Solidarity Corps volunteers and interns: join the team contributing to Rakonto’s daily operations and projects. To apply, explore our open opportunities.'}</p>
         <Link href={content?.teamLink || "/offers"} className="rakonto-button mt-6 border-tertiary bg-tertiary text-primary">{fr ? content?.teamButtonFr || 'Voir les opportunités' : content?.teamButtonEn || 'Explore opportunities'} ↗</Link>
       </motion.div>
-      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-12 flex flex-col items-start gap-6 border-t border-primary/30 pt-8 md:flex-row md:items-center md:justify-between">
+      <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="mt-12 flex flex-col items-start gap-6 border-t border-background/40 pt-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
-          <h2 className="font-francoisOne text-2xl uppercase text-primary md:text-3xl">{fr ? content?.donationTitleFr || 'Soutenir Rakonto' : content?.donationTitleEn || 'Support Rakonto'}</h2>
+          <h2 className="font-francoisOne text-2xl uppercase text-tertiary md:text-3xl">{fr ? content?.donationTitleFr || 'Soutenir Rakonto' : content?.donationTitleEn || 'Support Rakonto'}</h2>
           <p className="mt-3 font-josefin text-lg">{fr ? content?.donationTextFr || 'Vous pouvez aussi contribuer financièrement à nos initiatives et aider à faire vivre nos projets associatifs.' : content?.donationTextEn || 'You can also contribute financially to our initiatives and help sustain our community projects.'}</p>
         </div>
-        <Link href={content?.donationLink || "/make-a-donation"} className="rakonto-button rakonto-button-primary shrink-0">{fr ? content?.donationButtonFr || 'Faire un don' : content?.donationButtonEn || 'Make a donation'} ↗</Link>
+        <Link href={content?.donationLink || "/make-a-donation"} className="rakonto-button border-tertiary bg-tertiary text-forest-dark shrink-0">{fr ? content?.donationButtonFr || 'Faire un don' : content?.donationButtonEn || 'Make a donation'} ↗</Link>
       </motion.div>
     </section>
     </main>
