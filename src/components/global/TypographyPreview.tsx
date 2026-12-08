@@ -12,6 +12,12 @@ export default function TypographyPreview() {
   const [choice, setChoice] = useState('original');
 
   useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('typography');
+    if (requested && options.some((option) => option.id === requested)) {
+      setChoice(requested);
+      sessionStorage.setItem('rakonto-type-preview', requested);
+      return;
+    }
     const saved = sessionStorage.getItem('rakonto-type-preview');
     if (saved && options.some((option) => option.id === saved)) setChoice(saved);
   }, []);
