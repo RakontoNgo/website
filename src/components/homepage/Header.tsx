@@ -19,7 +19,7 @@ interface IProps {
 function Header({ data, gallery = [] }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
-  const [variant, setVariant] = useState('editorial');
+  const [variant, setVariant] = useState('collage');
   useEffect(() => {
     const options = ['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'];
     const requested = new URLSearchParams(window.location.search).get('hero');
