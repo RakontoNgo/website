@@ -91,7 +91,7 @@ export default defineType({
     }),
     defineField({
       name: 'subjects',
-      title: 'Subjects',
+      title: 'Themes',
       type: 'array',
       of: [{ type: 'reference', to: { type: 'subjects' } }],
     }),
@@ -127,7 +127,7 @@ export default defineType({
     }),
     defineField({
       name: 'categories',
-      title: 'Categories',
+      title: 'Artistic fields',
       type: 'array',
       of: [{ type: 'reference', to: { type: 'projectsCategories' } }],
     }),
