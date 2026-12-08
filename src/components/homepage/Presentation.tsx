@@ -75,7 +75,6 @@ function Presentation({ data }: IProps) {
               ))}
             </div>
           </div>
->
         </div>
       )}
     </SectionContainer>
