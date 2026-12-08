@@ -395,3 +395,8 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 
 /* Community is a continuous green page; keep navigation legible over scrolling text. */
 .rakonto-main-nav.rakonto-community-nav { background-color: #13795f; }
+
+.rakonto-community-green .rakonto-button { background: #febe10; border-color: #febe10; color: #184f39; }
+.rakonto-community-green .rakonto-button:hover, .rakonto-community-green .rakonto-button:focus-visible { background: #fffff8; border-color: #fffff8; color: #184f39; }
+.rakonto-community-green .rakonto-community-team .rakonto-button { background: #184f39; border-color: #184f39; color: #fffff8; }
+.rakonto-community-green .rakonto-community-team .rakonto-button:hover, .rakonto-community-green .rakonto-community-team .rakonto-button:focus-visible { background: #febe10; border-color: #184f39; color: #184f39; }
