@@ -56,16 +56,23 @@ function Photo({ image, className }: { image?: SanityImage; className: string })
 function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 112px', 'end end'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const scale = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [1, 1, 0.37, 0.25]);
   const photoY = useTransform(scrollYProgress, [0, 0.75, 1], ['0%', '0%', '-12%']);
-  const textX = useTransform(scrollYProgress, [0, 1], ['12%', '-24%']);
-  const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
-  return <section ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
-    <div className={`relative isolate overflow-hidden flex items-center justify-center ${reduced ? 'min-h-[65vh] flex-col gap-6 py-8' : 'sticky top-28 h-[calc(100svh-112px)]'}`}>
-      <motion.h1 style={{x:reduced ? 0 : textX}} className={`font-francoisOne text-[#febe10] leading-none tracking-tight ${reduced ? 'text-4xl md:text-6xl text-center px-5' : 'absolute left-0 whitespace-nowrap text-[clamp(4rem,13vw,14rem)]'}`}>{title}</motion.h1>
+  const veil = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [0, 0, 0.48, 0.65]);
+  const firstX = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
+  const secondX = useTransform(scrollYProgress, [0, 1], ['12%', '-12%']);
+  const first = fr ? 'Imaginer d’autres futurs' : 'Imagining other futures';
+  const second = fr ? 'depuis 2019.' : 'since 2019.';
+  return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
+    <div className={`relative isolate overflow-hidden flex items-center justify-center ${reduced ? 'min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
+      <h1 className={`font-francoisOne text-[#febe10] leading-[0.95] tracking-tight text-center ${reduced ? 'text-4xl md:text-6xl px-5' : 'absolute inset-x-0 flex flex-col justify-center gap-3 text-[clamp(2.7rem,8.5vw,10rem)]'}`}>
+        <motion.span className="block" style={{x:reduced ? 0 : firstX}}>{first}</motion.span>
+        <motion.span className="block" style={{x:reduced ? 0 : secondX}}>{second}</motion.span>
+      </h1>
       {image?.asset && <motion.div style={{scale:reduced ? 1 : scale,y:reduced ? 0 : photoY}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
         <Image src={urlForImage(image.asset).width(2200).url()} alt={image.alt || ''} fill priority sizes="100vw" className="object-cover"/>
+        <motion.div aria-hidden="true" className="absolute inset-0 bg-primary" style={{opacity:reduced ? 0 : veil}}/>
       </motion.div>}
       {!reduced && <div className="pointer-events-none absolute bottom-5 right-6 z-20 bg-primary px-3 py-2 text-xs uppercase tracking-widest text-background">{fr ? 'Défiler' : 'Scroll'} ↓</div>}
     </div>
@@ -120,7 +127,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
   const inner = 'max-w-content mx-auto px-5 md:px-10 xl:px-12';
   const group = (member: ITeam) => member.teamGroup || 'other';
   return (
-    <main className="w-full pt-28 font-josefin">
+    <main className="w-full font-josefin">
       <StoryHero image={banner.introImage} fr={fr} />
       <section className={`${inner} pb-12 md:pb-20`}>
         <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
