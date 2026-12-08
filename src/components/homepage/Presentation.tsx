@@ -44,8 +44,8 @@ function Presentation({ data }: IProps) {
       </p>
       {current && (
         <div className="mt-12">
-          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1.15fr_1fr]">
-            <div className="relative z-10 flex flex-col gap-3 py-12 lg:gap-7">
+          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1fr_1.15fr]">
+            <div className="relative z-10 flex flex-col gap-3 py-12 lg:order-2 lg:gap-7">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
                   <motion.button type="button" aria-expanded={active === index} aria-controls="approach-description" onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
@@ -57,11 +57,10 @@ function Presentation({ data }: IProps) {
                 </div>
               ))}
             </div>
-            <div className="relative aspect-[5/4]">
-              <svg aria-hidden="true" className="absolute h-0 w-0"><defs><filter id="rakonto-approach-cloud" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="45" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+            <div className="relative aspect-[5/4] lg:order-1">
               {items.map((item,index) => item.image?.asset && (
                 <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
-                  <motion.div animate={reduceMotion ? {y:0,rotate:0} : {y:[0,-10,0],rotate:[-2,1,-2]}} transition={{duration:6,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'}} className="absolute inset-0" style={{filter:'url(#rakonto-approach-cloud)'}}>
+                  <motion.div animate={reduceMotion ? {y:0,rotate:0} : {y:[0,-10,0],rotate:[-2,1,-2]}} transition={{duration:6,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'}} className="absolute inset-0">
                     <div className="absolute inset-0" style={{maskImage:'radial-gradient(ellipse 48% 46% at 50% 50%, black 48%, rgba(0,0,0,.85) 65%, transparent 100%)'}}>
                       <Image src={urlForImage(item.image.asset).width(1200).url()} alt={item.image.alt || (fr ? item.nameFr : item.nameEn)} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover"/>
                     </div>
@@ -70,7 +69,7 @@ function Presentation({ data }: IProps) {
               ))}
             </div>
           </div>
-          <div id="approach-description" className="mt-5 max-w-3xl border-t border-primary/30 pt-5">
+          <div id="approach-description" className="mt-5 max-w-3xl border-t border-primary/30 pt-5 lg:ml-auto lg:w-[53%]">
             <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? current.descriptionFr : current.descriptionEn}</p>
             {current.nameFr === 'Création' && <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant"/>}
           </div>
