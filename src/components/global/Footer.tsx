@@ -14,7 +14,8 @@ interface IProps {
 }
 
 function Footer({ contactInfos, socialMedia }: IProps) {
-  const greenFooter = usePathname() === "/festivals/our-little-secret";
+  const pathname = usePathname();
+  const greenFooter = pathname === "/festivals/our-little-secret" || pathname === "/community";
   const { selectedLanguage } = useSelectedLanguagesFromStore();
 
   return (
