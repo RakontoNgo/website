@@ -18,7 +18,7 @@ function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: 
   const rotateX = useTransform(phase, value => Math.sin(angle + value) * 12);
   const zIndex = useTransform(depth, value => value > 0.45 ? 30 + Math.round(value * 10) : 2 + Math.round((value + 1) * 5));
   return <motion.div className="absolute hidden h-[17%] w-[11%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,rotateZ,rotateX,zIndex,transformPerspective:1000}}>
-    <motion.div className="relative h-full w-full shadow-xl" whileHover={reduced ? undefined : {scale:1.15,rotateY:0}} transition={{type:'spring',stiffness:140,damping:20}}>
+    <motion.div className="relative h-full w-full shadow-xl" initial={reduced ? false : {scale:0.18,rotateZ:-24,z:-160}} animate={{scale:1,rotateZ:0,z:0}} whileHover={reduced ? undefined : {scale:1.15,rotateY:0}} transition={{type:'spring',stiffness:85,damping:19,delay:reduced ? 0 : (angle+0.35)*0.12}}>
       <Image src={src} alt="" fill sizes="14vw" className="object-cover"/>
     </motion.div>
   </motion.div>;
@@ -33,7 +33,14 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
   const raw = useMotionValue(0);
   const pointer = useSpring(raw,{stiffness:35,damping:18});
   const orbit = useMotionValue(0);
-  const phase = useTransform([pointer, orbit], values => Number(values[0]) + Number(values[1]));
+  const opening = useMotionValue(0);
+  const entrance = useSpring(opening,{stiffness:38,damping:17});
+  useEffect(() => {
+    opening.set(reduced ? 0 : -1.4);
+    const frame = requestAnimationFrame(() => opening.set(0));
+    return () => cancelAnimationFrame(frame);
+  }, [opening, reduced]);
+  const phase = useTransform([pointer, orbit, entrance], values => Number(values[0]) + Number(values[1]) + Number(values[2]));
   useEffect(() => {
     if (reduced) return undefined;
     let frame = 0;
@@ -113,11 +120,11 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
       </svg>
       {images.map((src,index)=><OrbitPhoto key={src} src={src} angle={index*2*Math.PI/images.length-0.35} phase={phase}/>)}
       <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[280px] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(440px,39vw,600px)]">
-        {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block" whileHover={reduced?undefined:{scale:1.035,color:'#febe10'}} style={{textShadow:'0 2px 12px rgba(19,121,95,.8)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
+        {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block" initial={reduced ? false : {y:42,rotateX:-28,scale:0.94}} animate={{y:0,rotateX:0,scale:1}} transition={{type:'spring',stiffness:95,damping:20,delay:reduced ? 0 : index*0.13}} whileHover={reduced?undefined:{scale:1.035,color:'#febe10'}} style={{textShadow:'0 2px 12px rgba(19,121,95,.8)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
       </motion.h1>
       <div className="relative z-10 grid grid-cols-3 gap-2 lg:hidden">{images.slice(0,3).map(src=><div key={src} className="relative aspect-[3/4]"><Image src={src} alt="" fill sizes="33vw" className="object-cover"/></div>)}</div>
     </div>
-    <p className="relative z-40 mx-auto mt-5 max-w-xl text-center text-lg font-bold md:text-2xl">{subtitle}</p>
+    <motion.p initial={reduced ? false : {y:22}} animate={{y:0}} transition={{duration:0.8,delay:reduced ? 0 : 0.45}} className="relative z-40 mx-auto mt-5 max-w-xl text-center text-lg font-bold md:text-2xl">{subtitle}</motion.p>
     <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full"/>
   </div>;
 }
