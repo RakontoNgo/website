@@ -33,7 +33,7 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
           {project.projectYear?.year && <span>{project.projectYear.year}</span>}
           {project.categories?.map(c => <span key={c._id}>{fr ? c.titleFr : c.titleEn}</span>)}
         </div>
-        <h1 className="mt-4 max-w-5xl font-francoisOne text-primary text-[clamp(2.8rem,7vw,7rem)] leading-[0.98] tracking-tight">{title}</h1>
+        <h1 className="mt-4 w-full font-francoisOne text-primary text-[clamp(2.8rem,7vw,7rem)] leading-[0.98] tracking-tight">{title}</h1>
         <p className="mt-6 w-full text-lg md:text-2xl leading-relaxed whitespace-pre-line">{fr ? project.descriptionFR : project.descriptionEN}</p>
       </header>
       {project.url ? <Video url={project.url} setIsModalOpen={setModal} className="w-full aspect-video" /> : (
