@@ -15,6 +15,14 @@ interface IProps {
 
 function Presentation({ data }: IProps) {
   const [active, setActive] = useState(0);
+  const [positions, setPositions] = useState([[2,5],[57,19],[0,73],[54,88],[0,40],[60,55]]);
+  const selectActivity = (index: number) => {
+    setActive(index);
+    const zones = [[0,4],[54,8],[0,39],[55,43],[0,76],[54,80]];
+    const shuffled = zones.map(([x,y]) => ({position:[x+Math.random()*8,y+Math.random()*10],order:Math.random()}))
+      .sort((a,b) => a.order-b.order).map(zone => zone.position);
+    setPositions(shuffled);
+  };
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
@@ -43,19 +51,14 @@ function Presentation({ data }: IProps) {
 
   const configuredKeywords = fr ? current?.keywordsFr : current?.keywordsEn;
   const floatingKeywords = (configuredKeywords ?? keywords[active] ?? []).filter(word => word.trim()).slice(0,6);
-  const arrangements = [
-    [[2,5],[57,19],[0,73],[54,88],[0,40],[60,55]],
-    [[13,0],[49,31],[7,88],[62,69],[0,51],[59,5]],
-    [[0,22],[52,2],[18,78],[57,91],[0,53],[64,43]],
-  ];
-  const positions = arrangements[active % arrangements.length];
+
 
   return (
     <SectionContainer id="presentation" className="py-12 md:py-20">
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
         {fr ? data.eyebrowFr || 'Notre démarche' : data.eyebrowEn || 'Our approach'}
       </p>
-      <h2 className="max-w-6xl font-francoisOne text-4xl uppercase leading-[1.12] text-primary md:text-6xl xl:text-7xl">
+      <h2 className="max-w-6xl font-francoisOne text-3xl uppercase leading-[1.12] text-primary md:text-5xl xl:text-6xl">
         {headline.map((line, index) => <span key={line} className="block"><span className={index === headline.length - 1 ? 'brand-free-highlight box-decoration-clone px-1' : undefined}>{line}</span></span>)}
       </h2>
       <p className="mt-4 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
@@ -72,7 +75,7 @@ function Presentation({ data }: IProps) {
             <div className="relative z-10 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
-                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
+                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => selectActivity(index)} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(1.65rem,3.5vw,3.75rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
                   <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
@@ -97,7 +100,7 @@ function Presentation({ data }: IProps) {
               ))}
               </motion.div>
               <motion.div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10" style={{x:wordsX,y:wordsY,rotateX,rotateY}}>
-                {floatingKeywords.map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-8,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[40%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}}>{word}</motion.span>)}
+                {floatingKeywords.map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0,left:`${positions[n][0]}%`,top:`${positions[n][1]}%`} : {scale:1,y:[0,-8,0],left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}} transition={{left:{duration:reduceMotion ? 0 : 0.45},top:{duration:reduceMotion ? 0 : 0.45},y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[40%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}}>{word}</motion.span>)}
               </motion.div>
             </div>
           </div>
