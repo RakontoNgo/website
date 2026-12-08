@@ -163,20 +163,21 @@ export default function AboutContent({ banner, sections, roots, mission, history
   return (
     <main className="w-full font-josefin">
       <StoryHero image={banner.introImage} fr={fr} />
-      <section className={`${inner} pb-12 md:pb-20`}>
+      <section className={`${inner} pb-8 md:pb-12`}>
         <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</motion.h2>
           {sections[0] && <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.15, ease: 'easeOut' }} className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
       </section>
-      <section id="vision" className="scroll-mt-28 bg-primary text-background brand-lens-texture py-12 md:py-20">
+      <section id="vision" className="scroll-mt-28 bg-background text-textColor pb-12 md:pb-20">
         <div className={inner}>
-          <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
-          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
+          <div className="border-t border-primary/20 pt-10 md:pt-12">
+          <p className={`${label} text-primary`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-forest-dark">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
           <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
             <div className="flex justify-center">
               <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
-                <g fill="none" stroke="#91c98c" strokeWidth="2.5">
+                <g fill="none" stroke="#13795f" strokeWidth="2.5">
                   <motion.ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0 }} />
                   <motion.ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.2 }} />
                   <motion.ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4 }} />
@@ -189,6 +190,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
               </svg>
             </div>
             <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.2, ease: 'easeOut' }}><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></motion.div>
+          </div>
           </div>
         </div>
       </section>
