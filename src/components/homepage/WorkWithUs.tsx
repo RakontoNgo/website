@@ -49,13 +49,13 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
   const paths = cards?.length ? cards.map((card, index) => ({ ...card, number: String(index + 1).padStart(2, '0') })) : defaults;
 
   return (
-    <SectionContainer className="py-12 md:py-20 bg-primary brand-lens-texture">
+    <SectionContainer className="pt-5 pb-12 md:pt-8 md:pb-16 bg-primary">
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="mb-6 md:mb-10"
+        className="mb-6 border-t border-background/40 pt-8 md:mb-8"
       >
         <p className="font-josefin uppercase tracking-widest text-background mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
@@ -65,7 +65,7 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
         </h2>
       </motion.div>
       <nav aria-label={fr ? 'Parcours sur le site' : 'Explore Rakonto'}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-7 gap-y-5">
           {paths.map((path, index) => (
             <motion.div
               key={path.href}
@@ -77,18 +77,18 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
             >
               <Link
                 href={path.href}
-                className="group flex h-full min-h-[205px] flex-col justify-between border border-background/50 bg-background p-5 md:p-6 text-primary transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg hover:bg-tertiary hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+                className="group flex h-full min-h-[180px] flex-col justify-between border-t border-background/50 py-4 pr-3 text-background transition-colors duration-300 hover:text-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
               >
-                <span className="font-josefin text-sm opacity-70">{path.number}</span>
-                <div className="mt-6">
-                  <h3 className="font-francoisOne uppercase text-xl md:text-2xl leading-tight mb-3">
+                <span className="font-josefin text-xs opacity-70">{path.number}</span>
+                <div className="mt-4">
+                  <h3 className="font-francoisOne uppercase text-xl md:text-2xl leading-tight mb-2">
                     {fr ? path.titleFr : path.titleEn}
                   </h3>
                   <p className="font-josefin text-sm leading-relaxed">
                     {fr ? path.descriptionFr : path.descriptionEn}
                   </p>
                 </div>
-                <span aria-hidden="true" className="mt-5 font-josefin text-xl self-end transition-transform duration-300 group-hover:translate-x-1">
+                <span aria-hidden="true" className="mt-4 font-josefin text-2xl self-end transition-transform duration-300 group-hover:translate-x-2">
                   →
                 </span>
               </Link>
