@@ -49,25 +49,25 @@ function Presentation({ data }: IProps) {
       <h2 className="max-w-6xl font-francoisOne text-4xl uppercase leading-[1.12] text-primary md:text-6xl xl:text-7xl">
         {headline.map((line, index) => <span key={line} className="block"><span className={index === headline.length - 1 ? 'brand-free-highlight box-decoration-clone px-1' : undefined}>{line}</span></span>)}
       </h2>
-      <p className="mt-6 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
+      <p className="mt-4 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
         {fr ? data.textFr : data.textEn}
       </p>
       {current && (
-        <div className="mt-12">
-          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1fr_1.15fr]" onPointerMove={event => {
+        <div className="mt-4">
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr]" onPointerMove={event => {
             if (reduceMotion || event.pointerType !== 'mouse') return;
             const rect = event.currentTarget.getBoundingClientRect();
             pointerX.set((event.clientX-rect.left)/rect.width*2-1);
             pointerY.set((event.clientY-rect.top)/rect.height*2-1);
           }} onPointerLeave={() => {pointerX.set(0);pointerY.set(0);}}>
-            <div className="relative z-10 flex flex-col gap-3 py-12 lg:order-2 lg:gap-7">
+            <div className="relative z-10 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
                   <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
                   <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
-                    <div className="pb-3 pt-7 pl-3">
+                    <div className="pb-3 pt-2 pl-3">
                       <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? item.descriptionFr : item.descriptionEn}</p>
                       {active === index && item.nameFr === 'Création' && <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant"/>}
                     </div>
@@ -75,8 +75,8 @@ function Presentation({ data }: IProps) {
                 </div>
               ))}
             </div>
-            <div className="relative aspect-[5/4] lg:order-1" style={{perspective:1000}}>
-              <motion.div className="absolute inset-[9%]" style={{rotateX,rotateY,x:photoX,y:photoY,transformStyle:"preserve-3d"}}>
+            <div className="relative aspect-[5/4] lg:order-1 lg:self-start" style={{perspective:1000}}>
+              <motion.div className="absolute inset-[6%]" style={{rotateX,rotateY,x:photoX,y:photoY,transformStyle:"preserve-3d"}}>
               {items.map((item,index) => item.image?.asset && (
                 <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
                   <motion.div animate={reduceMotion ? {y:0,rotate:0} : {y:[0,-10,0],rotate:[-2,1,-2]}} transition={{duration:6,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'}} className="absolute inset-0">
