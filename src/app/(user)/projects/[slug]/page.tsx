@@ -3,15 +3,9 @@ import { getOneProject, getProjects, getProjectsSlug } from '@/lib/queries';
 import SectionContainer from '@/components/global/SectionContainer';
 import { Metadata } from 'next';
 import PageContainer from '@/components/global/PageContainer';
-import BasicText from '@/components/global/text/BasicText';
-import FullWidthImage from '@/components/global/images/FullWidthImage';
 import ProjectContent from '@/components/projects/ProjectContent';
-import ProjectSideBar from '@/components/projects/ProjectSideBar';
-import Partners from '@/components/projects/Partners';
-import ProjectFooter from '@/components/projects/ProjectFooter';
 import { IProject } from '../../../../../types';
 import client from '../../../../../sanity/lib/client';
-import urlForImage from '../../../../../sanity/lib/image';
 
 export const revalidate = 60;
 
@@ -56,36 +50,7 @@ async function page({ params: { slug } }: Props) {
   return (
     <PageContainer>
       <SectionContainer>
-        <FullWidthImage
-          bgColor={
-            project.subjects ? project.subjects[0].subjectColor.hex : undefined
-          }
-          title={project.title}
-          titleEn={project.titleEn}
-          videoUrl={project.url}
-          className="mt-5"
-          path={
-            project.banner
-              ? urlForImage(project.banner.asset).url()
-              : urlForImage(project.mainImage.asset).url()
-          }
-          alt={project.mainImage.alt ? project.mainImage.alt : 'unknow Image'}
-          end={200}
-          start={-400}
-        />
-        <BasicText
-          className="mt-10 font-bold"
-          contentEn={project.descriptionEN}
-          contentFr={project.descriptionFR}
-        />
-        <div className="mt-10 flex">
-          <div className="w-full lg:w-9/12">
-            {project.content && <ProjectContent project={project} />}
-            <Partners partners={project.partners} />
-          </div>
-          <ProjectSideBar project={project} />
-        </div>
-        <ProjectFooter project={project} allProjects={allProjects} />
+        <ProjectContent project={project} allProjects={allProjects} />
       </SectionContainer>
     </PageContainer>
   );
