@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IHomePresentationSection } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
@@ -17,6 +17,16 @@ function Presentation({ data }: IProps) {
   const [active, setActive] = useState(0);
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, {stiffness:90,damping:22});
+  const smoothY = useSpring(pointerY, {stiffness:90,damping:22});
+  const rotateY = useTransform(smoothX, [-1,1], [-13,13]);
+  const rotateX = useTransform(smoothY, [-1,1], [10,-10]);
+  const photoX = useTransform(smoothX, [-1,1], [-12,12]);
+  const photoY = useTransform(smoothY, [-1,1], [-10,10]);
+  const wordsX = useTransform(smoothX, [-1,1], [24,-24]);
+  const wordsY = useTransform(smoothY, [-1,1], [18,-18]);
   const fr = selectedLanguage === 'Fr';
   const headline = (fr ? data.headlineFr || 'L’avenir n’est pas\nquelque chose que\nl’on attend.' : data.headlineEn || 'The future is not\nsomething\nwe wait for.').split('\n').filter(line => line.trim());
   const items = data.contentType || [];
@@ -44,7 +54,12 @@ function Presentation({ data }: IProps) {
       </p>
       {current && (
         <div className="mt-12">
-          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1fr_1.15fr]">
+          <div className="grid items-center gap-6 lg:min-h-[470px] lg:grid-cols-[1fr_1.15fr]" onPointerMove={event => {
+            if (reduceMotion || event.pointerType !== 'mouse') return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            pointerX.set((event.clientX-rect.left)/rect.width*2-1);
+            pointerY.set((event.clientY-rect.top)/rect.height*2-1);
+          }} onPointerLeave={() => {pointerX.set(0);pointerY.set(0);}}>
             <div className="relative z-10 flex flex-col gap-3 py-12 lg:order-2 lg:gap-7">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
@@ -60,19 +75,21 @@ function Presentation({ data }: IProps) {
                 </div>
               ))}
             </div>
-            <div className="relative aspect-[5/4] lg:order-1">
+            <div className="relative aspect-[5/4] lg:order-1" style={{perspective:1000}}>
+              <motion.div className="absolute inset-[9%]" style={{rotateX,rotateY,x:photoX,y:photoY,transformStyle:"preserve-3d"}}>
               {items.map((item,index) => item.image?.asset && (
                 <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
                   <motion.div animate={reduceMotion ? {y:0,rotate:0} : {y:[0,-10,0],rotate:[-2,1,-2]}} transition={{duration:6,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'}} className="absolute inset-0">
-                    <div className="absolute inset-0" style={{maskImage:'radial-gradient(ellipse 48% 46% at 50% 50%, black 48%, rgba(0,0,0,.85) 65%, transparent 100%)'}}>
+                    <div className="absolute inset-0">
                       <Image src={urlForImage(item.image.asset).width(1200).url()} alt={item.image.alt || (fr ? item.nameFr : item.nameEn)} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover"/>
                     </div>
                   </motion.div>
                 </motion.div>
               ))}
-              <div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+              </motion.div>
+              <motion.div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10" style={{x:wordsX,y:wordsY,rotateX,rotateY}}>
                 {(keywords[active] || []).map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-8,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[48%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:['3%','57%','0%','53%'][n],top:['8%','18%','78%','87%'][n]}}>{word}</motion.span>)}
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
