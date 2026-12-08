@@ -55,7 +55,7 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="mb-6 border-t border-background/40 pt-8 md:mb-8"
+        className="mb-6 md:mb-8"
       >
         <p className="font-josefin uppercase tracking-widest text-background mb-3">
           {fr ? 'À vous de choisir' : 'Find your way'}
@@ -65,7 +65,7 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
         </h2>
       </motion.div>
       <nav aria-label={fr ? 'Parcours sur le site' : 'Explore Rakonto'}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-7 gap-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {paths.map((path, index) => (
             <motion.div
               key={path.href}
@@ -77,7 +77,7 @@ export default function WorkWithUs({ cards }: { cards?: IEngagementCard[] }) {
             >
               <Link
                 href={path.href}
-                className="group flex h-full min-h-[180px] flex-col justify-between border-t border-background/50 py-4 pr-3 text-background transition-colors duration-300 hover:text-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+                className="group flex h-full min-h-[205px] flex-col justify-between border border-background/50 bg-background p-5 md:p-6 text-primary transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg hover:bg-tertiary hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
               >
                 <span className="font-josefin text-xs opacity-70">{path.number}</span>
                 <div className="mt-4">
