@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
@@ -32,7 +33,8 @@ export default function Footer({ contactInfos, socialMedia }: IProps) {
   return (
     <footer className={`w-full bg-primary text-background font-josefin ${continuous ? 'border-t border-background/25' : ''}`}>
       <div className="mx-auto max-w-content px-5 md:px-10 xl:px-12 pt-8 md:pt-12 pb-6">
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="col-span-2 lg:col-span-1"><Link href="/" aria-label={fr ? "Accueil Rakonto" : "Rakonto home"}><Image src="/logo/logo.svg" alt="Rakonto" width={160} height={40} className="w-36 md:w-40 h-auto brightness-0 invert" /></Link></div>
           {[{title:fr?'Explorer':'Explore',links:explore},{title:fr?'Participer':'Get involved',links:involved}].map(group => (
             <div key={group.title}>
               <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-[#febe10]">{group.title}</h3>
