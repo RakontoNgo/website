@@ -52,7 +52,7 @@ function NavOverlay({
               >
                 <Link onClick={() => setIsOverlayOpen(false)} href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-overlay-link">
                   <h1>
-                    {/^\/articles\/?$/.test(item.link) ? (selectedLanguage === 'Fr' ? 'Le journal' : 'Journal') : (selectedLanguage === 'Fr' ? item.nameFr : item.nameEn)}
+                    {selectedLanguage === 'Fr' ? (/^\/articles\/?$/.test(item.link) && 'Le journal' || item.nameFr) : (/^\/articles\/?$/.test(item.link) && 'Journal' || item.nameEn)}
                   </h1>
                 </Link>
               </div>
