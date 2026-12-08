@@ -15,9 +15,9 @@ function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: 
   const scale = useTransform(depth, value => 0.78 + (value + 1) * 0.22);
   const rotateY = useTransform(phase, value => Math.cos(angle + value) * -32);
   const zIndex = useTransform(depth, value => value > 0.45 ? 30 + Math.round(value * 10) : 2 + Math.round((value + 1) * 5));
-  return <motion.div className="absolute hidden h-[23%] w-[16%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
+  return <motion.div className="absolute hidden h-[17%] w-[11%] lg:block" style={{left,top,x:'-50%',y:'-50%',scale,rotateY,zIndex,transformPerspective:1000}}>
     <motion.div className="relative h-full w-full shadow-xl" whileHover={reduced ? undefined : {scale:1.15,rotateY:0}} transition={{type:'spring',stiffness:140,damping:20}}>
-      <Image src={src} alt="" fill sizes="19vw" className="object-cover"/>
+      <Image src={src} alt="" fill sizes="14vw" className="object-cover"/>
     </motion.div>
   </motion.div>;
 }
@@ -45,7 +45,7 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
     return () => cancelAnimationFrame(frame);
   }, [orbit, reduced]);
   const textX = useTransform(pointer,value=>value * -18);
-  const images = photos.slice(0,7);
+  const images = photos.slice(0,12);
   useEffect(()=>{
     const el = canvas.current;
     const host = root.current;
