@@ -41,6 +41,15 @@ function Presentation({ data }: IProps) {
     ['Cinema', 'Storytelling', 'Communication', 'Audiovisual production'],
   ];
 
+  const configuredKeywords = fr ? current?.keywordsFr : current?.keywordsEn;
+  const floatingKeywords = (configuredKeywords ?? keywords[active] ?? []).filter(word => word.trim()).slice(0,6);
+  const arrangements = [
+    [[2,5],[57,19],[0,73],[54,88],[0,40],[60,55]],
+    [[13,0],[49,31],[7,88],[62,69],[0,51],[59,5]],
+    [[0,22],[52,2],[18,78],[57,91],[0,53],[64,43]],
+  ];
+  const positions = arrangements[active % arrangements.length];
+
   return (
     <SectionContainer id="presentation" className="py-12 md:py-20">
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
@@ -88,7 +97,7 @@ function Presentation({ data }: IProps) {
               ))}
               </motion.div>
               <motion.div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10" style={{x:wordsX,y:wordsY,rotateX,rotateY}}>
-                {(keywords[active] || []).map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-8,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[48%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:['3%','57%','0%','53%'][n],top:['8%','18%','78%','87%'][n]}}>{word}</motion.span>)}
+                {floatingKeywords.map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-8,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[40%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}}>{word}</motion.span>)}
               </motion.div>
             </div>
           </div>
