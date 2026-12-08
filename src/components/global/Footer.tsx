@@ -18,6 +18,7 @@ const explore = [
   ['/festivals/echo', 'Ec(h)o Film Festival', 'Festival Ec(h)o'],
   ['/festivals/our-little-secret', 'Shhhh', 'Shhhh'],
   ['/offers', 'Opportunities', 'Opportunités'],
+  ['/articles', 'Journal', 'Le journal'],
 ];
 const involved = [
   ['/community', 'Community', 'Communauté'],
