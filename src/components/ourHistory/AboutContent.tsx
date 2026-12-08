@@ -94,7 +94,7 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
   return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
     <div className={`isolate overflow-hidden flex items-center justify-center bg-primary ${reduced ? 'relative min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.08}}/>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',backgroundAttachment:'fixed',backgroundPosition:'0 0',opacity:0.08}}/>
       <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center z-[1] ${reduced ? 'relative text-4xl md:text-6xl px-5 text-[#febe10]' : 'absolute inset-x-0 flex flex-col justify-center gap-1 md:gap-2 text-[clamp(2.6rem,9vw,10rem)]'}`}>
         {reduced ? title : [
           {id:'top',color:'text-[#febe10]',reverse:false},
@@ -163,16 +163,18 @@ export default function AboutContent({ banner, sections, roots, mission, history
   return (
     <main className="w-full font-josefin">
       <StoryHero image={banner.introImage} fr={fr} />
-      <section className="bg-primary text-background brand-lens-texture py-16 md:py-28">
-        <div className={inner}>
+      <section className="relative bg-primary text-background py-16 md:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:"178px 237px",backgroundAttachment:"fixed",backgroundPosition:"0 0",opacity:0.08}}/>
+        <div className={`${inner} relative`}>
           <motion.h2 initial={reduced ? false : { y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduced ? 0 : 0.9, ease: 'easeOut' }} className="font-francoisOne max-w-6xl text-[clamp(2.2rem,5.8vw,6rem)] leading-[1.06] tracking-tight">
             {fr ? 'Entre ' : 'Somewhere between an '}<span className="text-[#febe10]">{fr ? 'collectif artistique' : 'artistic collective'}</span>{fr ? ', ' : ', an '}<span className="text-[#febe10]">{fr ? 'espace pédagogique' : 'educational space'}</span>{fr ? ' et ' : ' and a '}<span className="text-[#febe10]">{fr ? 'maison de production.' : 'production house.'}</span>
           </motion.h2>
           {sections[0] && <motion.div initial={reduced ? false : { y: 28 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, ease: 'easeOut' }} className="ml-auto mt-10 md:mt-16 max-w-2xl text-lg [&_p]:!text-background [&_a]:!text-background"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
       </section>
-      <section id="vision" className="scroll-mt-28 bg-primary text-background brand-lens-texture py-12 md:py-20">
-        <div className={inner}>
+      <section id="vision" className="relative scroll-mt-28 bg-primary text-background py-12 md:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:"178px 237px",backgroundAttachment:"fixed",backgroundPosition:"0 0",opacity:0.08}}/>
+        <div className={`${inner} relative`}>
           <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
           <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
