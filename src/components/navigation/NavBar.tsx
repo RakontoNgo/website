@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -32,12 +32,25 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
   };
+  const [overHero, setOverHero] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const hero = document.getElementById('rakonto-home-hero');
+      setOverHero(pathname === '/' && Boolean(hero && hero.getBoundingClientRect().bottom > 64));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-hero-preview'] });
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); observer.disconnect(); };
+  }, [pathname]);
   const [festivalsOpen, setFestivalsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
-    <div className=" h-16  z-50 fixed bg-background  top-0 max-w-content  w-full px-4  md:px-10 flex justify-between items-center">
+    <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'}`}>
       {/* LOGO */}
       <Link href="/">
         <Image
