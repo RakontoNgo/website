@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import RichTextComponents from '../global/text/RichTextComponent';
-import Image from 'next/image';
 import urlForImage from '../../../sanity/lib/image';
 import Video from '../videos/Video';
 import VideoModal from '../videos/VideoModal';
@@ -47,7 +47,7 @@ export default function ProjectSection({ item, index = 0 }: { item: IProject['co
         {!!blocks?.length && <div className="mt-6"><PortableText value={blocks} components={editorialText}/></div>}
       </div>
       {item.url && <div className="mt-8 md:mt-12 bg-primary p-3 md:p-6"><Video setIsModalOpen={setModal} url={item.url} className="w-full aspect-video"/></div>}
-      {!!item.gallery?.length && <div className="mt-8 md:mt-12 flex flex-wrap justify-center items-center gap-3 md:gap-4">{item.gallery.map((photo,i) => { const dimensions = photo.asset._ref.split("-")[2]?.split("x").map(Number); const width = dimensions?.[0] || 1200; const height = dimensions?.[1] || 800; return <Image key={`${photo.asset._ref}-${i}`} src={urlForImage(photo.asset).width(1600).url()} alt={photo.alt || ""} width={width} height={height} sizes="(min-width: 768px) 50vw, 100vw" className="block w-auto h-auto max-w-full max-h-[70vh] md:max-h-[65vh] object-contain" style={{maxWidth: item.gallery && item.gallery.length > 1 ? "min(100%, 640px)" : "100%"}}/>; })}</div>}
+      {!!item.gallery?.length && <div className="mt-8 md:mt-12 flex flex-wrap justify-center items-center gap-3 md:gap-4">{item.gallery.map((photo) => { const dimensions = photo.asset._ref.split("-")[2]?.split("x").map(Number); const width = dimensions?.[0] || 1200; const height = dimensions?.[1] || 800; return <Image key={photo.asset._ref} src={urlForImage(photo.asset).width(1600).url()} alt={photo.alt || ""} width={width} height={height} sizes="(min-width: 768px) 50vw, 100vw" className="block w-auto h-auto max-w-full max-h-[70vh] md:max-h-[65vh] object-contain" style={{maxWidth: item.gallery && item.gallery.length > 1 ? "min(100%, 640px)" : "100%"}}/>; })}</div>}
       {!!(item.files?.length || item.externalsLinks?.length) && <div className="max-w-[740px] mx-auto mt-8 grid gap-4 sm:grid-cols-2">
         {!!item.files?.length && <div className="border border-primary/25 p-5"><h3 className="text-primary font-bold mb-3">{fr?'Documents':'Documents'}</h3><Files files={item.files}/></div>}
         {!!item.externalsLinks?.length && <div className="border border-primary/25 p-5"><h3 className="text-primary font-bold mb-3">{fr?'Liens externes':'External links'}</h3><ExternalesLinks links={item.externalsLinks}/></div>}
