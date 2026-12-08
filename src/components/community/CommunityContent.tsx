@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { ICommunityPage } from '../../../types';
 
@@ -80,12 +80,6 @@ export default function CommunityContent({ membershipLink, content }: { membersh
   const fr = selectedLanguage === 'Fr';
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 85, damping: 20 });
-  const sy = useSpring(py, { stiffness: 85, damping: 20 });
-  const rotateX = useTransform(sy, [-1, 1], [16, -16]);
-  const rotateY = useTransform(sx, [-1, 1], [-20, 20]);
   const fields = ["nameFr","nameEn","taglineFr","taglineEn","joinFr","joinEn","expectFr","expectEn","actionFr","actionEn","actionLink"] as const;
   const levels = defaultLevels.map((item, index) => fields.map((field, i) => content?.circles?.[index]?.[field] || item[i]));
   const level = levels[active];
@@ -104,15 +98,15 @@ export default function CommunityContent({ membershipLink, content }: { membersh
       <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="mb-6 font-josefin text-sm text-background">{fr ? content?.diagramLabelFr || 'Explorez les cercles d’engagement' : content?.diagramLabelEn || 'Explore the circles of involvement'}</p>
-          <div className="relative mx-auto aspect-square w-full max-w-[580px]" style={{perspective:1000}} onPointerMove={event => { if (reduced || event.pointerType !== "mouse") return; const rect = event.currentTarget.getBoundingClientRect(); px.set((event.clientX-rect.left)/rect.width*2-1); py.set((event.clientY-rect.top)/rect.height*2-1); }} onPointerLeave={() => {px.set(0);py.set(0);}}>
-            <motion.div className="absolute inset-[4%]" style={{rotateX:reduced ? 0 : rotateX,rotateY:reduced ? 0 : rotateY,transformStyle:"preserve-3d"}}>
+          <div className="relative mx-auto aspect-square w-full max-w-[580px]">
+            <div className="absolute inset-[4%]">
             {levels.map((item, index) => (
-              <motion.button key={item[1]} type="button" aria-pressed={active === index} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(index); }} onFocus={() => setActive(index)} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1, z: reduced ? 0 : index * 16 + (active === index ? 12 : 0) }} transition={{ duration: reduced ? 0 : 0.65, ease: 'easeOut' }} style={{ width: `${100 - index * 19}%`, height: `${100 - index * 19}%`, left: `${index * 9.5}%`, top: `${index * 17}%`, backgroundColor: colors[index], color: index < 3 ? '#184f39' : '#fffff8', boxShadow: '0 9px 0 rgba(24,79,57,0.65), 0 18px 28px rgba(0,0,0,0.18)', border: '1px solid rgba(255,255,248,0.35)' }} className={`absolute flex flex-col items-center rounded-full pt-[3%] text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary ${active === index ? 'ring-4 ring-inset ring-tertiary' : 'hover:ring-2 hover:ring-inset hover:ring-tertiary'} ${index === 4 ? 'justify-center px-1 pt-0' : ''}`}>
+              <motion.button key={item[1]} type="button" aria-pressed={active === index} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(index); }} onFocus={() => setActive(index)} onClick={() => setActive(index)} initial={reduced ? false : { opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduced ? 0 : 0.65, ease: 'easeOut' }} style={{ width: `${100 - index * 19}%`, height: `${100 - index * 19}%`, left: `${index * 9.5}%`, top: `${index * 17}%`, backgroundColor: active === index ? "#febe10" : colors[index], color: active === index || index < 3 ? '#184f39' : '#fffff8', border: '2px solid #13795f' }} className={`absolute transition-colors duration-300 flex flex-col items-center rounded-full pt-[3%] text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary ${active === index ? 'ring-2 ring-inset ring-forest-dark' : 'hover:ring-2 hover:ring-inset hover:ring-tertiary'} ${index === 4 ? 'justify-center px-1 pt-0' : ''}`}>
                 <span className={`font-francoisOne leading-tight ${index === 4 ? 'text-[clamp(9px,1.2vw,15px)]' : 'text-[clamp(12px,2vw,22px)]'}`}>{item[fr ? 0 : 1]}</span>
                 {index !== 4 && <span className="mt-1 font-josefin text-[clamp(9px,1.2vw,13px)]">{item[fr ? 2 : 3]}</span>}
               </motion.button>
             ))}
-            </motion.div>
+            </div>
           </div>
         </div>
         <div aria-live="polite" className="border-t border-background/40 pt-6 lg:border-t-0 lg:border-l lg:pl-10">
