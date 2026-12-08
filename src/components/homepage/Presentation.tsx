@@ -58,8 +58,8 @@ function Presentation({ data }: IProps) {
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
         {fr ? data.eyebrowFr || 'Notre démarche' : data.eyebrowEn || 'Our approach'}
       </p>
-      <h2 className="max-w-6xl font-francoisOne text-3xl uppercase leading-[1.12] text-primary md:text-5xl xl:text-6xl">
-        {headline.map((line, index) => <span key={line} className="block"><span className={index === headline.length - 1 ? 'brand-free-highlight box-decoration-clone px-1' : undefined}>{line}</span></span>)}
+      <h2 className="max-w-6xl font-francoisOne text-3xl uppercase leading-tight text-primary md:text-4xl">
+        {headline.join(' ')}
       </h2>
       <p className="mt-4 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
         {fr ? data.textFr : data.textEn}
@@ -100,7 +100,7 @@ function Presentation({ data }: IProps) {
               ))}
               </motion.div>
               <motion.div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10" style={{x:wordsX,y:wordsY,rotateX,rotateY}}>
-                {floatingKeywords.map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0,left:`${positions[n][0]}%`,top:`${positions[n][1]}%`} : {scale:1,y:[0,-8,0],left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}} transition={{left:{duration:reduceMotion ? 0 : 0.45},top:{duration:reduceMotion ? 0 : 0.45},y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[40%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}}>{word}</motion.span>)}
+                {floatingKeywords.map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0,left:`${positions[n][0]}%`,top:`${positions[n][1]}%`} : {scale:1,y:[0,-8,0],left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}} transition={{left:{duration:reduceMotion ? 0 : 0.45},top:{duration:reduceMotion ? 0 : 0.45},y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[40%] font-francoisOne text-base leading-tight tracking-tight md:text-xl" style={{left:`${positions[n][0]}%`,top:`${positions[n][1]}%`}}><span className="inline box-decoration-clone px-1.5 py-0.5" style={{backgroundColor:['#febe10','#13795f','#c9e4bf','#dd6d48','#f7eb67','#184f39'][n],color:['#184f39','#fffff8','#184f39','#184f39','#184f39','#fffff8'][n]}}>{word}</span></motion.span>)}
               </motion.div>
             </div>
           </div>
