@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity';
 
 export default defineType({
   name: 'subjects',
-  title: 'Subjects',
+  title: 'Themes',
   type: 'document',
   fields: [
     defineField({
@@ -19,7 +19,7 @@ export default defineType({
     }),
     defineField({
       name: 'subjectColor',
-      title: 'Subject Color',
+      title: 'Theme Color',
       type: 'color',
     }),
     defineField({
