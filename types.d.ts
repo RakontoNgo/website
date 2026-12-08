@@ -130,6 +130,8 @@ export interface IHomePresentationSection {
     nameFr: string;
     descriptionEn: string;
     descriptionFr: string;
+    keywordsEn?: string[];
+    keywordsFr?: string[];
     image: SanityImage;
     color: {
       hex: string;
