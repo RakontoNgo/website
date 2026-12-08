@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
-import HoverFadeEffect from '../animated/HoverFadeEffect';
 import ScrollServiceImage from './ScrollServiceImage';
 
 const offers = [
@@ -118,6 +119,7 @@ export default function ServicesContent({
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
   const visibleOffers: EditableService[] = offers.map((offer, index) => ({
     ...offer,
     ...(services[index] || {}),
@@ -145,67 +147,30 @@ export default function ServicesContent({
   });
 
   return (
-    <main className="w-full px-5 md:px-10 xl:px-12 pt-28 pb-12 md:pb-20">
-      <div className="w-full max-w-content mx-auto">
-        <p className="font-josefin uppercase tracking-widest text-primary mb-4">Rakonto</p>
-        <motion.h1
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-          className="font-francoisOne uppercase text-4xl md:text-5xl xl:text-6xl leading-[1.08] text-primary mb-6"
-        >
-          {fr ? 'Collaborer avec nous' : 'Collaborate with us'}
-        </motion.h1>
-        <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="font-josefin text-lg md:text-xl max-w-3xl mb-8"
-        >
-          {fr
-            ? 'Nous mettons nos pratiques artistiques, pédagogiques et audiovisuelles au service d’organisations qui souhaitent créer, transmettre et imaginer autrement.'
-            : 'We bring our artistic, educational and audiovisual practices to organisations seeking new ways to create, communicate and imagine.'}
-        </motion.p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {visibleOffers.map((offer, index) => (
-            <motion.div
-              key={offer.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.6, delay: reduceMotion ? 0 : (index % 2) * 0.12 }}
-              className="group relative overflow-hidden bg-primary/10"
-            >
-              <div className="relative aspect-[3/4] w-full">
-                {offer.image ? (
-                  <HoverFadeEffect
-                    compact
-                    flushCorners
-                    link={`#service-${index + 1}`}
-                    itemId={offer.id}
-                    backgroundImage={offer.image.src}
-                    altImage={offer.image.alt}
-                    className="h-full w-full"
-                  >
-                    <span className="font-francoisOne text-lg md:text-2xl text-primary">
-                      {fr ? 'Découvrir' : 'Explore'} →
-                    </span>
-                  </HoverFadeEffect>
-                ) : (
-                  <Link href={`#service-${index + 1}`} className="absolute inset-0 bg-primary/15" aria-label={fr ? offer.titleFr : offer.titleEn} />
-                )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 pt-16 md:p-7 md:pt-24">
-                  <p className="font-josefin text-sm text-white/80 mb-2">0{index + 1}</p>
-                  <h2 className="font-francoisOne text-base sm:text-lg xl:text-xl text-white leading-tight">
-                    {fr ? offer.titleFr : offer.titleEn}
-                  </h2>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+    <main className="w-full">
+      <section id="rakonto-services-hero" className="bg-primary text-background pt-28 pb-12 md:pb-16">
+        <div className="max-w-content mx-auto px-5 md:px-10 xl:px-12">
+          <p className="font-josefin uppercase tracking-widest text-sm mb-4">Rakonto / Collaborate</p>
+          <motion.h1 initial={reduceMotion ? false : {y:30}} animate={{y:0}} transition={{duration:0.7}} className="font-francoisOne uppercase text-[clamp(2.5rem,6vw,6rem)] leading-none mb-5">{fr ? 'Collaborer avec nous' : 'Collaborate with us'}</motion.h1>
+          <p className="font-josefin text-lg md:text-xl max-w-3xl">{fr ? 'Des expertises artistiques, pédagogiques et audiovisuelles pour vos projets, organisations et événements.' : 'Artistic, educational and audiovisual expertise for your projects, organisations and events.'}</p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-center">
+            <div>
+              {visibleOffers.map((offer,index) => <Link key={offer.id} href={`#service-${index+1}`} onMouseEnter={()=>setActive(index)} onFocus={()=>setActive(index)} className={`group block border-t border-background/35 py-4 transition-colors ${active===index?'text-[#febe10]':'text-background'}`}>
+                <div className="flex items-center gap-4"><span className="font-josefin text-sm">0{index+1}</span><span className="flex-1 font-francoisOne text-2xl md:text-3xl leading-tight">{fr?offer.titleFr:offer.titleEn}</span><span className="text-2xl transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span></div>
+                <motion.div initial={false} animate={{height:active===index?'auto':0}} transition={{duration:reduceMotion?0:0.3}} className="overflow-hidden"><p className="pl-9 pt-3 font-josefin text-base text-background">{fr?offer.textFr:offer.textEn}</p></motion.div>
+              </Link>)}
+              <div className="border-t border-background/35 pt-6"><Link href="/contact" className="inline-flex bg-[#febe10] text-[#184f39] px-5 py-3 font-josefin font-bold hover:bg-background transition-colors">{fr?'Parlons de votre projet':'Discuss your project'} ↗</Link></div>
+            </div>
+            <div className="relative aspect-[5/4] hidden lg:block">
+              <div className="absolute inset-[5%] border-2 border-[#febe10] rotate-3"/>
+              {visibleOffers.map((offer,index)=>offer.image && <motion.div key={offer.id} initial={false} animate={{opacity:active===index?1:0,scale:active===index?1:0.96,rotate:active===index?-2:2}} transition={{duration:reduceMotion?0:0.45}} className="absolute inset-[5%] overflow-hidden"><Image src={offer.image.src} alt={offer.image.alt} fill sizes="40vw" className="object-cover"/></motion.div>)}
+              <span className="absolute bottom-0 right-0 bg-[#febe10] text-[#184f39] font-francoisOne text-3xl px-4 py-2">0{active+1}</span>
+            </div>
+          </div>
         </div>
-
-        <div className="mt-16 md:mt-24 space-y-16 md:space-y-24">
+      </section>
+      <div className="w-full max-w-content mx-auto px-5 md:px-10 xl:px-12 pb-20">
+        <div className="mt-16 md:mt-24 space-y-20 md:space-y-28">
           {visibleDetails.map((detail, index) => (
             <motion.section
               key={detail.headlineEn}
@@ -214,24 +179,24 @@ export default function ServicesContent({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
               id={`service-${index + 1}`}
-              className="scroll-mt-24 grid gap-6 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
+              className="scroll-mt-24 border-t border-primary/30 pt-10 grid gap-6 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
               <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-2' : ''}`}>
                 <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
                   {fr ? 'Notre expertise' : 'Our expertise'} / 0{index + 1}
                 </p>
-                <h2 className="font-francoisOne text-3xl md:text-4xl text-primary mb-5 leading-tight">
+                <h2 className="font-francoisOne text-3xl md:text-5xl text-primary mb-5 leading-tight">
                   {fr ? visibleOffers[index].titleFr : visibleOffers[index].titleEn}
                 </h2>
                 <p className="font-josefin text-xl md:text-2xl leading-relaxed mb-7">
                   {fr ? detail.headlineFr : detail.headlineEn}
                 </p>
                 <p className="leading-relaxed mb-5">{fr ? detail.audienceFr : detail.audienceEn}</p>
-                <div className="space-y-5 mb-8">
+                <details className="mb-8 border-y border-primary/25 py-4"><summary className="cursor-pointer font-francoisOne text-primary">{fr ? "Notre approche" : "Our approach"} +</summary><div className="space-y-5 mt-4">
                   {(fr ? detail.bodyFr : detail.bodyEn).map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                </div>
+                </div></details>
                 <h3 className="font-francoisOne text-xl text-primary mb-4">{fr ? 'Ce que nous proposons' : 'What we offer'}</h3>
                 <ul className="space-y-3 mb-8">
                   {(fr ? detail.formatsFr : detail.formatsEn).map((format) => (
@@ -244,7 +209,7 @@ export default function ServicesContent({
                 <p className="leading-relaxed mb-7">{fr ? detail.noteFr : detail.noteEn}</p>
                 <Link
                   href={detail.actionLink || `/contact?service=${['communication', 'training', 'futures', 'audiovisual'][index]}`}
-                  className="rakonto-button-text"
+                  className="rakonto-button rakonto-button-primary"
                 >
                   {fr ? detail.actionFr : detail.actionEn}
                   <span aria-hidden="true">→</span>
@@ -268,12 +233,12 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-16 md:mt-24 bg-secondary/30 border-l-4 border-primary pl-6 pr-4 py-6 md:pl-12 md:pr-32 md:py-10 brand-collaborate-accent"
+          className="mt-16 md:mt-24 bg-primary text-background pl-6 pr-4 py-10 md:pl-12 md:pr-32 md:py-16"
         >
-          <p className="font-josefin uppercase tracking-widest text-primary mb-4">
+          <p className="font-josefin uppercase tracking-widest text-[#febe10] mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
           </p>
-          <h2 className="font-francoisOne text-3xl md:text-4xl text-primary mb-6 leading-tight">
+          <h2 className="font-francoisOne text-3xl md:text-5xl text-background mb-6 leading-tight">
             {fr ? 'Plus qu’un prestataire.' : 'More than a service provider.'}
           </h2>
           <p className="font-josefin text-lg leading-relaxed max-w-3xl mb-8">
