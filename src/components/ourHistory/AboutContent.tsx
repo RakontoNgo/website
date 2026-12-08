@@ -113,6 +113,10 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   </section>;
 }
 
+function ReactWord({word,reduced}:{word:string;reduced:boolean}) {
+  return <span className="inline-block align-bottom overflow-hidden pb-[0.08em] mr-[0.22em]"><motion.span className="inline-block origin-bottom-left" variants={{hidden:reduced ? {y:0,rotate:0,scale:1} : {y:'110%',rotate:9,scale:0.85},visible:{y:0,rotate:0,scale:1,transition:{duration:reduced ? 0 : 0.75,ease:[0.16,1,0.3,1]}}}}>{word}</motion.span></span>;
+}
+
 function HomePhoto({ image, className, caption }: { image?: SanityImage; className: string; caption: string }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -166,8 +170,14 @@ export default function AboutContent({ banner, sections, roots, mission, history
       <section className="relative bg-primary text-background py-16 md:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:"178px 237px",backgroundAttachment:"fixed",backgroundPosition:"0 0",opacity:0.08}}/>
         <div className={`${inner} relative`}>
-          <motion.h2 initial={reduced ? false : { y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduced ? 0 : 0.9, ease: 'easeOut' }} className="font-francoisOne max-w-6xl text-[clamp(2.2rem,5.8vw,6rem)] leading-[1.06] tracking-tight">
-            {fr ? 'Entre ' : 'Somewhere between an '}<span className="text-[#febe10]">{fr ? 'collectif artistique' : 'artistic collective'}</span>{fr ? ', ' : ', an '}<span className="text-[#febe10]">{fr ? 'espace pédagogique' : 'educational space'}</span>{fr ? ' et ' : ' and a '}<span className="text-[#febe10]">{fr ? 'maison de production.' : 'production house.'}</span>
+          <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{hidden:{},visible:{transition:{staggerChildren:reduced ? 0 : 0.085}}}} className="font-francoisOne max-w-6xl text-[clamp(2.2rem,5.8vw,6rem)] leading-[1.06] tracking-tight">
+            {[
+              {text:fr ? 'Entre' : 'Somewhere between an',accent:false},
+              {text:fr ? 'collectif artistique,' : 'artistic collective,',accent:true},
+              {text:fr ? 'espace pédagogique' : 'an educational space',accent:true},
+              {text:fr ? 'et' : 'and a',accent:false},
+              {text:fr ? 'maison de production.' : 'production house.',accent:true},
+            ].map(phrase => <span key={phrase.text} className={phrase.accent ? 'text-[#febe10]' : 'text-background'}>{phrase.text.split(' ').map(word => <ReactWord key={word} word={word} reduced={Boolean(reduced)} />)}{' '}</span>)}
           </motion.h2>
           {sections[0] && <motion.div initial={reduced ? false : { y: 28 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, ease: 'easeOut' }} className="ml-auto mt-10 md:mt-16 max-w-2xl text-lg [&_p]:!text-background [&_a]:!text-background"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
