@@ -9,7 +9,7 @@ const options = [
 ];
 
 export default function TypographyPreview() {
-  const [choice, setChoice] = useState('original');
+  const [choice, setChoice] = useState('contemporary');
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('typography');
