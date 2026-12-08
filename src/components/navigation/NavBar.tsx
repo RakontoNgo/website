@@ -98,7 +98,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
             )}
             {item.nameEn !== 'Explore' && !isStory && (
               <Link href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-nav-link">
-                {/^\/articles\/?$/.test(item.link) ? (selectedLanguage === 'Fr' ? 'Le journal' : 'Journal') : (selectedLanguage === 'Fr' ? item.nameFr : item.nameEn)}
+                {selectedLanguage === 'Fr' ? (/^\/articles\/?$/.test(item.link) && 'Le journal' || item.nameFr) : (/^\/articles\/?$/.test(item.link) && 'Journal' || item.nameEn)}
               </Link>
             )}
           </div>
