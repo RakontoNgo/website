@@ -48,12 +48,18 @@ function Presentation({ data }: IProps) {
             <div className="relative z-10 flex flex-col gap-3 py-12 lg:order-2 lg:gap-7">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
-                  <motion.button type="button" aria-expanded={active === index} aria-controls="approach-description" onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
+                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
                   {active === index && <div aria-hidden="true" className="pointer-events-none relative flex flex-wrap gap-x-4 gap-y-1 pb-2 lg:absolute lg:inset-0 lg:block">
                     {(keywords[index] || []).map((word, n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-6,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="font-josefin text-xs font-bold text-quaternary lg:absolute lg:whitespace-nowrap lg:text-sm" style={{left:['4%','53%','16%','66%'][n],top:['-17px','-23px','100%','105%'][n]}}>{word}</motion.span>)}
                   </div>}
+                  <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
+                    <div className="pb-3 pt-7 pl-3">
+                      <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? item.descriptionFr : item.descriptionEn}</p>
+                      {active === index && item.nameFr === 'Création' && <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant"/>}
+                    </div>
+                  </motion.div>
                 </div>
               ))}
             </div>
@@ -69,10 +75,7 @@ function Presentation({ data }: IProps) {
               ))}
             </div>
           </div>
-          <div id="approach-description" className="mt-5 max-w-3xl border-t border-primary/30 pt-5 lg:ml-auto lg:w-[53%]">
-            <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? current.descriptionFr : current.descriptionEn}</p>
-            {current.nameFr === 'Création' && <LinkButton className="mt-5" textEn="Artistic Grant" textFr="Bourse Artistique" link="/offers" query="artisticGrant"/>}
-          </div>
+>
         </div>
       )}
     </SectionContainer>
