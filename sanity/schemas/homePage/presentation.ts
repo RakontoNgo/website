@@ -7,8 +7,8 @@ export default defineType({
   fields: [
     defineField({ name: 'eyebrowEn', title: 'Section label EN', type: 'string' }),
     defineField({ name: 'eyebrowFr', title: 'Section label FR', type: 'string' }),
-    defineField({ name: 'headlineEn', title: 'Headline (one line per row) EN', type: 'text' }),
-    defineField({ name: 'headlineFr', title: 'Headline (one line per row) FR', type: 'text' }),
+    defineField({ name: 'headlineEn', title: 'What we do — Main headline EN', description: 'Edit the large headline above the three activities. Use a new line for each displayed line.', type: 'text', rows: 3 }),
+    defineField({ name: 'headlineFr', title: 'What we do — Main headline FR', description: 'Modifier le grand titre au-dessus des trois activités. Un retour à la ligne par ligne affichée.', type: 'text', rows: 3 }),
     defineField({
       name: 'textEn',
       title: 'Rakonto description EN',
