@@ -103,8 +103,8 @@ interface EditableService {
   id: string;
   titleEn: string;
   titleFr: string;
-  textEn: string;
-  textFr: string;
+  textEn?: string;
+  textFr?: string;
   shortDescriptionFr?: string;
   shortDescriptionEn?: string;
   image?: ServiceImage;
