@@ -95,8 +95,8 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   const secondX = useTransform(scrollYProgress, [0, 1], ['12%', '-12%']);
   const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
   return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
-    <div className={`relative isolate overflow-hidden flex items-center justify-center ${reduced ? 'min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
-      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center ${reduced ? 'text-4xl md:text-6xl px-5' : 'absolute inset-x-0 flex flex-col justify-center gap-5 md:gap-8 text-[clamp(2.8rem,8.5vw,10rem)]'}`}>
+    <div className={`relative isolate overflow-hidden flex items-center justify-center brand-lens-texture ${reduced ? 'min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
+      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center ${reduced ? 'text-4xl md:text-6xl px-5' : 'absolute inset-x-0 flex flex-col justify-center gap-5 md:gap-8 text-[clamp(3.5rem,12vw,14rem)]'}`}>
         <motion.span aria-hidden="true" className={`block text-[#febe10] ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : firstX}}>{title}</motion.span>
         <motion.span aria-hidden="true" className={`block text-background ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : secondX}}>{title}</motion.span>
         <motion.span aria-hidden="true" className={`block text-[#febe10] ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : firstX}}>{title}</motion.span>
