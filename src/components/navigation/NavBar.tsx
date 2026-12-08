@@ -66,7 +66,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
       </Link>
 
       {/* DESKTOP NAVBAR */}
-      <div className="font-josefin  items-center  space-x-4 hidden md:flex">
+      <div className="font-josefin  items-center  space-x-4 hidden xl:flex">
         <LinkButton
           link="/community"
           textEn="Join the community"
@@ -84,21 +84,9 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
             <Link href="/festivals/our-little-secret" onClick={() => setFestivalsOpen(false)} className="block px-4 py-3 text-primary hover:bg-apple-light">{selectedLanguage === 'Fr' ? 'Notre petit secret' : 'Our little secret'}</Link>
           </div></div>}
         </div>}
-            {item.nameEn === 'Explore' ? (
-              <button
-                onClick={() => setIsOverlayOpen(true)}
-                type="button"
-                aria-label={selectedLanguage === 'Fr' ? 'Ouvrir le menu' : 'Open menu'}
-                aria-expanded={isOverlayOpen}
-                className="uppercase flex flex-col space-y-1 group hover:bg-primary active:scale-95 transition-all h-10 w-10 items-center justify-center rounded-full border border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                <span className="h-[1px] w-4 bg-primary group-hover:bg-background" />
-                <span className="h-[1px] w-4 bg-primary group-hover:bg-background" />
-                <span className="h-[1px] w-4 bg-primary group-hover:bg-background" />
-
-                {/* {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn} */}
-              </button>
-            ) : null}
+            {item.nameEn === 'Explore' && !desktopNavLinks.some(link => /^\/articles\/?$/.test(link.link)) && (
+              <Link href="/articles" aria-current={isCurrent('/articles') ? 'page' : undefined} className="rakonto-nav-link">{selectedLanguage === 'Fr' ? 'Le journal' : 'Journal'}</Link>
+            )}
             {item.nameEn !== 'Explore' && isStory && (
               <div className="relative group overflow-visible" onMouseEnter={() => setStoryOpen(true)} onMouseLeave={() => setStoryOpen(false)}>
                 <div className="flex items-center gap-1">
@@ -110,7 +98,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
             )}
             {item.nameEn !== 'Explore' && !isStory && (
               <Link href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-nav-link">
-                {selectedLanguage === 'Fr' ? item.nameFr : item.nameEn}
+                {/^\/articles\/?$/.test(item.link) ? (selectedLanguage === 'Fr' ? 'Le journal' : 'Journal') : (selectedLanguage === 'Fr' ? item.nameFr : item.nameEn)}
               </Link>
             )}
           </div>
@@ -120,7 +108,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
       </div>
 
       {/* MOBILE BUTTON*/}
-      <div className="flex md:hidden items-start text-primary">
+      <div className="flex xl:hidden items-start text-primary">
         <div className="text-sm mr-2">
           <LangButton />
         </div>
