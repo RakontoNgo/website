@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity';
 
 export default defineType({
   name: 'projectsCategories',
-  title: 'Projects Categories',
+  title: 'Artistic fields',
   type: 'document',
   fields: [
     defineField({
