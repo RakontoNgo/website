@@ -53,6 +53,25 @@ function Photo({ image, className }: { image?: SanityImage; className: string })
   return <div className={`relative overflow-hidden ${className}`}><Image src={urlForImage(image.asset).width(1600).url()} alt={image.alt || ''} fill className="object-cover" sizes="(max-width: 768px) 100vw, 60vw" /></div>;
 }
 
+function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 112px', 'end end'] });
+  const scale = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [1, 1, 0.37, 0.25]);
+  const photoY = useTransform(scrollYProgress, [0, 0.75, 1], ['0%', '0%', '-12%']);
+  const textX = useTransform(scrollYProgress, [0, 1], ['12%', '-24%']);
+  const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
+  return <section ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
+    <div className={`relative isolate overflow-hidden flex items-center justify-center ${reduced ? 'min-h-[65vh] flex-col gap-6 py-8' : 'sticky top-28 h-[calc(100svh-112px)]'}`}>
+      <motion.h1 style={{x:reduced ? 0 : textX}} className={`font-francoisOne text-[#febe10] leading-none tracking-tight ${reduced ? 'text-4xl md:text-6xl text-center px-5' : 'absolute left-0 whitespace-nowrap text-[clamp(4rem,13vw,14rem)]'}`}>{title}</motion.h1>
+      {image?.asset && <motion.div style={{scale:reduced ? 1 : scale,y:reduced ? 0 : photoY}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
+        <Image src={urlForImage(image.asset).width(2200).url()} alt={image.alt || ''} fill priority sizes="100vw" className="object-cover"/>
+      </motion.div>}
+      {!reduced && <div className="pointer-events-none absolute bottom-5 right-6 z-20 bg-primary px-3 py-2 text-xs uppercase tracking-widest text-background">{fr ? 'Défiler' : 'Scroll'} ↓</div>}
+    </div>
+  </section>;
+}
+
 function HomePhoto({ image, className, caption }: { image?: SanityImage; className: string; caption: string }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -102,10 +121,8 @@ export default function AboutContent({ banner, sections, roots, mission, history
   const group = (member: ITeam) => member.teamGroup || 'other';
   return (
     <main className="w-full pt-28 font-josefin">
+      <StoryHero image={banner.introImage} fr={fr} />
       <section className={`${inner} pb-12 md:pb-20`}>
-        <p className={`${label} text-primary`}>{fr ? 'À propos — Association indépendante' : 'About us — An independent nonprofit'}</p>
-        <motion.h1 initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="font-francoisOne text-3xl sm:text-4xl md:text-[clamp(1.6rem,3.3vw,3.5rem)] uppercase text-primary leading-[1.1] lg:whitespace-nowrap mb-8">{fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.'}</motion.h1>
-        <motion.div initial={reduced ? false : { clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.2, ease: 'easeInOut' }}><Photo image={banner.introImage} className="aspect-[16/9] md:aspect-[21/9]" /></motion.div>
         <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</motion.h2>
           {sections[0] && <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.15, ease: 'easeOut' }} className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
