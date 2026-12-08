@@ -92,23 +92,23 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
   }, [reduced]);
   const veil = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [0, 0, 0.48, 0.65]);
   const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
-  return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
-    <div className={`isolate overflow-hidden flex items-center justify-center bg-primary ${reduced ? 'relative min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.08}}/>
-      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center z-[1] ${reduced ? 'relative text-4xl md:text-6xl px-5 text-[#febe10]' : 'absolute inset-x-0 flex flex-col justify-center gap-1 md:gap-2 text-[clamp(2.6rem,9vw,10rem)]'}`}>
+  return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-[#febe10]' : 'relative h-[180svh] md:h-[210svh] bg-[#febe10]'}>
+    <div className={`isolate overflow-hidden flex items-center justify-center bg-[#febe10] ${reduced ? 'relative min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.16}}/>
+      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center z-[1] ${reduced ? 'relative text-4xl md:text-6xl px-5 text-primary' : 'absolute inset-x-0 flex flex-col justify-center gap-1 md:gap-2 text-[clamp(2.6rem,9vw,10rem)]'}`}>
         {reduced ? title : [
-          {id:'top',color:'text-[#febe10]',reverse:false},
-          {id:'middle',color:'text-background',reverse:true},
-          {id:'bottom',color:'text-[#febe10]',reverse:false},
+          {id:'top',color:'text-primary',reverse:false},
+          {id:'middle',color:'text-forest-dark',reverse:true},
+          {id:'bottom',color:'text-primary',reverse:false},
         ].map(row => <motion.span key={row.id} aria-hidden="true" className={`flex w-max shrink-0 whitespace-nowrap ${row.color}`} initial={{x:row.reverse ? '0%' : '-50%'}} animate={{x:row.reverse ? '-50%' : '0%'}} transition={{duration:55,delay:row.id === 'bottom' ? -4.7 : 0,repeat:Infinity,ease:'linear'}}>
           {['a','b','c','d','e','f','g','h'].map(copy => <span key={copy} className="shrink-0 pr-[0.4em]">{title}</span>)}
         </motion.span>)}
       </h1>
       {image?.asset && <motion.div ref={photoRef} style={{scale:reduced ? 1 : scale}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
         <Image src={urlForImage(image.asset).width(2200).url()} alt={image.alt || ''} fill priority sizes="100vw" className="object-cover"/>
-        <motion.div aria-hidden="true" className="absolute inset-0 bg-primary" style={{opacity:reduced ? 0 : veil}}/>
+        <motion.div aria-hidden="true" className="absolute inset-0 bg-[#febe10]" style={{opacity:reduced ? 0 : veil}}/>
       </motion.div>}
-      {!reduced && <div className="pointer-events-none absolute bottom-5 right-6 z-20 bg-primary px-3 py-2 text-xs uppercase tracking-widest text-background">{fr ? 'Défiler' : 'Scroll'} ↓</div>}
+      {!reduced && <div className="pointer-events-none absolute bottom-5 right-6 z-20 bg-[#febe10] px-3 py-2 text-xs uppercase tracking-widest text-forest-dark">{fr ? 'Défiler' : 'Scroll'} ↓</div>}
     </div>
   </section>;
 }
@@ -163,21 +163,20 @@ export default function AboutContent({ banner, sections, roots, mission, history
   return (
     <main className="w-full font-josefin">
       <StoryHero image={banner.introImage} fr={fr} />
-      <section className={`${inner} pb-8 md:pb-12`}>
+      <section className={`${inner} pb-12 md:pb-20`}>
         <div className="grid md:grid-cols-2 items-start gap-6 md:gap-12 mt-10">
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary`}>{fr ? 'Entre collectif artistique, espace pédagogique et maison de production.' : 'Somewhere between an artistic collective, an educational space and a production house.'}</motion.h2>
           {sections[0] && <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.15, ease: 'easeOut' }} className="[&>div]:!mt-0 [&>div]:!pt-0 [&_p:first-child]:!mt-0"><Body blockEn={sections[0].TextEn} blockFr={sections[0].textFr} /></motion.div>}
         </div>
       </section>
-      <section id="vision" className="scroll-mt-28 bg-background text-textColor pb-12 md:pb-20">
+      <section id="vision" className="scroll-mt-28 bg-primary text-background brand-lens-texture py-12 md:py-20">
         <div className={inner}>
-          <div className="border-t border-primary/20 pt-10 md:pt-12">
-          <p className={`${label} text-primary`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
-          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-forest-dark">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
+          <p className={`${label} text-yellow-300`}>01 / {fr ? 'Notre vision' : 'Our vision'}</p>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
           <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
             <div className="flex justify-center">
               <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
-                <g fill="none" stroke="#13795f" strokeWidth="2.5">
+                <g fill="none" stroke="#91c98c" strokeWidth="2.5">
                   <motion.ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0 }} />
                   <motion.ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.2 }} />
                   <motion.ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4 }} />
@@ -190,7 +189,6 @@ export default function AboutContent({ banner, sections, roots, mission, history
               </svg>
             </div>
             <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.2, ease: 'easeOut' }}><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></motion.div>
-          </div>
           </div>
         </div>
       </section>
