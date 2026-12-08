@@ -35,7 +35,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const [overHero, setOverHero] = useState(false);
   useEffect(() => {
     const update = () => {
-      const hero = document.getElementById(pathname === '/ourhistory' ? 'rakonto-story-hero' : 'rakonto-home-hero');
+      const hero = document.getElementById(pathname === '/ourhistory' ? 'vision' : 'rakonto-home-hero');
       setOverHero((pathname === '/' || pathname === '/ourhistory') && Boolean(hero && hero.getBoundingClientRect().bottom > 64));
     };
     update();
