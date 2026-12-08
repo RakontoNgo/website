@@ -91,15 +91,20 @@ function StoryHero({ image, fr }: { image: SanityImage; fr: boolean }) {
     return () => {window.removeEventListener('pointermove',move);cancelAnimationFrame(frame);photo.style.maskImage='none';trail.current=[];};
   }, [reduced]);
   const veil = useTransform(scrollYProgress, [0, 0.12, 0.75, 1], [0, 0, 0.48, 0.65]);
-  const firstX = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
-  const secondX = useTransform(scrollYProgress, [0, 1], ['12%', '-12%']);
+  const firstX = useTransform(scrollYProgress, [0, 1], ['-50%', '-25%']);
+  const secondX = useTransform(scrollYProgress, [0, 1], ['-25%', '-50%']);
   const title = fr ? 'Imaginer d’autres futurs depuis 2019.' : 'Imagining other futures since 2019.';
   return <section id="rakonto-story-hero" ref={ref} className={reduced ? 'relative bg-primary' : 'relative h-[180svh] md:h-[210svh] bg-primary'}>
-    <div className={`relative isolate overflow-hidden flex items-center justify-center brand-lens-texture ${reduced ? 'min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
-      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center ${reduced ? 'text-4xl md:text-6xl px-5' : 'absolute inset-x-0 flex flex-col justify-center gap-5 md:gap-8 text-[clamp(3.5rem,12vw,14rem)]'}`}>
-        <motion.span aria-hidden="true" className={`block text-[#febe10] ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : firstX}}>{title}</motion.span>
-        <motion.span aria-hidden="true" className={`block text-background ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : secondX}}>{title}</motion.span>
-        <motion.span aria-hidden="true" className={`block text-[#febe10] ${reduced ? "" : "whitespace-nowrap"}`} style={{x:reduced ? 0 : firstX}}>{title}</motion.span>
+    <div className={`isolate overflow-hidden flex items-center justify-center bg-primary ${reduced ? 'relative min-h-[65vh] flex-col gap-6 pt-24 pb-8' : 'sticky top-0 h-[100svh]'}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{backgroundImage:"url('/brand/pattern-apple-tile.svg')",backgroundSize:'178px 237px',opacity:0.22}}/>
+      <h1 aria-label={title} className={`font-francoisOne leading-[0.95] tracking-tight text-center z-[1] ${reduced ? 'relative text-4xl md:text-6xl px-5 text-[#febe10]' : 'absolute inset-x-0 flex flex-col justify-center gap-5 md:gap-8 text-[clamp(3.5rem,12vw,14rem)]'}`}>
+        {reduced ? title : [
+          {id:'top',color:'text-[#febe10]',x:firstX},
+          {id:'middle',color:'text-background',x:secondX},
+          {id:'bottom',color:'text-[#febe10]',x:firstX},
+        ].map(row => <motion.span key={row.id} aria-hidden="true" className={`flex w-max shrink-0 whitespace-nowrap ${row.color}`} style={{x:row.x}}>
+          {['a','b','c','d'].map(copy => <span key={copy} className="shrink-0 pr-[0.4em]">{title}</span>)}
+        </motion.span>)}
       </h1>
       {image?.asset && <motion.div ref={photoRef} style={{scale:reduced ? 1 : scale}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
         <Image src={urlForImage(image.asset).width(2200).url()} alt={image.alt || ''} fill priority sizes="100vw" className="object-cover"/>
