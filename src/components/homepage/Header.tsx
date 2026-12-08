@@ -22,6 +22,7 @@ function Header({ data, gallery = [] }: IProps) {
   const [variant, setVariant] = useState('editorial');
   useEffect(() => { const saved = sessionStorage.getItem('rakonto-hero-preview'); if (saved && ['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'].includes(saved)) setVariant(saved); }, []);
   const reduced = useReducedMotion();
+  useEffect(() => { document.body.dataset.heroPreview = variant; return () => { delete document.body.dataset.heroPreview; }; }, [variant]);
   const headline = (fr ? data.headlineFr || 'Imaginons\ndes futurs\ndésirables' : data.headlineEn || 'Envisioning\ndesirable\nfutures').split('\n').filter(line => line.trim());
   const entrance = (delay: number, x = 0, y = 24) => ({
     initial: reduced ? false as const : { opacity: 0, x, y },
@@ -29,10 +30,10 @@ function Header({ data, gallery = [] }: IProps) {
     transition: { duration: reduced ? 0 : 0.75, delay: reduced ? 0 : delay },
   });
 
-  const selector = <aside className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-24px)] border border-[#184f39] bg-[#fffff8] p-2 text-xs text-[#184f39] shadow-lg sm:bottom-3"><details><summary className="cursor-pointer font-bold">Hero Lab · {variant}</summary><div className="mt-2 flex max-w-[320px] flex-wrap gap-1">{['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'].map(option => <button key={option} type="button" aria-pressed={variant === option} className={`border border-[#184f39] px-2 py-2 capitalize ${variant === option ? 'bg-[#184f39] text-white' : ''}`} onClick={() => { setVariant(option); sessionStorage.setItem('rakonto-hero-preview', option); }}>{option}</button>)}</div></details></aside>;
+  const selector = <aside className="fixed bottom-28 right-3 sm:bottom-3 z-[9998] max-w-[calc(100vw-24px)] border border-[#184f39] bg-[#fffff8] p-2 text-xs text-[#184f39] shadow-lg"><details><summary className="cursor-pointer font-bold">Hero Lab · {variant}</summary><div className="mt-2 flex max-w-[320px] flex-wrap gap-1">{['original', 'editorial', 'cinematic', 'collage', 'manifesto', 'archive'].map(option => <button key={option} type="button" aria-pressed={variant === option} className={`border border-[#184f39] px-2 py-2 capitalize ${variant === option ? 'bg-[#184f39] text-white' : ''}`} onClick={() => { setVariant(option); sessionStorage.setItem('rakonto-hero-preview', option); }}>{option}</button>)}</div></details></aside>;
   if (variant !== 'original') return <><HeroLab variant={variant} data={data} fr={fr} headline={headline} photos={gallery.filter(image => image?.asset).slice(0, 12).map(image => urlForImage(image.asset).width(1400).url())} />{selector}</>;
   return (
-    <><section className="w-full bg-background px-5 pt-28 pb-12 md:px-10 md:pb-20 xl:px-12">
+    <><section id="rakonto-home-hero" className="w-full bg-background px-5 pt-28 pb-12 md:px-10 md:pb-20 xl:px-12">
       <div className="mx-auto max-w-content">
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-0">
           <div className="relative z-10 lg:pr-8">
