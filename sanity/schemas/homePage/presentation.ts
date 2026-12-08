@@ -56,6 +56,22 @@ export default defineType({
               type: 'text',
             }),
             defineField({
+              name: 'keywordsEn',
+              title: 'Floating keywords EN',
+              description: 'Words or short phrases floating around the photograph (up to six).',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (Rule) => Rule.max(6),
+            }),
+            defineField({
+              name: 'keywordsFr',
+              title: 'Mots-clés flottants FR',
+              description: 'Mots ou expressions courtes autour de la photographie (six maximum).',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (Rule) => Rule.max(6),
+            }),
+            defineField({
               name: 'image',
               title: 'Image',
               type: 'image',
