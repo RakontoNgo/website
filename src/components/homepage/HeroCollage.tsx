@@ -24,7 +24,7 @@ function OrbitPhoto({ src, angle, phase }: { src: string; angle: number; phase: 
   </motion.div>;
 }
 
-export default function HeroCollage({ photos, headline, subtitle }: { photos: string[]; headline: string[]; subtitle: string }) {
+export default function HeroCollage({ photos, headline }: { photos: string[]; headline: string[] }) {
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -124,7 +124,6 @@ export default function HeroCollage({ photos, headline, subtitle }: { photos: st
       </motion.h1>
       <div className="relative z-10 grid grid-cols-3 gap-2 lg:hidden">{images.slice(0,3).map(src=><div key={src} className="relative aspect-[3/4]"><Image src={src} alt="" fill sizes="33vw" className="object-cover"/></div>)}</div>
     </div>
-    <motion.p initial={reduced ? false : {y:22}} animate={{y:0}} transition={{duration:0.8,delay:reduced ? 0 : 0.45}} className="relative z-40 mx-auto mt-5 max-w-xl text-center text-lg font-bold md:text-2xl">{subtitle}</motion.p>
     <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full"/>
   </div>;
 }
