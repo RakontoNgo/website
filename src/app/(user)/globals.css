@@ -382,13 +382,13 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-preview='manifesto']) .rakonto-nav-over-hero .relative > span.bg-primary { background-color: #fffff8; }
 body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-preview='manifesto']) .rakonto-nav-over-hero .rakonto-button-primary { background: #fffff8; color: #13795f; border-color: #fffff8; }
 
-/* Story hero navigation stays green until the pinned scene ends. */
-.rakonto-nav-over-story { color: #184f39; }
-.rakonto-nav-over-story > a:first-child img { filter: none; }
+/* Story hero navigation stays light until the pinned scene ends. */
+.rakonto-nav-over-story { color: #fffff8; }
+.rakonto-nav-over-story > a:first-child img { filter: brightness(0) invert(1); }
 .rakonto-nav-over-story .rakonto-nav-link,
 .rakonto-nav-over-story button.text-primary,
-.rakonto-nav-over-story > .text-primary { color: #184f39; }
-.rakonto-nav-over-story button.border-primary { border-color: #184f39; }
+.rakonto-nav-over-story > .text-primary { color: #fffff8; }
+.rakonto-nav-over-story button.border-primary { border-color: #fffff8; }
 .rakonto-nav-over-story button > span.bg-primary,
-.rakonto-nav-over-story .relative > span.bg-primary { background-color: #184f39; }
-.rakonto-nav-over-story .rakonto-button-primary { background: #184f39; color: #fffff8; border-color: #184f39; }
+.rakonto-nav-over-story .relative > span.bg-primary { background-color: #fffff8; }
+.rakonto-nav-over-story .rakonto-button-primary { background: #fffff8; color: #13795f; border-color: #fffff8; }
