@@ -21,7 +21,7 @@ const getServicePreviewImages = groq`
 
 const getEditableServices = groq`
   *[_type == "serviceOffer"] | order(orderPlace asc) {
-    _id, titleFr, titleEn, descriptionFr, descriptionEn, image, headlineEn, headlineFr, audienceEn, audienceFr, noteEn, noteFr, actionEn, actionFr, bodyEn, bodyFr, formatsEn, formatsFr, actionLink
+    _id, titleFr, titleEn, descriptionFr, descriptionEn, shortDescriptionFr, shortDescriptionEn, image, headlineEn, headlineFr, audienceEn, audienceFr, noteEn, noteFr, actionEn, actionFr, bodyEn, bodyFr, formatsEn, formatsFr, actionLink
   }
 `;
 
@@ -42,6 +42,8 @@ interface SanityService {
   _id: string;
   titleFr: string;
   titleEn: string;
+  shortDescriptionFr?: string;
+  shortDescriptionEn?: string;
   descriptionFr: string;
   descriptionEn: string;
   image?: { asset?: { _ref: string }; alt?: string };
@@ -80,8 +82,8 @@ export default async function ServicesPage() {
     },
     titleFr: service.titleFr,
     titleEn: service.titleEn,
-    textFr: service.descriptionFr,
-    textEn: service.descriptionEn,
+    shortDescriptionFr: service.shortDescriptionFr,
+    shortDescriptionEn: service.shortDescriptionEn,
     image: service.image?.asset
       ? {
           src: urlForImage(service.image.asset).width(1100).height(680).fit('crop').url(),
