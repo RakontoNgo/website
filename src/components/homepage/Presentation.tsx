@@ -51,9 +51,6 @@ function Presentation({ data }: IProps) {
                   <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(2rem,4.6vw,5rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
-                  {active === index && <div aria-hidden="true" className="pointer-events-none relative flex flex-wrap gap-x-4 gap-y-1 pb-2 lg:absolute lg:inset-0 lg:block">
-                    {(keywords[index] || []).map((word, n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-6,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="font-josefin text-xs font-bold text-quaternary lg:absolute lg:whitespace-nowrap lg:text-sm" style={{left:['4%','53%','16%','66%'][n],top:['-17px','-23px','100%','105%'][n]}}>{word}</motion.span>)}
-                  </div>}
                   <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
                     <div className="pb-3 pt-7 pl-3">
                       <p className="whitespace-pre-line font-josefin text-lg text-textColor">{fr ? item.descriptionFr : item.descriptionEn}</p>
@@ -73,6 +70,9 @@ function Presentation({ data }: IProps) {
                   </motion.div>
                 </motion.div>
               ))}
+              <div key={current._key} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+                {(keywords[active] || []).map((word,n) => <motion.span key={word} initial={reduceMotion ? false : {scale:0.8,y:8}} animate={reduceMotion ? {scale:1,y:0} : {scale:1,y:[0,-8,0]}} transition={{y:{duration:3+n*0.5,repeat:reduceMotion ? 0 : Infinity,ease:'easeInOut'},scale:{duration:0.35}}} className="absolute max-w-[48%] bg-background/90 px-2 py-1 font-josefin text-sm font-bold text-primary md:text-base" style={{left:['3%','57%','0%','53%'][n],top:['8%','18%','78%','87%'][n]}}>{word}</motion.span>)}
+              </div>
             </div>
           </div>
         </div>
