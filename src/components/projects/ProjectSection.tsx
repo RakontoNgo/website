@@ -24,7 +24,7 @@ const editorialText = {
   },
   marks: {
     ...RichTextComponents.marks,
-    link: ({ children, value }: any) => value?.href ? <a href={value.href} target="_blank" rel="noopener noreferrer" className="underline text-primary">{children}</a> : <>{children}</>,
+    link: ({ children, value }: any) => value?.href ? <a href={value.href} target="_blank" rel="noopener noreferrer" className="underline text-primary">{children}</a> : children,
   },
 };
 
