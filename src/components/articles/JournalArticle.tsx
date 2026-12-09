@@ -13,6 +13,8 @@ import GalleryImage from '../global/images/GalleryImage';
 import Partners from '../global/Partners';
 import SectionContainer from '../global/SectionContainer';
 
+const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { normal: ({ children }) => <p className="font-serif text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-serif text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-serif text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-serif italic text-2xl text-background">{children}</blockquote> } };
+
 function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
@@ -40,7 +42,7 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
           <Image src={urlForImage((article.banner || article.mainImage).asset).width(1800).url()} alt={article.mainImage.alt || article.title} fill sizes="(max-width: 768px) 100vw, 1024px" className="object-cover" priority />
         </div>
         <div className="max-w-[720px] mx-auto py-10 md:py-16">
-          {body && <PortableText value={body} components={{ ...RichTextComponents, block: { normal: ({ children }) => <p className="font-serif text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-serif text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-serif text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-serif italic text-2xl text-background">{children}</blockquote> } }} />}
+          {body && <PortableText value={body} components={journalComponents} />}
           {article.url && <a href={article.url} target="_blank" rel="noreferrer" className="text-background underline">{fr ? 'Voir la vidéo' : 'Watch the video'} ↗</a>}
         </div>
         {article.gallery && <GalleryImage data={article.gallery} />}
