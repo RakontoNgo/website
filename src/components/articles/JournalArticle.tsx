@@ -13,7 +13,7 @@ import GalleryImage from '../global/images/GalleryImage';
 import Partners from '../global/Partners';
 import SectionContainer from '../global/SectionContainer';
 
-const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
+const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { ...RichTextComponents.block, normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
 
 function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
@@ -23,7 +23,7 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
   const more = related.length ? related : allArticles.filter(item => item._id !== article._id).slice(0, 3);
 
   return (
-    <div className="bg-primary text-background w-full">
+    <div className="bg-primary text-background w-full font-josefin">
     <SectionContainer className="pt-10 pb-20">
       <article>
         <div className="border-y border-background py-3 flex flex-wrap items-center justify-between gap-3 text-background">
