@@ -32,7 +32,7 @@ export default function Footer({ contactInfos, socialMedia }: IProps) {
   const fr = selectedLanguage === 'Fr';
   const continuous = pathname === '/articles' || pathname.startsWith('/articles/') || pathname === '/community' || pathname === '/festivals/our-little-secret' || pathname === '/services';
   return (
-    <footer className={`w-full bg-primary text-background font-josefin ${continuous ? 'border-t border-background/25' : ''}`}>
+    <footer className={`w-full bg-primary text-background font-josefin ${continuous ? 'border-t border-background/25' : ''} ${pathname === '/' ? 'border-t-[6px] border-white' : ''}`}>
       <div className="mx-auto max-w-content px-5 md:px-10 xl:px-12 pt-8 md:pt-12 pb-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="col-span-2 lg:col-span-1"><Link href="/" aria-label={fr ? "Accueil Rakonto" : "Rakonto home"}><Image src="/logo/logo.svg" alt="Rakonto" width={160} height={40} className="w-36 md:w-40 h-auto brightness-0 invert" /></Link></div>
