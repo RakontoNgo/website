@@ -67,11 +67,6 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
 
       {/* DESKTOP NAVBAR */}
       <div className="font-josefin  items-center  space-x-4 hidden xl:flex">
-        <LinkButton
-          link="/community"
-          textEn="Join the community"
-          textFr="Rejoindre la communauté"
-        />
 
         {desktopNavLinks.map((item) => {
           const isStory = /ourhistory/i.test(item.link) || /^(our story|our history|about us)$/i.test(item.nameEn.trim());
@@ -104,6 +99,11 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
           </div>
           );
         })}
+        <LinkButton
+          link="/community"
+          textEn="Join the community"
+          textFr="Rejoindre la communauté"
+        />
         <LangButton />
       </div>
 
