@@ -1,0 +1,62 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { PortableText } from '@portabletext/react';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
+import { Article } from '../../../types';
+import urlForImage from '../../../sanity/lib/image';
+import RichTextComponents from '../global/text/RichTextComponent';
+import DateFormat from '../global/DateFormat';
+import GalleryImage from '../global/images/GalleryImage';
+import Partners from '../global/Partners';
+import SectionContainer from '../global/SectionContainer';
+
+function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
+  const fr = selectedLanguage === 'Fr';
+  const body = fr ? article.bodyFr : article.bodyEn;
+  const related = allArticles.filter(item => item._id !== article._id && item.subjects?.some(subject => article.subjects?.some(own => own.titleEn === subject.titleEn))).slice(0, 3);
+  const more = related.length ? related : allArticles.filter(item => item._id !== article._id).slice(0, 3);
+
+  return (
+    <SectionContainer className="pt-10 pb-20">
+      <article>
+        <div className="border-y border-primary py-3 flex flex-wrap items-center justify-between gap-3 text-primary">
+          <Link href="/articles" className="font-serif text-2xl hover:underline">← {fr ? 'Le journal' : 'Journal'}</Link>
+          <span className="uppercase text-xs tracking-widest">{article.subjects?.map(subject => fr ? subject.titleFr : subject.titleEn).join(' / ')}</span>
+        </div>
+        <header className="max-w-4xl mx-auto text-center py-12 md:py-20">
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight">{fr ? article.title : article.titleEn}</h1>
+          <p className="mt-6 text-xl md:text-2xl leading-relaxed">{fr ? article.descriptionFR : article.descriptionEN}</p>
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-3 text-sm text-primary">
+            {article.author?.name && <span className="font-bold">{fr ? 'Par' : 'By'} {article.author.name}</span>}
+            <DateFormat date={article.publishedAt} />
+          </div>
+        </header>
+        <div className="relative aspect-[16/9] max-h-[65vh] max-w-5xl mx-auto overflow-hidden">
+          <Image src={urlForImage((article.banner || article.mainImage).asset).width(1800).url()} alt={article.mainImage.alt || article.title} fill sizes="(max-width: 768px) 100vw, 1024px" className="object-cover" priority />
+        </div>
+        <div className="max-w-[720px] mx-auto py-10 md:py-16">
+          {body && <PortableText value={body} components={{ ...RichTextComponents, block: { normal: ({ children }) => <p className="font-serif text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-serif text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-serif text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-primary pl-6 my-8 font-serif italic text-2xl text-primary">{children}</blockquote> } }} />}
+          {article.url && <a href={article.url} target="_blank" rel="noreferrer" className="text-primary underline">{fr ? 'Voir la vidéo' : 'Watch the video'} ↗</a>}
+        </div>
+        {article.gallery && <GalleryImage data={article.gallery} />}
+        {article.partners && <Partners data={article.partners} />}
+      </article>
+      {more.length > 0 && <section className="mt-16 border-t-2 border-primary pt-8">
+        <h2 className="font-serif text-4xl mb-8">{fr ? 'À lire aussi' : 'Further reading'}</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {more.map(item => <Link key={item._id} href={`/articles/${item.slug.current}`} className="group">
+            <div className="relative aspect-[3/2] overflow-hidden"><Image src={urlForImage(item.mainImage.asset).width(700).url()} alt={item.mainImage.alt || item.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform" /></div>
+            <div className="text-sm mt-3 opacity-70"><DateFormat date={item.publishedAt} /></div>
+            <h3 className="font-serif text-2xl mt-2 group-hover:underline">{fr ? item.title : item.titleEn}</h3>
+          </Link>)}
+        </div>
+      </section>}
+    </SectionContainer>
+  );
+}
+
+export default JournalArticle;
