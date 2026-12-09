@@ -202,7 +202,21 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
       {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
-      <section id="echo-partners" className="px-6 py-24 text-center"><p className="uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p><h2 className="echo-serif my-8 text-6xl">Rakonto</h2><p>{copy('partnersText', content?.partnerLogos?.length ? 'Avec le soutien de nos partenaires' : 'Partenaires — à venir', content?.partnerLogos?.length ? 'With the support of our partners' : 'Partners — coming soon')}</p><div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-8">{content?.partnerLogos?.map(partner => <div key={partner.name} className="w-40">{partner.logo && <div className="relative h-24"><Image src={partner.logo} alt={partner.name} fill sizes="160px" className="object-contain" /></div>}{partner.website ? <a href={partner.website}>{partner.name}</a> : <p>{partner.name}</p>}</div>)}</div></section>
+      <section id="echo-partners" className="bg-white px-6 py-14 text-[#283225] md:px-16 md:py-20">
+        <div className="mx-auto max-w-7xl text-center">
+          <p className="text-sm uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p>
+          <h2 className="echo-serif my-5 text-5xl md:text-6xl">Rakonto</h2>
+          <p className="mt-8 border-t border-[#283225]/20 pt-8 text-lg">{copy('partnersText', content?.partnerLogos?.length ? 'Avec le soutien de nos partenaires' : 'Partenaires — à venir', content?.partnerLogos?.length ? 'With the support of our partners' : 'Partners — coming soon')}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-8 md:gap-x-12">
+            {content?.partnerLogos?.map(partner => {
+              const logo = partner.logo ? <div className="relative h-28 w-full md:h-36"><Image src={partner.logo} alt={partner.name} fill sizes="(min-width: 768px) 240px, 140px" className="object-contain" /></div> : <span className="text-xl font-bold">{partner.name}</span>;
+              return <div key={partner.name} className="flex w-[calc(50%-1rem)] max-w-[240px] items-center justify-center md:w-60">
+                {partner.website ? <a href={partner.website} aria-label={partner.name} className="flex min-h-[112px] w-full items-center justify-center transition-transform duration-300 hover:scale-105 focus-visible:outline focus-visible:outline-2 motion-reduce:transform-none">{logo}</a> : <div className="flex min-h-[112px] w-full items-center justify-center">{logo}</div>}
+              </div>;
+            })}
+          </div>
+        </div>
+      </section>
       <footer className="echo-paper flex flex-wrap items-end justify-between gap-8 bg-[#f7eb78] px-6 py-12 text-[#283225] md:px-16"><div className="relative h-28 w-56"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="224px" className="object-contain" /></div><p>{copy('footerText', '', '')}</p><a href={content?.instagram || "https://www.instagram.com/echofilmfestival/"}>Instagram ↗</a><Link href="/">← Rakonto</Link></footer>
     </main>
   );
