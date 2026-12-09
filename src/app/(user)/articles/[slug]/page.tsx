@@ -6,18 +6,10 @@ import {
 } from '@/lib/queries';
 import { Slug } from 'sanity';
 import PageContainer from '@/components/global/PageContainer';
-import BasicText from '@/components/global/text/BasicText';
-import FullWidthImage from '@/components/global/images/FullWidthImage';
-import Body from '@/components/articles/Body';
-import GalleryImage from '@/components/global/images/GalleryImage';
-import ArticleSideBar from '@/components/articles/ArticleSideBar';
-import Partners from '@/components/global/Partners';
-import ArticlesFooter from '@/components/articles/ArticlesFooter';
+import JournalArticle from '@/components/articles/JournalArticle';
 import { Metadata } from 'next';
-import SectionContainer from '@/components/global/SectionContainer';
 import client from '../../../../../sanity/lib/client';
 import { Article } from '../../../../../types';
-import urlForImage from '../../../../../sanity/lib/image';
 
 type Props = {
   params: {
@@ -61,37 +53,7 @@ async function OneArticle({ params: { slug } }: Props) {
 
   return (
     <PageContainer>
-      <SectionContainer>
-        <FullWidthImage
-          title={article.title}
-          titleEn={article.titleEn}
-          className="mt-5"
-          path={
-            article.banner
-              ? urlForImage(article.banner.asset).url()
-              : urlForImage(article.mainImage.asset).url()
-          }
-          alt={article.mainImage.alt ? article.mainImage.alt : 'unknow Image'}
-          end={200}
-          start={-400}
-        />
-        <BasicText
-          className="mt-5 font-bold"
-          contentEn={article.descriptionEN}
-          contentFr={article.descriptionFR}
-        />
-        <div className="flex mt-10">
-          <div className="w-full lg:w-8/12">
-            {article.bodyEn && article.bodyFr && (
-              <Body blockEn={article.bodyEn} blockFr={article.bodyFr} />
-            )}
-            {article.gallery && <GalleryImage data={article.gallery} />}
-            {article.partners && <Partners data={article.partners} />}
-          </div>
-          <ArticleSideBar article={article} allArticles={articles} />
-        </div>
-        <ArticlesFooter article={article} allArticles={articles} />
-      </SectionContainer>
+      <JournalArticle article={article} allArticles={articles} />
     </PageContainer>
   );
 }
