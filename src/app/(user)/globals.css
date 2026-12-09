@@ -421,3 +421,26 @@ body[data-hero-preview] .rakonto-main-nav.rakonto-nav-over-hero a.rakonto-button
   border-color: #febe10;
   color: #184f39;
 }
+
+/* Match the specificity of the home hero's normal CTA rule. */
+body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-preview='manifesto']) .rakonto-main-nav.rakonto-nav-over-hero a.rakonto-button-primary:hover,
+body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-preview='manifesto']) .rakonto-main-nav.rakonto-nav-over-hero a.rakonto-button-primary:focus-visible {
+  background: #febe10;
+  border-color: #febe10;
+  color: #184f39;
+}
+@keyframes rakontoEditorialEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rakonto-editorial-enter { animation: rakontoEditorialEnter .65s ease-out both; }
+  .rakonto-editorial-enter-later { animation: rakontoEditorialEnter .7s .12s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .rakonto-editorial-reveal {
+      animation: rakontoEditorialEnter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
