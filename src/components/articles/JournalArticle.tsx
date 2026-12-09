@@ -13,7 +13,7 @@ import GalleryImage from '../global/images/GalleryImage';
 import Partners from '../global/Partners';
 import SectionContainer from '../global/SectionContainer';
 
-const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { normal: ({ children }) => <p className="font-serif text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-serif text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-serif text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-serif italic text-2xl text-background">{children}</blockquote> } };
+const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
 
 function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
@@ -27,11 +27,11 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
     <SectionContainer className="pt-10 pb-20">
       <article>
         <div className="border-y border-background py-3 flex flex-wrap items-center justify-between gap-3 text-background">
-          <Link href="/articles" className="font-serif text-2xl hover:underline">← {fr ? 'Le journal' : 'Journal'}</Link>
+          <Link href="/articles" className="font-francoisOne text-2xl hover:underline">← {fr ? 'Le journal' : 'Journal'}</Link>
           <span className="uppercase text-xs tracking-widest">{article.subjects?.map(subject => fr ? subject.titleFr : subject.titleEn).join(' / ')}</span>
         </div>
         <header className="max-w-4xl mx-auto text-center py-12 md:py-20">
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight">{fr ? article.title : article.titleEn}</h1>
+          <h1 className="font-francoisOne text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight">{fr ? article.title : article.titleEn}</h1>
           <p className="mt-6 text-xl md:text-2xl leading-relaxed">{fr ? article.descriptionFR : article.descriptionEN}</p>
           <div className="mt-8 flex flex-wrap justify-center items-center gap-3 text-sm text-background">
             {article.author?.name && <span className="font-bold">{fr ? 'Par' : 'By'} {article.author.name}</span>}
@@ -49,12 +49,12 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
         {article.partners && <Partners data={article.partners} />}
       </article>
       {more.length > 0 && <section className="mt-16 border-t-2 border-background pt-8">
-        <h2 className="font-serif text-4xl mb-8">{fr ? 'À lire aussi' : 'Further reading'}</h2>
+        <h2 className="font-francoisOne text-4xl mb-8">{fr ? 'À lire aussi' : 'Further reading'}</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {more.map(item => <Link key={item._id} href={`/articles/${item.slug.current}`} className="group">
             <div className="relative aspect-[3/2] overflow-hidden"><Image src={urlForImage(item.mainImage.asset).width(700).url()} alt={item.mainImage.alt || item.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform" /></div>
             <div className="text-sm mt-3 opacity-70"><DateFormat date={item.publishedAt} /></div>
-            <h3 className="font-serif text-2xl mt-2 group-hover:underline">{fr ? item.title : item.titleEn}</h3>
+            <h3 className="font-francoisOne text-2xl mt-2 group-hover:underline">{fr ? item.title : item.titleEn}</h3>
           </Link>)}
         </div>
       </section>}
