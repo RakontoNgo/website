@@ -94,13 +94,15 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
+  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f1e8d5", "#283225"] };
+  const [navBackground, navForeground] = pageNavColors[page] || ["#283225", "#f7eb78"];
   const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
-      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : "#283225", color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : "#f7eb78", borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
+      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : navBackground, color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : navForeground, borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
         <Link href="/" className="text-xs">← Rakonto</Link>
-        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={transparentNav && content?.heroTextColor === "green" ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
+        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
         <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
         <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="flex shrink-0 items-center gap-2 text-sm">
           <button type="button" lang="fr" aria-pressed={fr} onClick={() => { sessionStorage.setItem('echo-language', 'fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
@@ -201,7 +203,35 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'programme' && <section ref={film}><EchoProgramme fr={fr} events={programmeEvents} photos={[content?.homeScreeningsPhoto, content?.homeEncountersPhoto, content?.homeWorkshopsPhoto, ...homePhotos].filter((photo): photo is string => Boolean(photo))} navHeight={navHeight} pdf={content?.programmeFile} /></section>}
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
-      {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
+      {page === 'visit' && <>
+        <section className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+          <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
+          <div className="mt-10 grid gap-6 border-y border-current py-7 md:grid-cols-3">
+            <div><p className="text-xs uppercase tracking-widest">{fr?'Quand ?':'When?'}</p><p className="echo-serif mt-3 text-3xl">{copy('practicalDates',copy('dates','03 — 07.03.2027','03 — 07.03.2027'),copy('dates','03 — 07.03.2027','03 — 07.03.2027'))}</p></div>
+            <div><p className="text-xs uppercase tracking-widest">{fr?'Où ?':'Where?'}</p><p className="echo-serif mt-3 text-3xl">Laroin · Pau</p></div>
+            <div><p className="text-xs uppercase tracking-widest">{fr?'Combien ?':'How much?'}</p><p className="echo-serif mt-3 text-3xl">{fr?'Entrée gratuite':'Free entry'}</p></div>
+          </div>
+          <p className="mt-8 max-w-3xl whitespace-pre-line text-lg">{copy('practicalText', 'Préparez votre venue au festival. Les informations détaillées seront complétées à l’approche de l’événement.', 'Plan your visit to the festival. Further details will be added closer to the event.')}</p>
+        </section>
+        <section className="echo-paper bg-[#283225] px-6 py-14 text-[#f7eb78] md:px-16 md:py-20">
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <div><p className="text-xs uppercase tracking-widest">01 / {fr?'Les lieux':'Venues'}</p><h2 className="echo-serif mt-5 text-4xl md:text-5xl">{copy('venueName','La Ferme Guilhembaqué','La Ferme Guilhembaqué')}</h2><p className="mt-5 max-w-prose text-lg">{fr?'Le festival prend place à Laroin, près de Pau. Les lieux précis des projections et rencontres seront indiqués dans le programme.':'The festival takes place in Laroin, near Pau. Screening and event venues will be listed in the programme.'}</p><div className="mt-7 flex flex-wrap gap-4"><Link href="/festivals/echo/programme" className="echo-ticket">Programme ↗</Link><a href="https://www.google.com/maps/search/?api=1&query=La+Ferme+Guilhembaqu%C3%A9+Laroin+France" className="echo-ticket">{fr?'Voir sur la carte':'View map'} ↗</a></div></div>
+            {(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) && <div className="relative aspect-[4/3]"><Image src={(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) as string} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" /></div>}
+          </div>
+        </section>
+        <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+          <h2 className="echo-serif mb-8 text-4xl md:text-5xl">{fr?'Préparer sa venue':'Plan your visit'}</h2>
+          <div className="grid gap-x-10 md:grid-cols-2">
+            {[
+              [fr?'Venir au festival':'Getting here',copy('practicalTransport','Les informations sur les transports en commun, le vélo et le stationnement seront précisées prochainement.','Public transport, cycling and parking information will be added soon.')],
+              [fr?'Accessibilité':'Accessibility',copy('practicalAccessibility','Les conditions d’accès aux différents lieux seront précisées prochainement.','Venue accessibility details will be added soon.')],
+              [fr?'Réservations':'Booking',copy('practicalBooking','L’entrée est gratuite. Les éventuelles modalités de réservation seront indiquées dans le programme.','Admission is free. Any booking requirements will be listed in the programme.')],
+              [fr?'Sur place':'On site',copy('practicalFacilities','Les informations sur la restauration et les services sur place seront complétées prochainement.','Food and on-site facilities information will be added soon.')]
+            ].map(([heading,body])=><div key={heading} className="border-t border-current py-6"><h3 className="echo-serif text-2xl">{heading}</h3><p className="mt-3 whitespace-pre-line leading-relaxed">{body}</p></div>)}
+          </div>
+          <div className="mt-8 border-t border-current pt-8"><h3 className="echo-serif text-3xl">{fr?'Une question ?':'Any questions?'}</h3><Link href="/contact" className="echo-ticket mt-5 inline-block">{fr?'Nous contacter':'Contact us'} ↗</Link></div>
+        </section>
+      </>}
       {(page === 'home' || page === 'about') && <section id="echo-partners" className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
         <div className="mx-auto max-w-7xl text-center">
           <p className="text-sm uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p>
