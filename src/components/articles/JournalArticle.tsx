@@ -13,7 +13,7 @@ import GalleryImage from '../global/images/GalleryImage';
 import Partners from '../global/Partners';
 import SectionContainer from '../global/SectionContainer';
 
-const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, block: { ...RichTextComponents.block, normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
+const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, marks: { ...RichTextComponents.marks, link: ({ children, value }) => value?.href ? <a href={value.href} target="_blank" rel="noopener noreferrer" className="inline underline text-background">{children}</a> : children }, block: { ...RichTextComponents.block, normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
 
 function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
