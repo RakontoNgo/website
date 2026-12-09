@@ -444,3 +444,49 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
     }
   }
 }
+
+/* Ec(h)o — cinematic motion language */
+@keyframes echoTitleCut {
+  from { clip-path: inset(0 0 100% 0); translate: 0 28px; }
+  to { clip-path: inset(0 0 0 0); translate: 0 0; }
+}
+@keyframes echoImageCut {
+  from { clip-path: inset(0 0 16% 0); opacity: .65; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes echoEditorialRise {
+  from { opacity: .35; translate: 0 36px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes echoNavArrival {
+  from { opacity: 0; translate: 0 -12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .echo-world nav > * { animation: echoNavArrival .65s cubic-bezier(.22,1,.36,1) both; }
+  .echo-world nav > *:nth-child(2) { animation-delay: .09s; }
+  .echo-world h1:not(#echo-top h1) { animation: echoTitleCut .95s cubic-bezier(.22,1,.36,1) both; }
+  .echo-world .echo-ticket { position: relative; isolation: isolate; transition: color .28s, background-color .28s, translate .28s, box-shadow .28s; }
+  .echo-world .echo-ticket:hover, .echo-world .echo-ticket:focus-visible { translate: 0 -3px; box-shadow: 4px 4px 0 currentColor; text-decoration: none; }
+  .echo-world nav a { transition: opacity .2s, text-underline-offset .25s; }
+  .echo-world nav a:hover { text-underline-offset: 7px; }
+  .echo-world article a img, .echo-world a:has(> img) img { transition: scale .65s cubic-bezier(.22,1,.36,1); }
+  .echo-world article a:hover img, .echo-world a:has(> img):hover img { scale: 1.045; }
+  @supports (animation-timeline: view()) {
+    .echo-world section h2, .echo-world section h3 {
+      animation: echoTitleCut linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .echo-world section:not(#echo-top) img:not(#echo-partners img) {
+      animation: echoImageCut linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .echo-world section article, .echo-world #echo-partners > div, .echo-world footer > div {
+      animation: echoEditorialRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
