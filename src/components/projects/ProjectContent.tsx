@@ -27,7 +27,7 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
   return (
     <article className="pb-16 md:pb-24">
       {modal.isOpen && <VideoModal isModalOpen={modal} setIsModalOpen={setModal}/>}
-      <header className="pt-8 md:pt-14 pb-8 md:pb-12">
+      <header className="rakonto-editorial-enter pt-8 md:pt-14 pb-8 md:pb-12">
         <Link href="/projects" className="text-sm text-primary hover:underline">← {label('All projects','Tous les projets')}</Link>
         <div className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-xs uppercase tracking-widest text-primary font-bold">
           {project.projectYear?.year && <span>{project.projectYear.year}</span>}
@@ -37,7 +37,7 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
         <p className="mt-6 w-full text-lg md:text-2xl leading-relaxed whitespace-pre-line">{fr ? project.descriptionFR : project.descriptionEN}</p>
       </header>
       {project.url ? <Video url={project.url} setIsModalOpen={setModal} className="w-full aspect-video" /> : (
-        <div className="relative w-full aspect-[4/3] md:aspect-[16/8] overflow-hidden">
+        <div className="rakonto-editorial-enter-later relative w-full aspect-[4/3] md:aspect-[16/8] overflow-hidden">
           <Image src={urlForImage(cover.asset).url()} alt={cover.alt || title} fill priority sizes="100vw" className="object-cover"/>
         </div>
       )}
@@ -49,16 +49,16 @@ export default function ProjectContent({ project, allProjects = [] }: { project:
         </nav>
       )}
       <div className="mt-14 md:mt-20 space-y-16 md:space-y-24">
-        {sections.map((item,i) => <section key={item._key} id={item._key} className="scroll-mt-36"><ProjectSection item={item} index={i}/></section>)}
+        {sections.map((item,i) => <section key={item._key} id={item._key} className="rakonto-editorial-reveal scroll-mt-36"><ProjectSection item={item} index={i}/></section>)}
       </div>
-      {resources && <section id="project-resources" className="mt-16 md:mt-24 scroll-mt-36 border-t border-primary/25 pt-10">
+      {resources && <section id="project-resources" className="rakonto-editorial-reveal mt-16 md:mt-24 scroll-mt-36 border-t border-primary/25 pt-10">
         <h2 className="font-francoisOne text-primary text-3xl md:text-5xl mb-8">{label('Go further','Pour aller plus loin')}</h2>
         <div className="grid md:grid-cols-2 gap-5">
           {!!project.files?.length && <div className="border border-primary/25 p-6"><h3 className="font-bold text-primary mb-4">{label('Documents','Documents')}</h3><Files files={project.files}/></div>}
           {!!project.externalsLinks?.length && <div className="border border-primary/25 p-6"><h3 className="font-bold text-primary mb-4">{label('External links','Liens externes')}</h3><ExternalesLinks links={project.externalsLinks}/></div>}
         </div>
       </section>}
-      {!!project.partners?.length && <section id="project-partners" className="mt-16 scroll-mt-36 border-t border-primary/25 pt-10"><h2 className="font-francoisOne text-primary text-3xl">{label('Our partners','Nos partenaires')}</h2><Partners partners={project.partners}/></section>}
+      {!!project.partners?.length && <section id="project-partners" className="rakonto-editorial-reveal mt-16 scroll-mt-36 border-t border-primary/25 pt-10"><h2 className="font-francoisOne text-primary text-3xl">{label('Our partners','Nos partenaires')}</h2><Partners partners={project.partners}/></section>}
       {!!project.subjects?.length && <div className="mt-12 flex flex-wrap gap-2">{project.subjects.map(s => <span key={s._id} className="border border-primary/25 px-3 py-1 text-xs text-primary">{fr?s.titleFr:s.titleEn}</span>)}</div>}
       {next && <Link href={`/projects/${next.slug.current}`} className="group mt-16 grid md:grid-cols-2 bg-primary text-white overflow-hidden">
         <div className="p-8 md:p-12 flex flex-col justify-center gap-4"><span className="text-xs uppercase tracking-widest">{label('Discover another project','Découvrir un autre projet')}</span><h2 className="font-francoisOne text-3xl md:text-5xl">{fr?next.title:next.titleEn}</h2><span className="text-3xl group-hover:translate-x-2 transition-transform">↗</span></div>
