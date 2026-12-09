@@ -217,7 +217,39 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
         </div>
       </section>}
-      <footer className="echo-paper flex flex-wrap items-end justify-between gap-8 bg-[#f7eb78] px-6 py-12 text-[#283225] md:px-16"><div className="relative h-28 w-56"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="224px" className="object-contain" /></div><p>{copy('footerText', '', '')}</p><a href={content?.instagram || "https://www.instagram.com/echofilmfestival/"}>Instagram ↗</a><Link href="/">← Rakonto</Link></footer>
+      <footer className="echo-paper border-t border-[#283225]/20 bg-[#f7eb78] px-6 pb-6 pt-12 text-[#283225] md:px-16 md:pt-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div>
+              <Link href="/festivals/echo" aria-label="Ec(h)o Film Festival" className="relative block h-24 w-48"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="192px" className="object-contain object-left" /></Link>
+              <p className="mt-5 max-w-xs text-sm leading-relaxed">{copy('footerText', 'Festival international de cinéma écologique.', 'International ecological film festival.')}</p>
+            </div>
+            <div className="flex flex-col items-start gap-3 text-sm">
+              <h2 className="mb-2 text-xs font-bold uppercase tracking-widest">{fr ? 'Le festival' : 'The festival'}</h2>
+              <Link className="hover:underline" href="/festivals/echo/about">{fr ? 'À propos' : 'About'}</Link>
+              <Link className="hover:underline" href="/festivals/echo/programme">{fr ? 'Programme' : 'Programme'}</Link>
+              <Link className="hover:underline" href="/festivals/echo/lab">Ecocinema Lab</Link>
+              <Link className="hover:underline" href="/festivals/echo/about#echo-partners">{fr ? 'Partenaires' : 'Partners'}</Link>
+            </div>
+            <div className="flex flex-col items-start gap-3 text-sm">
+              <h2 className="mb-2 text-xs font-bold uppercase tracking-widest">{fr ? 'Nous rejoindre' : 'Join us'}</h2>
+              <Link className="hover:underline" href="/festivals/echo/get-involved">{fr ? 'Participer' : 'Get involved'}</Link>
+              <Link className="hover:underline" href="/festivals/echo/visit">{fr ? 'Infos pratiques' : 'Visit'}</Link>
+              <a className="hover:underline" href={content?.instagram || 'https://www.instagram.com/echofilmfestival/'}>Instagram ↗</a>
+              <Link className="hover:underline" href="/">Rakonto ↗</Link>
+            </div>
+            <div className="text-sm">
+              <h2 className="mb-5 text-xs font-bold uppercase tracking-widest">{fr ? 'Rendez-vous' : 'See you there'}</h2>
+              <p className="echo-serif text-2xl">{copy('dates', '03 — 07.03.2027', '03 — 07.03.2027')}</p>
+              <p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p>
+            </div>
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#283225]/30 pt-5 text-xs">
+            <p>© {new Date().getFullYear()} Ec(h)o · {fr ? 'Un festival porté par Rakonto' : 'A festival by Rakonto'}</p>
+            <Link href="/" className="hover:underline">← {fr ? 'Retour à Rakonto' : 'Back to Rakonto'}</Link>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
