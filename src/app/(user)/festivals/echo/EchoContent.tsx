@@ -236,7 +236,7 @@ The festival itself is conceived around these echoes: between films and new crea
               <Link className="hover:underline" href="/festivals/echo/get-involved">{fr ? 'Participer' : 'Get involved'}</Link>
               <Link className="hover:underline" href="/festivals/echo/visit">{fr ? 'Infos pratiques' : 'Visit'}</Link>
               <a className="hover:underline" href={content?.instagram || 'https://www.instagram.com/echofilmfestival/'}>Instagram ↗</a>
-              <Link className="hover:underline" href="/">Rakonto ↗</Link>
+              <Link className="hover:underline" href="/contact">Contact ↗</Link>
             </div>
             <div className="text-sm">
               <h2 className="mb-5 text-xs font-bold uppercase tracking-widest">{fr ? 'Rendez-vous' : 'See you there'}</h2>
@@ -246,6 +246,7 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#283225]/30 pt-5 text-xs">
             <p>© {new Date().getFullYear()} Ec(h)o · {fr ? 'Un festival porté par Rakonto' : 'A festival by Rakonto'}</p>
+            <Link href="/legalNotices" className="hover:underline">{fr ? 'Mentions légales' : 'Legal notices'}</Link>
             <Link href="/" className="hover:underline">← {fr ? 'Retour à Rakonto' : 'Back to Rakonto'}</Link>
           </div>
         </div>
