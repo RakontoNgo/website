@@ -12,8 +12,9 @@ import PageContainer from '@/components/global/PageContainer';
 import ProjectsList from '@/components/projects/ProjectsList';
 import client from '../../../../sanity/lib/client';
 
-const clientFetch = cache(client.fetch.bind(client));
-export const revalidate = 60;
+const freshClient = client.withConfig({ useCdn: false, perspective: 'published' });
+const clientFetch = cache(freshClient.fetch.bind(freshClient));
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   // fetch data
