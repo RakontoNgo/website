@@ -29,6 +29,7 @@ type FestivalContent = {
   [key: string]: unknown;
   involvedOpportunities?: Opportunity[];
   chapters?: { titleFr?: string; titleEn?: string; textFr?: string; textEn?: string }[];
+  people?: { _key: string; name: string; group: string; roleFr?: string; roleEn?: string; photo?: string; bioFr?: string; bioEn?: string }[];
   venuePhotos?: string[];
   labPhoto?: string;
   labGallery?: string[];
@@ -94,7 +95,7 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
-  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f1e8d5", "#283225"] };
+  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#f1e8d5", "#283225"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f1e8d5", "#283225"] };
   const [navBackground, navForeground] = pageNavColors[page] || ["#283225", "#f7eb78"];
   const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
@@ -103,7 +104,7 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
       <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : navBackground, color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : navForeground, borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
         <Link href="/" className="text-xs">← Rakonto</Link>
         <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
-        <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
+        <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Équipe & jury' : 'Team & jury'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
         <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="flex shrink-0 items-center gap-2 text-sm">
           <button type="button" lang="fr" aria-pressed={fr} onClick={() => { sessionStorage.setItem('echo-language', 'fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
           <span aria-hidden="true" className="opacity-50">/</span>
@@ -203,6 +204,29 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'programme' && <section ref={film}><EchoProgramme fr={fr} events={programmeEvents} photos={[content?.homeScreeningsPhoto, content?.homeEncountersPhoto, content?.homeWorkshopsPhoto, ...homePhotos].filter((photo): photo is string => Boolean(photo))} navHeight={navHeight} pdf={content?.programmeFile} /></section>}
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
+      {page === 'people' && <>
+        <section className="echo-paper bg-[#f1e8d5] px-6 py-16 text-[#283225] md:px-16 md:py-24">
+          <p className="text-xs uppercase tracking-widest">Ec(h)o / 2027</p>
+          <h1 className="echo-serif mt-6 text-5xl leading-none md:text-8xl">{fr?'Les visages d’Ec(h)o.':'People behind Ec(h)o.'}</h1>
+          <p className="mt-8 max-w-2xl text-xl">{fr?'Un festival se construit à plusieurs.':'A festival is a collective endeavour.'}</p>
+        </section>
+        {[
+          {id:'team',title:fr?'L’équipe du festival':'The festival team',style:'bg-[#283225] text-[#f7eb78]'},
+          {id:'selection',title:fr?'Le comité de sélection':'The selection committee',style:'bg-[#f7eb78] text-[#283225]'},
+          {id:'jury',title:fr?'Le jury':'The jury',style:'bg-[#aa6028] text-[#f1e8d5]'}
+        ].map(group=><section key={group.id} id={group.id} className={`echo-paper px-6 py-16 md:px-16 md:py-24 ${group.style}`}>
+          <h2 className="echo-serif text-4xl md:text-6xl">{group.title}</h2>
+          {!(content?.people || []).some(person=>person.group===group.id) && <p className="mt-8 border-t border-current pt-6">{fr?'Les membres seront présentés prochainement.':'Members will be announced soon.'}</p>}
+          <div className="mt-10 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {(content?.people || []).filter(person=>person.group===group.id).map(person=><article key={person._key}>
+              {person.photo && <div className="relative aspect-[4/5] overflow-hidden"><Image src={person.photo} alt={person.name} fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover transition-transform duration-700 hover:scale-105" /></div>}
+              <h3 className="echo-serif mt-5 text-3xl">{person.name}</h3>
+              <p className="mt-2 text-sm uppercase tracking-wider">{fr?person.roleFr:person.roleEn}</p>
+              {(fr?person.bioFr:person.bioEn) && <details className="mt-4 border-t border-current pt-3"><summary className="cursor-pointer">{fr?'Biographie':'Biography'}</summary><p className="mt-4 whitespace-pre-line leading-relaxed">{fr?person.bioFr:person.bioEn}</p></details>}
+            </article>)}
+          </div>
+        </section>)}
+      </>}
       {page === 'visit' && <>
         <section className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
           <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
@@ -259,6 +283,7 @@ The festival itself is conceived around these echoes: between films and new crea
               <Link className="hover:underline" href="/festivals/echo/about">{fr ? 'À propos' : 'About'}</Link>
               <Link className="hover:underline" href="/festivals/echo/programme">{fr ? 'Programme' : 'Programme'}</Link>
               <Link className="hover:underline" href="/festivals/echo/lab">Ecocinema Lab</Link>
+              <Link className="hover:underline" href="/festivals/echo/people">{fr ? 'Équipe & jury' : 'Team & jury'}</Link>
               <Link className="hover:underline" href="/festivals/echo/about#echo-partners">{fr ? 'Partenaires' : 'Partners'}</Link>
             </div>
             <div className="flex flex-col items-start gap-3 text-sm">
