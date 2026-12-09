@@ -28,7 +28,7 @@ function ArticlesSection({ subjects, articles }: IProps) {
     <SectionContainer className="w-full pt-12 pb-20 font-josefin">
       <header className="border-y-2 border-background py-8 md:py-12 text-background">
         <p className="uppercase tracking-[0.25em] text-xs font-bold">Rakonto / {fr ? 'Éditorial' : 'Editorial'}</p>
-        <h1 className="font-serif text-[clamp(4rem,13vw,11rem)] leading-none tracking-tight">{fr ? 'Le journal' : 'Journal'}</h1>
+        <h1 className="font-francoisOne text-[clamp(4rem,13vw,11rem)] leading-none tracking-tight">{fr ? 'Le journal' : 'Journal'}</h1>
         <p className="mt-4 text-lg md:text-xl max-w-2xl">{fr ? 'Réflexions, récits et regards sur un monde en transformation.' : 'Reflections, stories and perspectives on a changing world.'}</p>
       </header>
       {featured && (
@@ -39,7 +39,7 @@ function ArticlesSection({ subjects, articles }: IProps) {
           <div>
             <p className="text-xs uppercase tracking-widest text-background font-bold mb-4">{fr ? 'À la une' : 'Latest story'}</p>
             <div className="text-sm opacity-70"><DateFormat date={featured.publishedAt} /></div>
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight mt-3 group-hover:underline">{fr ? featured.title : featured.titleEn}</h2>
+            <h2 className="font-francoisOne text-3xl md:text-5xl leading-tight mt-3 group-hover:underline">{fr ? featured.title : featured.titleEn}</h2>
             <p className="mt-4 text-lg leading-relaxed">{fr ? featured.descriptionFR : featured.descriptionEN}</p>
             <p className="mt-5 text-background font-bold">{fr ? 'Lire l’article' : 'Read the story'} →</p>
           </div>
@@ -60,7 +60,7 @@ function ArticlesSection({ subjects, articles }: IProps) {
             <div className="hidden md:block text-sm opacity-70"><DateFormat date={item.publishedAt} /></div>
             <div>
               <p className="text-xs uppercase tracking-wider text-background">{item.subjects?.map(subject => fr ? subject.titleFr : subject.titleEn).join(' / ')}</p>
-              <h2 className="font-serif text-2xl md:text-3xl leading-tight mt-2 group-hover:underline">{fr ? item.title : item.titleEn}</h2>
+              <h2 className="font-francoisOne text-2xl md:text-3xl leading-tight mt-2 group-hover:underline">{fr ? item.title : item.titleEn}</h2>
               <p className="hidden md:block mt-2 opacity-75 line-clamp-2">{fr ? item.descriptionFR : item.descriptionEN}</p>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden"><Image src={urlForImage(item.mainImage.asset).width(500).url()} alt={item.mainImage.alt || item.title} fill sizes="220px" className="object-cover transition-transform duration-300 group-hover:scale-105" /></div>
