@@ -202,7 +202,7 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
       {page === 'visit' && <section className="px-6 py-24 md:px-16"><h1 className="echo-serif mb-12 text-6xl">{fr ? 'Infos pratiques' : 'Visit'}</h1><p className="text-3xl">{copy('dates','03 — 07.03.2027','03 — 07.03.2027')}</p><p className="my-6 text-xl">Laroin · Pau · France</p><p className="mb-8">{fr ? 'Entrée gratuite. Les informations détaillées seront disponibles prochainement.' : 'Free entry. Further practical information will be available soon.'}</p><Link href={festivalPath} className="echo-ticket">{fr ? 'Informations du festival' : 'Festival information'} ↗</Link></section>}
-      <section id="echo-partners" className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+      {(page === 'home' || page === 'about') && <section id="echo-partners" className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
         <div className="mx-auto max-w-7xl text-center">
           <p className="text-sm uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p>
           <h2 className="echo-serif my-5 text-5xl md:text-6xl">Rakonto</h2>
@@ -216,7 +216,7 @@ The festival itself is conceived around these echoes: between films and new crea
             })}
           </div>
         </div>
-      </section>
+      </section>}
       <footer className="echo-paper flex flex-wrap items-end justify-between gap-8 bg-[#f7eb78] px-6 py-12 text-[#283225] md:px-16"><div className="relative h-28 w-56"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="224px" className="object-contain" /></div><p>{copy('footerText', '', '')}</p><a href={content?.instagram || "https://www.instagram.com/echofilmfestival/"}>Instagram ↗</a><Link href="/">← Rakonto</Link></footer>
     </main>
   );
