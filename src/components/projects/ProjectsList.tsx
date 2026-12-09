@@ -58,7 +58,7 @@ function ProjectsList({
 
   return (
     <SectionContainer className="w-full pt-16 md:pt-20 pb-12 md:pb-20 font-josefin">
-      <header className="mb-10">
+      <header className="rakonto-editorial-enter mb-10">
         <p className="uppercase tracking-widest text-primary mb-4">Rakonto</p>
         <h1 className="font-francoisOne uppercase text-4xl md:text-5xl xl:text-6xl leading-[1.08] text-primary mb-5">
           {selectedLanguage === 'Fr' ? 'Projets' : 'Projects'}
@@ -110,7 +110,7 @@ function ProjectsList({
             ) : (
               <ul className=" grid grid-cols-1 md:grid-cols-2 items-start gap-6 md:gap-8 mt-6 mb-10">
                 {filteredData.map((item) => (
-                  <li key={item._id} className="w-full">
+                  <li key={item._id} className="w-full rakonto-editorial-reveal">
                     <ProjectCard item={item} />
                   </li>
                 ))}
