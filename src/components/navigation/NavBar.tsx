@@ -39,7 +39,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
       if (pathname === '/ourhistory') heroId = 'vision';
       if (pathname === '/services') heroId = 'rakonto-services-hero';
       const hero = document.getElementById(heroId);
-      setOverHero(pathname === '/festivals/our-little-secret' || pathname === '/community' || ((pathname === '/' || pathname === '/ourhistory' || pathname === '/services') && Boolean(hero && hero.getBoundingClientRect().bottom > 64)));
+      setOverHero(pathname === '/festivals/our-little-secret' || (pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || ((pathname === '/' || pathname === '/ourhistory' || pathname === '/services') && Boolean(hero && hero.getBoundingClientRect().bottom > 64)));
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -53,7 +53,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
-    <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'} ${(pathname === '/community' || pathname === '/festivals/our-little-secret' || (pathname === '/services' && overHero)) ? 'rakonto-community-nav' : ''} ${overHero && (pathname === '/services' || pathname === '/ourhistory' || pathname === '/community' || pathname === '/festivals/our-little-secret') ? 'rakonto-nav-over-story' : ''}`}>
+    <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'} ${((pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret' || (pathname === '/services' && overHero)) ? 'rakonto-community-nav' : ''} ${overHero && (pathname === '/services' || pathname === '/ourhistory' || (pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret') ? 'rakonto-nav-over-story' : ''}`}>
       {/* LOGO */}
       <Link href="/">
         <Image
