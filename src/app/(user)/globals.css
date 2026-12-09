@@ -411,3 +411,13 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
   border-color: #febe10;
   color: #184f39;
 }
+
+/* Consistent CTA interaction on every navigation background, including the home hero. */
+body .rakonto-main-nav a.rakonto-button-primary:hover,
+body .rakonto-main-nav a.rakonto-button-primary:focus-visible,
+body[data-hero-preview] .rakonto-main-nav.rakonto-nav-over-hero a.rakonto-button-primary:hover,
+body[data-hero-preview] .rakonto-main-nav.rakonto-nav-over-hero a.rakonto-button-primary:focus-visible {
+  background-color: #febe10;
+  border-color: #febe10;
+  color: #184f39;
+}
