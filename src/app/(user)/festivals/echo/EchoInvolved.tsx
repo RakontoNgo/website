@@ -70,11 +70,11 @@ export default function EchoInvolved({fr, opportunities, photos, title, intro}: 
   const items = defaults.map(d => ({...d,...opportunities?.find(o=>o.kind===d.kind)})).filter(o=>o.visible!==false).sort((a,b)=>Number(effective(b)==='open')-Number(effective(a)==='open') || (a.order??0)-(b.order??0));
   const date = (value:string) => new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${value}T00:00:00Z`));
   return <>
-    <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+    <section className="echo-paper bg-[#283225] px-6 py-14 text-[#f7eb78] md:px-16 md:py-20">
       <motion.h1 initial={reduced?false:{y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,6vw,6rem)]">{title || (fr?'Participer':'Get involved')}</motion.h1>
-      <p className="ml-auto mt-8 max-w-3xl whitespace-pre-line text-xl leading-relaxed md:text-2xl">{intro || (fr?"Ec(h)o est bien plus qu'une programmation de films. C'est un espace collectif d'expérimentation, de création et de rencontres. Que vous réalisiez des films, souhaitiez expérimenter d'autres manières de créer, contribuer à faire vivre le festival ou développer une collaboration avec nous, il existe plusieurs façons de prendre part à Ec(h)o.":"Ec(h)o is more than a programme of films. It is a collective space for experimentation, creation and encounters. Whether you make films, want to experiment with other ways of creating, help bring the festival to life or develop a collaboration with us, there are many ways to be part of Ec(h)o.")}</p>
-      <nav aria-label={fr?'Participer':'Get involved'} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">{items.map(o=><a key={o.kind} href={`#involved-${o.kind}`} className="border-b border-current pb-1 text-sm">{fr?o.titleFr:o.titleEn} ↓</a>)}</nav>
+      <p className="mt-8 max-w-3xl whitespace-pre-line text-lg leading-relaxed text-[#f1e8d5] md:text-xl">{intro || (fr?"Ec(h)o est bien plus qu'une programmation de films. C'est un espace collectif d'expérimentation, de création et de rencontres. Que vous réalisiez des films, souhaitiez expérimenter d'autres manières de créer, contribuer à faire vivre le festival ou développer une collaboration avec nous, il existe plusieurs façons de prendre part à Ec(h)o.":"Ec(h)o is more than a programme of films. It is a collective space for experimentation, creation and encounters. Whether you make films, want to experiment with other ways of creating, help bring the festival to life or develop a collaboration with us, there are many ways to be part of Ec(h)o.")}</p>
     </section>
+    <div className="echo-paper bg-[#f1e8d5] px-4 py-8 md:px-12 md:py-14"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2">
     {items.map((o,i)=>{
       const status=effective(o);
       const image=o.image || photos[o.kind];
@@ -83,20 +83,21 @@ export default function EchoInvolved({fr, opportunities, photos, title, intro}: 
       const canApply=application && (status==='open'||status==='year');
       const label=fr?o.ctaFr:o.ctaEn;
       const infoLabel=fr?o.infoFr:o.infoEn;
-      return <section key={o.kind} id={`involved-${o.kind}`} className={`echo-paper scroll-mt-28 px-6 py-16 md:px-16 md:py-24 ${styles[o.kind]}`}>
-        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-16">
-          <motion.div initial={reduced?false:{y:36}} whileInView={{y:0}} viewport={{once:true,amount:0.15}} transition={{duration:0.8,ease:[0.22,1,0.36,1]}} className={i%2===0?'relative':'relative md:order-2'}>
-            {image?<div className="relative aspect-[4/3] overflow-hidden border border-current"><Image src={image} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transform-none" /></div>:<div aria-hidden="true" className="flex aspect-[4/3] items-center justify-center border border-current text-[clamp(5rem,14vw,12rem)]">( {String(defaults.findIndex(d=>d.kind===o.kind)+1).padStart(2,'0')} )</div>}
+      return <section key={o.kind} id={`involved-${o.kind}`} className={`echo-paper scroll-mt-28 overflow-hidden p-6 md:p-10 ${styles[o.kind]} ${i<2 ? 'md:col-span-2' : 'md:col-span-1'}`}>
+        <div className={`grid items-start gap-6 ${i<2 ? 'md:grid-cols-[1fr_1.2fr] md:items-center md:gap-12' : 'grid-cols-1'}`}>
+          <motion.div initial={reduced?false:{y:36}} whileInView={{y:0}} viewport={{once:true,amount:0.15}} transition={{duration:0.8,ease:[0.22,1,0.36,1]}} className={i===1?'relative md:order-2':'relative'}>
+            {image?<div className="relative aspect-[16/10] overflow-hidden"><Image src={image} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transform-none" /></div>:<div aria-hidden="true" className="flex aspect-[16/10] items-center justify-center border-y border-current text-[clamp(4rem,10vw,9rem)]">( {String(defaults.findIndex(d=>d.kind===o.kind)+1).padStart(2,'0')} )</div>}
           </motion.div>
           <div>
             <p className="mb-5 text-sm uppercase tracking-widest">0{defaults.findIndex(d=>d.kind===o.kind)+1} / EC(H)O</p>
-            <h2 className="echo-serif text-4xl leading-none md:text-[clamp(2.5rem,4vw,4.5rem)]">{fr?o.titleFr:o.titleEn}</h2>
+            <h2 className="echo-serif text-4xl leading-none md:text-[clamp(2.5rem,3.5vw,4rem)]">{fr?o.titleFr:o.titleEn}</h2>
             {statuses[status] && <div className="mt-5 flex flex-wrap items-center gap-3 text-sm"><span className="border border-current px-3 py-1">{statuses[status][fr?0:1]}</span>{status==='soon'&&o.opensAt&&<span>{fr?'Ouverture : ':'Opens: '}{date(o.opensAt)}</span>}{o.deadline&&status!=='year'&&<span>{fr?'Date limite : ':'Deadline: '}{date(o.deadline)}</span>}</div>}
-            <p className="my-7 max-w-prose whitespace-pre-line text-lg leading-relaxed">{fr?o.textFr:o.textEn}</p>
-            <div className="flex flex-wrap gap-3">{canApply&&label&&<Link href={application} className="echo-ticket">{label} ↗</Link>}{info&&infoLabel&&<Link href={info} className="echo-ticket">{infoLabel} ↗</Link>}</div>
+            <p className="my-5 max-w-prose whitespace-pre-line text-base leading-relaxed md:text-lg">{fr?o.textFr:o.textEn}</p>
+            <div className="flex flex-wrap gap-3 border-t border-current pt-5">{canApply&&label&&<Link href={application} className="echo-ticket">{label} ↗</Link>}{info&&infoLabel&&<Link href={info} className="echo-ticket">{infoLabel} ↗</Link>}</div>
           </div>
         </div>
       </section>;
     })}
+    </div></div>
   </>;
 }
