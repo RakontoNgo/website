@@ -57,7 +57,7 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
               {item.subjects?.slice(0, 2).map(subject => <span key={subject._id}>{fr ? subject.titleFr : subject.titleEn}</span>)}
             </div>
             <h2 className="mt-2 font-francoisOne text-2xl leading-tight text-primary">{fr ? item.title : item.titleEn} <span aria-hidden="true">↗</span></h2>
-            {index === 0 && <p className="mt-2 line-clamp-3 font-josefin text-textColor">{fr ? item.descriptionFR : item.descriptionEN}</p>}
+            <p className="mt-2 line-clamp-3 font-josefin text-textColor">{fr ? item.descriptionFR : item.descriptionEN}</p>
           </Link>
           </motion.div>
         ))}
