@@ -46,8 +46,13 @@ function ProjectCard({ item }: { item: IProject }) {
       >
         <div className="flex flex-1 flex-col p-5 md:p-6">
           <div className="mb-3 flex flex-wrap gap-2">
-            {item.subjects?.slice(0, 2).map((subject) => (
-              <span key={subject._id} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
+            {item.categories?.filter(Boolean).map((category) => (
+              <span key={`field-${category._id}`} className="rounded-full border border-primary px-3 py-1 text-xs text-primary">
+                {fr ? category.titleFr : category.titleEn}
+              </span>
+            ))}
+            {item.subjects?.filter(Boolean).map((subject) => (
+              <span key={`theme-${subject._id}`} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
                 {fr ? subject.titleFr : subject.titleEn}
               </span>
             ))}
