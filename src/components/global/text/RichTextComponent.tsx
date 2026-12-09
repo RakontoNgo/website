@@ -65,24 +65,20 @@ const RichTextComponents = {
   marks: {
     link: ({ children, value }: any) => {
       let rel;
-      if (value.href) {
+      if (value?.href) {
         rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined;
       }
 
-      return (
-        <div>
-          {value.href && (
-            <Link
-              href={value.href}
-              rel={rel}
-              target="_blank"
-              className="underline decoration-primary  text-primary"
-            >
-              {children}
-            </Link>
-          )}
-        </div>
-      );
+      return value?.href ? (
+        <Link
+          href={value.href}
+          rel={rel}
+          target="_blank"
+          className="rakonto-inline-link inline underline decoration-current text-primary"
+        >
+          {children}
+        </Link>
+      ) : children;
     },
   },
 };
