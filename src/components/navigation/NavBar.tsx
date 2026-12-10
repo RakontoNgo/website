@@ -108,24 +108,25 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
       </div>
 
       {/* MOBILE BUTTON*/}
-      <div className="flex xl:hidden items-start text-primary">
-        <div className="text-sm mr-2">
+      <div className="flex xl:hidden items-center gap-3 text-primary">
+        <div className="text-sm flex items-center">
           <LangButton />
         </div>
         <button
           onClick={() => setIsOverlayOpen(true)}
           aria-expanded={isOverlayOpen}
-          className="rakonto-nav-link ml-2 font-josefin flex"
+          aria-label={selectedLanguage === 'Fr' ? 'Ouvrir le menu' : 'Open menu'}
+          className="rakonto-nav-link flex h-11 w-11 items-center justify-center"
           type="button"
         >
-          MENU
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 8H26M2 16H26" stroke="currentColor" strokeWidth="2" /></svg>
         </button>
       </div>
 
       {/* OVERLAY MENU*/}
       <NavOverlay
         socialMedia={socialMedia}
-        navLinks={navLinks}
+        navLinks={desktopNavLinks.length ? desktopNavLinks : navLinks}
         isOverlayOpen={isOverlayOpen}
         setIsOverlayOpen={setIsOverlayOpen}
       />
