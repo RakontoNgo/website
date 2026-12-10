@@ -131,15 +131,15 @@ function CommunicationStats({ fr, compact = false }: { fr: boolean; compact?: bo
     { value: 4083, label: fr ? 'nouveaux abonnés' : 'new followers', style: 'bg-[#dd6d48] text-forest-dark' },
     { value: 16.34, decimals: 2, suffix: fr ? ' %' : '%', label: fr ? 'taux d’engagement' : 'engagement rate', style: 'bg-forest-dark text-background col-span-2' },
   ];
-  return <div className="bg-primary text-background brand-lens-texture p-3 md:p-4">
+  return <div className={compact ? "bg-primary text-background brand-lens-texture p-3 md:p-4" : "flex flex-col text-primary aspect-[4/5] md:aspect-[5/6]"}>
     <p className="font-josefin text-xs uppercase tracking-widest mb-2">{fr ? 'Notre communication en chiffres' : 'Our communication in numbers'}</p>
     <p className="font-josefin text-xs mb-3">{fr ? 'Septembre 2025 — Septembre 2026' : 'September 2025 — September 2026'}</p>
-    <div className="grid grid-cols-2 gap-2 md:gap-3">
-      {stats.map((stat, i) => <motion.div key={stat.label} initial={reduced ? false : { opacity: 0, y: 25, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.12 }} whileHover={reduced ? undefined : { y: -4 }} className={`relative overflow-hidden min-w-0 flex flex-col justify-between ${compact ? 'p-3' : 'p-4 md:p-6'} ${stat.style}`}>
+    <div className={`grid grid-cols-2 gap-2 md:gap-3 ${compact ? "" : "flex-1 grid-rows-[1.2fr_1fr_1fr]"}`}>
+      {stats.map((stat, i) => <motion.div key={stat.label} initial={reduced ? false : { opacity: 0, y: 25, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.12 }} whileHover={reduced ? undefined : { y: -4 }} className={`relative overflow-hidden min-w-0 flex flex-col justify-between ${compact ? 'p-3' : 'p-4 md:p-7'} ${stat.style}`}>
         {i === 0 && <svg viewBox="0 0 200 160" aria-hidden="true" className="absolute right-0 bottom-0 w-1/2 h-full opacity-30" fill="none" stroke="currentColor" strokeWidth="2">{[85,65,45,25].map((r,j)=><motion.circle key={r} cx="150" cy="85" r={r} initial={reduced ? false : {scale:0.15,opacity:0}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:reduced ? 0 : 1.1,delay:reduced ? 0 : j*0.15}} style={{transformOrigin:'150px 85px'}}/>)}</svg>}
         {i === 3 && <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 h-[80%] max-w-[25%]"><circle cx="50" cy="50" r="38" fill="none" stroke="#91c98c" strokeOpacity=".35" strokeWidth="10"/><motion.circle cx="50" cy="50" r="38" fill="none" stroke="#febe10" strokeWidth="10" initial={reduced ? false : {pathLength:0}} whileInView={{pathLength:0.1634}} viewport={{once:true}} transition={{duration:reduced ? 0 : 1.6,ease:'easeOut'}} transform="rotate(-90 50 50)"/></svg>}
-        <div className={`relative font-francoisOne leading-none tracking-tight ${i === 3 ? 'text-[#febe10]' : ''} ${compact ? 'text-[clamp(1.4rem,2.5vw,3rem)]' : 'text-[clamp(1.7rem,3.5vw,4rem)]'}`}><CommunicationNumber value={stat.value} fr={fr} decimals={stat.decimals} suffix={stat.suffix}/></div>
-        <p className="relative font-josefin mt-2 text-sm font-bold leading-snug">{stat.label}</p>
+        <div className={`relative font-francoisOne leading-none tracking-tight ${i === 3 ? 'text-[#febe10]' : ''} ${compact ? 'text-[clamp(1.4rem,2.5vw,3rem)]' : 'text-[clamp(1.8rem,4vw,4.8rem)]'}`}><CommunicationNumber value={stat.value} fr={fr} decimals={stat.decimals} suffix={stat.suffix}/></div>
+        <p className={`relative font-josefin mt-2 font-bold leading-snug ${compact ? "text-sm" : "text-base md:text-lg"}`}>{stat.label}</p>
       </motion.div>)}
     </div>
   </div>;
