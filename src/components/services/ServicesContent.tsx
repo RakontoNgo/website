@@ -96,6 +96,7 @@ const details = [
 
 interface ServiceImage {
   src: string;
+  detailSrc?: string;
   alt: string;
 }
 
@@ -258,7 +259,7 @@ export default function ServicesContent({
                 {index===0 && <CommunicationStats fr={fr} />}
                 {index!==0 && visibleOffers[index].image && (
                   <ScrollServiceImage
-                    src={visibleOffers[index].image!.src}
+                    src={visibleOffers[index].image!.detailSrc || visibleOffers[index].image!.src}
                     alt={visibleOffers[index].image!.alt}
                   />
                 )}
