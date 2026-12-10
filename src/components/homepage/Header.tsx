@@ -72,7 +72,7 @@ function Header({ data, gallery = [] }: IProps) {
         </div>
         <motion.div initial={entrance(0.85).initial} animate={entrance(0.85).animate} transition={entrance(0.85).transition} className="mt-10 flex flex-col items-start gap-6 border-t border-primary/20 pt-6 md:flex-row md:items-center md:justify-between">
           <BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr} />
-          <LinkButton className="shrink-0" textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
+          <LinkButton className="shrink-0 rakonto-discover-button" textEn="Discover Rakonto" textFr="Découvrir Rakonto" link={data.callToAction.link} />
         </motion.div>
       </div>
     </section>{selector}</>
