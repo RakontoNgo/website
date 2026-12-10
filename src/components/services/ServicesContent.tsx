@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { animate, motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import ScrollServiceImage from './ScrollServiceImage';
 
@@ -111,22 +111,35 @@ interface EditableService {
   details?: Partial<(typeof details)[number]> & { actionLink?: string };
 }
 
+function CommunicationNumber({ value, fr, decimals = 0, suffix = '' }: { value: number; fr: boolean; decimals?: number; suffix?: string }) {
+  const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [number, setNumber] = useState(value);
+  useEffect(() => {
+    if (!visible || reduced) return undefined;
+    const controls = animate(0, value, { duration: 1.5, ease: 'easeOut', onUpdate: setNumber });
+    return () => controls.stop();
+  }, [visible, reduced, value]);
+  return <motion.span onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>{(reduced || !visible ? value : number).toLocaleString(fr ? 'fr-FR' : 'en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</motion.span>;
+}
+
 function CommunicationStats({ fr, compact = false }: { fr: boolean; compact?: boolean }) {
   const reduced = useReducedMotion();
   const stats = [
-    { value: fr ? '1,17 M' : '1.17M', label: fr ? 'de vues' : 'views' },
-    { value: fr ? '342 000' : '342,000', label: fr ? 'personnes atteintes' : 'people reached' },
-    { value: fr ? '4 083' : '4,083', label: fr ? 'nouveaux abonnés' : 'new followers' },
-    { value: fr ? '16,34 %' : '16.34%', label: fr ? 'taux d’engagement' : 'engagement rate' },
+    { value: 1.17, decimals: 2, suffix: ' M', label: fr ? 'de vues' : 'views', style: 'bg-[#febe10] text-forest-dark col-span-2' },
+    { value: 342000, label: fr ? 'personnes atteintes' : 'people reached', style: 'bg-apple-light text-forest-dark' },
+    { value: 4083, label: fr ? 'nouveaux abonnés' : 'new followers', style: 'bg-[#dd6d48] text-forest-dark' },
+    { value: 16.34, decimals: 2, suffix: fr ? ' %' : '%', label: fr ? 'taux d’engagement' : 'engagement rate', style: 'bg-forest-dark text-background col-span-2' },
   ];
-  return <div className={`relative bg-[#184f39] text-white overflow-hidden border border-[#febe10] ${compact ? 'p-4 lg:p-5' : 'p-6 lg:p-10'}`}>
-    <div aria-hidden="true" className="absolute right-0 top-0 h-5 w-5 bg-[#febe10]" />
-    <p className="font-josefin text-xs uppercase tracking-widest text-[#febe10] mb-2">{fr ? 'Notre communication en chiffres' : 'Our communication in numbers'}</p>
-    <p className="font-josefin text-sm mb-5">{fr ? 'Septembre 2025 — Septembre 2026' : 'September 2025 — September 2026'}</p>
-    <div className="grid grid-cols-2 gap-x-4 gap-y-5">
-      {stats.map((stat, i) => <motion.div key={stat.label} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : i * 0.12 }} className="min-w-0 border-t border-white/40 pt-3">
-        <div className={`font-francoisOne leading-none tracking-tight text-[#febe10] ${compact ? 'text-[clamp(1.5rem,2.5vw,3rem)]' : 'text-[clamp(1.7rem,3.5vw,4rem)]'}`}>{stat.value}</div>
-        <p className="font-josefin mt-2 text-sm leading-snug">{stat.label}</p>
+  return <div className="bg-primary text-background brand-lens-texture p-3 md:p-4">
+    <p className="font-josefin text-xs uppercase tracking-widest mb-2">{fr ? 'Notre communication en chiffres' : 'Our communication in numbers'}</p>
+    <p className="font-josefin text-xs mb-3">{fr ? 'Septembre 2025 — Septembre 2026' : 'September 2025 — September 2026'}</p>
+    <div className="grid grid-cols-2 gap-2 md:gap-3">
+      {stats.map((stat, i) => <motion.div key={stat.label} initial={reduced ? false : { opacity: 0, y: 25, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.12 }} whileHover={reduced ? undefined : { y: -4 }} className={`relative overflow-hidden min-w-0 flex flex-col justify-between ${compact ? 'p-3' : 'p-4 md:p-6'} ${stat.style}`}>
+        {i === 0 && <svg viewBox="0 0 200 160" aria-hidden="true" className="absolute right-0 bottom-0 w-1/2 h-full opacity-30" fill="none" stroke="currentColor" strokeWidth="2">{[85,65,45,25].map((r,j)=><motion.circle key={r} cx="150" cy="85" r={r} initial={reduced ? false : {scale:0.15,opacity:0}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:reduced ? 0 : 1.1,delay:reduced ? 0 : j*0.15}} style={{transformOrigin:'150px 85px'}}/>)}</svg>}
+        {i === 3 && <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 h-[80%] max-w-[25%]"><circle cx="50" cy="50" r="38" fill="none" stroke="#91c98c" strokeOpacity=".35" strokeWidth="10"/><motion.circle cx="50" cy="50" r="38" fill="none" stroke="#febe10" strokeWidth="10" initial={reduced ? false : {pathLength:0}} whileInView={{pathLength:0.1634}} viewport={{once:true}} transition={{duration:reduced ? 0 : 1.6,ease:'easeOut'}} transform="rotate(-90 50 50)"/></svg>}
+        <div className={`relative font-francoisOne leading-none tracking-tight ${i === 3 ? 'text-[#febe10]' : ''} ${compact ? 'text-[clamp(1.4rem,2.5vw,3rem)]' : 'text-[clamp(1.7rem,3.5vw,4rem)]'}`}><CommunicationNumber value={stat.value} fr={fr} decimals={stat.decimals} suffix={stat.suffix}/></div>
+        <p className="relative font-josefin mt-2 text-sm font-bold leading-snug">{stat.label}</p>
       </motion.div>)}
     </div>
   </div>;
