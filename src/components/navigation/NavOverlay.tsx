@@ -3,8 +3,6 @@ import { usePathname } from 'next/navigation';
 import React, { Dispatch, SetStateAction, useState } from 'react';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { INavLinks, ISocialMedia } from '../../../types';
-
-
 import SocialMedia from '../global/SocialMedia';
 import LangButton from '../global/buttons/LangButton';
 
@@ -49,9 +47,10 @@ function NavOverlay({
           <nav aria-label={fr ? 'Navigation principale' : 'Main navigation'} className="mt-6 flex flex-col">
             {navLinks.filter(item => item.nameEn !== 'Explore' && item.link !== '/community' && !/^(our values|nos valeurs)$/i.test(item.nameEn.trim())).map(item => {
               const story = /ourhistory/i.test(item.link);
+              const label = fr ? item.nameFr : item.nameEn;
               return <div key={item.link} className="border-b border-background/30 py-3">
                 <div className="flex items-center justify-between gap-3">
-                  <Link href={item.link} onClick={close} aria-current={isCurrent(item.link) ? 'page' : undefined} className={mainClass}>{/^\\/articles\\/?$/.test(item.link) ? journalLabel : (fr ? item.nameFr : item.nameEn)}</Link>
+                  <Link href={item.link} onClick={close} aria-current={isCurrent(item.link) ? 'page' : undefined} className={mainClass}>{/^\/articles\/?$/.test(item.link) ? journalLabel : label}</Link>
                   {story && <button type="button" aria-label={fr ? 'Rubriques de notre histoire' : 'Our story chapters'} aria-expanded={storyOpen} onClick={() => setStoryOpen(!storyOpen)} className="h-11 w-11 shrink-0 text-3xl">{storyOpen ? '−' : '+'}</button>}
                 </div>
                 {story && storyOpen && <div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg">{chapters.map(chapter => <Link key={chapter[0]} href={`/ourhistory#${chapter[0]}`} onClick={close}>{fr ? chapter[2] : chapter[1]}</Link>)}</div>}
@@ -61,7 +60,7 @@ function NavOverlay({
               <button type="button" aria-expanded={festivalsOpen} onClick={() => setFestivalsOpen(!festivalsOpen)} className={`${mainClass} flex w-full items-center justify-between`}>Festivals <span className="flex h-11 w-11 items-center justify-center text-3xl">{festivalsOpen ? '−' : '+'}</span></button>
               {festivalsOpen && <div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg"><Link href="/festivals/echo" onClick={close}>Ec(h)o Film Festival</Link><Link href="/festivals/our-little-secret" onClick={close}>{fr ? 'Notre petit secret' : 'Our little secret'}</Link></div>}
             </div>
-            {!navLinks.some(item => /^\\/articles\\/?$/.test(item.link)) && <Link href="/articles" onClick={close} className={`${mainClass} border-b border-background/30 py-3`}>{journalLabel}</Link>}
+            {!navLinks.some(item => /^\/articles\/?$/.test(item.link)) && <Link href="/articles" onClick={close} className={`${mainClass} border-b border-background/30 py-3`}>{journalLabel}</Link>}
             <Link href="/community" onClick={close} className="mt-6 bg-background px-4 py-4 text-center font-josefin text-lg font-bold text-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'}</Link>
           </nav>
         </div>
