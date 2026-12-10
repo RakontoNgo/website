@@ -39,31 +39,27 @@ function NavOverlay({
           <div className="w-full flex justify-end">
             <CloseButton onClick={() => setIsOverlayOpen(false)} />
           </div>
-          <div className="flex flex-col space-y-2">
-            {!navLinks.some(item => item.link === '/community') && (
-              <Link href="/community" onClick={() => setIsOverlayOpen(false)} aria-current={isCurrent('/community') ? 'page' : undefined} className="rakonto-overlay-link font-francoisOne text-3xl uppercase leading-tight lg:text-4xl">
-                {selectedLanguage === 'Fr' ? 'Rejoindre la communauté' : 'Join the community'}
-              </Link>
-            )}
-            {navLinks.filter(item => !/^(our values|nos valeurs)$/i.test(item.nameEn.trim()) && !/^(our values|nos valeurs)$/i.test(item.nameFr.trim()) && !/\/ourvalues\/?(?:[?#].*)?$/i.test(item.link)).map((item) => (
-              <div
-                className="font-francoisOne uppercase text-[50px] lg:text-[65px] leading-none text-background"
-                key={item.nameFr}
-              >
-                <Link onClick={() => setIsOverlayOpen(false)} href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-overlay-link">
-                  <h1>
-                    {selectedLanguage === 'Fr' ? (/^\/articles\/?$/.test(item.link) && 'Le journal' || item.nameFr) : (/^\/articles\/?$/.test(item.link) && 'Journal' || item.nameEn)}
-                  </h1>
-                </Link>
-              </div>
-            ))}
-            <div className="mt-3 font-francoisOne uppercase text-4xl">Festivals</div>
-            <Link href="/festivals/echo" onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link font-josefin text-xl">Ec(h)o Film Festival</Link>
-            <Link href="/festivals/our-little-secret" onClick={() => setIsOverlayOpen(false)} className="rakonto-overlay-link font-josefin text-xl">{selectedLanguage === 'Fr' ? 'Notre petit secret' : 'Our little secret'}</Link>
-          </div>
+          <nav aria-label={fr ? 'Navigation principale' : 'Main navigation'} className="mt-6 flex flex-col">
+            {navLinks.filter(item => item.nameEn !== 'Explore' && item.link !== '/community' && !/^(our values|nos valeurs)$/i.test(item.nameEn.trim())).map(item => {
+              const story = /ourhistory/i.test(item.link);
+              return <div key={item.link} className="border-b border-background/30 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <Link href={item.link} onClick={close} aria-current={isCurrent(item.link) ? 'page' : undefined} className={mainClass}>{/^\\/articles\\/?$/.test(item.link) ? journalLabel : (fr ? item.nameFr : item.nameEn)}</Link>
+                  {story && <button type="button" aria-label={fr ? 'Rubriques de notre histoire' : 'Our story chapters'} aria-expanded={storyOpen} onClick={() => setStoryOpen(!storyOpen)} className="h-11 w-11 shrink-0 text-3xl">{storyOpen ? '−' : '+'}</button>}
+                </div>
+                {story && storyOpen && <div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg">{chapters.map(chapter => <Link key={chapter[0]} href={`/ourhistory#${chapter[0]}`} onClick={close}>{fr ? chapter[2] : chapter[1]}</Link>)}</div>}
+              </div>;
+            })}
+            <div className="border-b border-background/30 py-3">
+              <button type="button" aria-expanded={festivalsOpen} onClick={() => setFestivalsOpen(!festivalsOpen)} className={`${mainClass} flex w-full items-center justify-between`}>Festivals <span className="flex h-11 w-11 items-center justify-center text-3xl">{festivalsOpen ? '−' : '+'}</span></button>
+              {festivalsOpen && <div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg"><Link href="/festivals/echo" onClick={close}>Ec(h)o Film Festival</Link><Link href="/festivals/our-little-secret" onClick={close}>{fr ? 'Notre petit secret' : 'Our little secret'}</Link></div>}
+            </div>
+            {!navLinks.some(item => /^\\/articles\\/?$/.test(item.link)) && <Link href="/articles" onClick={close} className={`${mainClass} border-b border-background/30 py-3`}>{journalLabel}</Link>}
+            <Link href="/community" onClick={close} className="mt-6 bg-background px-4 py-4 text-center font-josefin text-lg font-bold text-primary">{fr ? 'Rejoindre la communauté' : 'Join the community'}</Link>
+          </nav>
         </div>
 
-        <div className="text-background flex flex-row items-center justify-between w-full">
+        <div className="mt-8 text-background flex flex-row items-center justify-between w-full">
           <LangButton />
           <SocialMedia socialMedia={socialMedia} isFooter={false} />
         </div>
