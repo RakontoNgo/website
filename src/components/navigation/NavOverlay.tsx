@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { Dispatch, SetStateAction } from 'react';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { INavLinks, ISocialMedia } from '../../../types';
-import CloseButton from '../global/buttons/CloseButton';
+
 
 import SocialMedia from '../global/SocialMedia';
 import LangButton from '../global/buttons/LangButton';
@@ -23,6 +23,13 @@ function NavOverlay({
 }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const pathname = usePathname();
+  const fr = selectedLanguage === 'Fr';
+  const journalLabel = fr ? 'Le journal' : 'Journal';
+  const [storyOpen, setStoryOpen] = useState(false);
+  const [festivalsOpen, setFestivalsOpen] = useState(false);
+  const close = () => setIsOverlayOpen(false);
+  const mainClass = 'rakonto-overlay-link font-francoisOne text-[clamp(1.7rem,7vw,2.7rem)] leading-tight';
+  const chapters = [['vision','Our vision','Notre vision'],['approach','Our approach','Notre démarche'],['history','Our history','Notre histoire'],['impact','Our impact','Notre impact'],['team','Our team','Notre équipe'],['home','Our home','Notre maison']];
   const isCurrent = (link: string) => {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
@@ -31,13 +38,13 @@ function NavOverlay({
   return (
     <>
       <div
-        className={`fixed  top-0 z-50 bg-primary text-background overflow-y-scroll p-4 md:p-10 h-full flex flex-col justify-between  right-0 w-full md:w-6/12 transform ${
-          isOverlayOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed  top-0 z-50 bg-primary text-background overflow-y-auto p-4 md:p-10 h-full flex flex-col justify-between  right-0 w-full md:w-6/12 transform ${
+          isOverlayOpen ? 'translate-x-0' : 'translate-x-full invisible'
         } ease-in-out duration-700`}
       >
         <div>
           <div className="w-full flex justify-end">
-            <CloseButton onClick={() => setIsOverlayOpen(false)} />
+            <button type="button" aria-label={fr ? 'Fermer le menu' : 'Close menu'} onClick={close} className="flex h-11 w-11 items-center justify-center"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M5 3L23 21M23 3L5 21" stroke="currentColor" strokeWidth="2" /></svg></button>
           </div>
           <nav aria-label={fr ? 'Navigation principale' : 'Main navigation'} className="mt-6 flex flex-col">
             {navLinks.filter(item => item.nameEn !== 'Explore' && item.link !== '/community' && !/^(our values|nos valeurs)$/i.test(item.nameEn.trim())).map(item => {
