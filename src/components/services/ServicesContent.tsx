@@ -157,10 +157,11 @@ export default function ServicesContent({
           <p className="font-josefin text-lg md:text-xl max-w-3xl">{fr ? 'Des expertises artistiques, pédagogiques et audiovisuelles pour vos projets, organisations et événements.' : 'Artistic, educational and audiovisual expertise for your projects, organisations and events.'}</p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-center">
             <div>
-              {visibleOffers.map((offer,index) => <Link key={offer.id} href={`#service-${index+1}`} onMouseEnter={()=>setActive(index)} onFocus={()=>setActive(index)} className={`group block border-t border-background/35 py-4 transition-colors ${active===index?'text-[#febe10]':'text-background'}`}>
+              {visibleOffers.map((offer,index) => <Link key={offer.id} href={`#service-${index+1}`} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(index);}} onFocus={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(index);}} onClick={event=>{if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches){event.preventDefault();setActive(index);}}} className={`group block border-t border-background/35 py-4 transition-colors ${active===index?'text-[#febe10]':'text-background'}`}>
                 <div className="flex items-center gap-4"><span className="font-josefin text-sm">0{index+1}</span><span className="flex-1 font-francoisOne text-2xl md:text-3xl leading-tight">{fr?offer.titleFr:offer.titleEn}</span><span className="text-2xl transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span></div>
                 <motion.div initial={false} animate={{height:active===index?'auto':0}} transition={{duration:reduceMotion?0:0.3}} className="overflow-hidden"><p className="pl-9 pt-3 font-josefin text-base text-background">{fr ? offer.shortDescriptionFr?.trim() || offer.textFr : offer.shortDescriptionEn?.trim() || offer.textEn}</p></motion.div>
               </Link>)}
+              <Link href={`#service-${active+1}`} className="mb-5 inline-flex pl-9 font-josefin text-sm underline lg:hidden">{fr ? 'En savoir plus' : 'Learn more'} ↗</Link>
               <div className="border-t border-background/35 pt-6"><Link href="/contact" className="inline-flex bg-[#febe10] text-[#184f39] px-5 py-3 font-josefin font-bold hover:bg-background transition-colors">{fr?'Parlons de votre projet':'Discuss your project'} ↗</Link></div>
             </div>
             <div className="relative aspect-[5/4] hidden lg:block">
