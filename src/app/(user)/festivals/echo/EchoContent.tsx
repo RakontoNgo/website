@@ -101,16 +101,17 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#283225", "#f7eb78"], lab: ["#aa6028", "#f1e8d5"], visit: ["#283225", "#f7eb78"] };
   const [navBackground, navForeground] = pageNavColors[page] || ["#283225", "#f7eb78"];
   const practicalPhoto = content?.practicalHeroPhoto || content?.homeTerritoryPhoto || content?.venuePhotos?.[0] || content?.heroBackground;
-  const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
+  const transparentNav = Boolean(overHero && ((page === 'home' && content?.heroBackground) || (page === 'visit' && practicalPhoto)));
+  const transparentText = page === 'visit' ? 'yellow' : (content?.heroTextColor || 'yellow');
   const practicalNav = page === 'visit' && Boolean(practicalPhoto);
   const openMenuLabel = fr ? 'Ouvrir le menu' : 'Open menu';
   const closeMenuLabel = fr ? 'Fermer le menu' : 'Close menu';
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
-      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav && !menuOpen ? "transparent" : navBackground, color: transparentNav && !menuOpen ? heroColors[content?.heroTextColor || "yellow"] : navForeground, borderColor: transparentNav && !menuOpen ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
+      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav && !menuOpen ? "transparent" : navBackground, color: transparentNav && !menuOpen ? heroColors[transparentText] : navForeground, borderColor: transparentNav && !menuOpen ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
         <Link href="/" className="hidden text-xs xl:block">← Rakonto</Link>
-        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav && !menuOpen ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
+        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav && !menuOpen ? transparentText === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
         <div className="hidden flex-wrap gap-4 text-sm xl:flex">{[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Équipe & jury' : 'Team & jury'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
         <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="ml-auto flex shrink-0 items-center gap-2 text-sm xl:ml-0">
           <button type="button" lang="fr" aria-pressed={fr} onClick={() => { localStorage.setItem('Lang', 'Fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
@@ -126,7 +127,7 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
           <Link href="/" className="mt-6 block text-sm" onClick={() => setMenuOpen(false)}>← Rakonto</Link>
         </div>}
       </nav>
-      {page !== 'home' && <section ref={hero} />}
+      {page !== 'home' && page !== 'visit' && <section ref={hero} />}
       {page !== 'about' && <section ref={story} />}
       {page !== 'programme' && <section ref={film} />}
       {page === 'home' && <>
@@ -241,8 +242,8 @@ The festival itself is conceived around these echoes: between films and new crea
         </section>)}
       </>}
       {page === 'visit' && <>
-        <section className={`echo-paper relative isolate flex min-h-[60svh] flex-col justify-end overflow-hidden px-6 py-14 md:min-h-[65vh] md:px-16 md:py-20 ${practicalNav ? 'bg-[#283225] text-[#f7eb78]' : 'bg-[#f7eb78] text-[#283225]'}`}>
-          {practicalPhoto && <motion.div initial={reduced ? false : {scale:1.08}} animate={{scale:1}} transition={{duration:1.4}} className="pointer-events-none absolute inset-0 -z-10"><Image src={practicalPhoto} alt="" fill priority sizes="100vw" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#182017]/95 via-[#182017]/70 to-[#182017]/35"/></motion.div>}
+        <section ref={hero} style={practicalNav ? {marginTop: -navHeight, paddingTop: navHeight + 64} : undefined} className={`echo-paper relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden px-6 pb-14 pt-16 md:min-h-[90vh] md:px-16 md:pb-20 ${practicalNav ? 'bg-[#283225] text-[#f7eb78]' : 'bg-[#f7eb78] text-[#283225]'}`}>
+          {practicalPhoto && <motion.div initial={reduced ? false : {scale:1.08}} animate={{scale:1}} transition={{duration:1.4}} className="pointer-events-none absolute inset-0 -z-10"><Image src={practicalPhoto} alt="" fill priority sizes="100vw" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#182017]/90 via-[#182017]/35 to-[#182017]/45"/></motion.div>}
           <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
           <div className="mt-10 grid gap-6 border-y border-current py-7 md:grid-cols-3">
             <div><p className="text-xs uppercase tracking-widest">{fr?'Quand ?':'When?'}</p><p className="echo-serif mt-3 text-3xl">{copy('practicalDates',copy('dates','03 — 07.03.2027','03 — 07.03.2027'),copy('dates','03 — 07.03.2027','03 — 07.03.2027'))}</p></div>
