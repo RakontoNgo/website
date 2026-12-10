@@ -109,7 +109,7 @@ export default function HeroCollage({ photos, headline }: { photos: string[]; he
     last.current=now;
     if(points.current.length>600) points.current.shift();
   }} onPointerLeave={()=>{raw.set(0);last.current=0;}}>
-    <div className="relative min-h-[420px] lg:min-h-[clamp(440px,39vw,600px)]">
+    <div className="relative min-h-[clamp(420px,125vw,600px)] lg:min-h-[clamp(440px,39vw,600px)]">
       <svg aria-hidden="true" viewBox="0 0 1200 650" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M92 170 Q108 144 119 166 T151 159" stroke="#febe10" strokeWidth="3"/>
         <path d="M1030 76 L1041 96 L1063 85 M1041 96 L1035 116" stroke="#91c98c" strokeWidth="3"/>
@@ -119,10 +119,10 @@ export default function HeroCollage({ photos, headline }: { photos: string[]; he
         <path d="M350 65 L356 79 M340 76 L369 69" stroke="#dd6d48" strokeWidth="3"/>
       </svg>
       {images.map((src,index)=><OrbitPhoto key={src} src={src} angle={index*2*Math.PI/images.length-0.35} phase={phase}/>)}
-      <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[280px] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(440px,39vw,600px)]">
+      <motion.h1 style={{x:reduced?0:textX}} className="pointer-events-none relative z-20 flex min-h-[clamp(420px,125vw,600px)] flex-col items-center justify-center text-center font-francoisOne text-[clamp(2rem,8.5vw,4.5rem)] lg:text-[clamp(2.8rem,6.5vw,7rem)] font-bold leading-[0.94] tracking-[-0.045em] lg:min-h-[clamp(440px,39vw,600px)]">
         {headline.map((line,index)=><motion.span key={line} className="pointer-events-auto block" initial={reduced ? false : {y:42,rotateX:-28,scale:0.94}} animate={{y:0,rotateX:0,scale:1}} transition={{type:'spring',stiffness:95,damping:20,delay:reduced ? 0 : index*0.13}} whileHover={reduced?undefined:{scale:1.035,color:'#febe10'}} style={{textShadow:'0 2px 12px rgba(19,121,95,.8)'}}>{line}{index===headline.length-1&&!line.endsWith('.')&&<span className="text-tertiary">.</span>}</motion.span>)}
       </motion.h1>
-      <div className="relative z-10 grid grid-cols-3 gap-2 lg:hidden">{images.slice(0,3).map(src=><div key={src} className="relative aspect-[3/4]"><Image src={src} alt="" fill sizes="33vw" className="object-cover"/></div>)}</div>
+      <div className="pointer-events-none absolute inset-0 lg:hidden">{images.slice(0,8).map((src,index)=>{ const angle=index*2*Math.PI/Math.min(images.length,8); return <motion.div key={src} className="absolute h-[16%] w-[26%]" style={{left:`${50+Math.cos(angle)*35}%`,top:`${50+Math.sin(angle)*40}%`,x:"-50%",y:"-50%",rotate:index%2===0?-9:8}} initial={reduced?false:{opacity:0,scale:0.5}} animate={reduced?{opacity:1,scale:1}:{opacity:1,scale:1,y:["-50%","-56%","-50%"]}} transition={{opacity:{duration:0.5,delay:index*0.08},scale:{duration:0.6,delay:index*0.08},y:{duration:4+index*0.3,repeat:Infinity,ease:"easeInOut"}}}><Image src={src} alt="" fill sizes="26vw" className="object-cover shadow-lg"/></motion.div>;})}</div>
     </div>
     <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full"/>
   </div>;
