@@ -59,7 +59,8 @@ export default async function ServicesPage() {
   const services: SanityService[] = await client.fetch(getEditableServices);
 
   const images = projects.map((project) => ({
-    src: urlForImage(project.mainImage.asset).width(1100).height(680).fit('crop').url(),
+    src: urlForImage(project.mainImage.asset).width(1500).height(1200).fit('crop').quality(90).url(),
+    detailSrc: urlForImage(project.mainImage).width(1500).height(1800).fit('crop').quality(92).url(),
     alt: project.mainImage.alt || project.title,
   }));
 
@@ -86,7 +87,8 @@ export default async function ServicesPage() {
     shortDescriptionEn: service.shortDescriptionEn,
     image: service.image?.asset
       ? {
-          src: urlForImage(service.image.asset).width(1100).height(680).fit('crop').url(),
+          src: urlForImage(service.image.asset).width(1500).height(1200).fit('crop').quality(90).url(),
+          detailSrc: urlForImage(service.image).width(1500).height(1800).fit('crop').quality(92).url(),
           alt: service.image.alt || service.titleFr,
         }
       : undefined,
