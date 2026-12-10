@@ -241,9 +241,9 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
         </section>)}
       </>}
-      {page === 'visit' && <>
-        <section ref={hero} style={practicalNav ? {marginTop: -navHeight, paddingTop: navHeight + 64} : undefined} className={`echo-paper relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden px-6 pb-14 pt-16 md:min-h-[90vh] md:px-16 md:pb-20 ${practicalNav ? 'bg-[#283225] text-[#f7eb78]' : 'bg-[#f7eb78] text-[#283225]'}`}>
-          {practicalPhoto && <motion.div initial={reduced ? false : {scale:1.08}} animate={{scale:1}} transition={{duration:1.4}} className="pointer-events-none absolute inset-0 -z-10"><Image src={practicalPhoto} alt="" fill priority sizes="100vw" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#182017]/90 via-[#182017]/35 to-[#182017]/45"/></motion.div>}
+      {page === 'visit' && <div className="relative isolate" style={practicalNav ? {marginTop: -navHeight} : undefined}>
+        {practicalPhoto && <div aria-hidden="true" className="pointer-events-none sticky top-0 -z-10 h-[100svh] overflow-hidden" style={{marginBottom:'-100svh'}}><Image src={practicalPhoto} alt="" fill priority sizes="100vw" className="object-cover"/><div className="absolute inset-0 bg-[#182017]/50"/></div>}
+        <section ref={hero} style={practicalNav ? {paddingTop: navHeight + 64} : undefined} className={`echo-paper relative flex min-h-[85svh] flex-col justify-end overflow-hidden px-6 pb-14 pt-16 md:min-h-[90vh] md:px-16 md:pb-20 ${practicalNav ? 'text-[#f7eb78]' : 'bg-[#f7eb78] text-[#283225]'}`}>
           <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
           <div className="mt-10 grid gap-6 border-y border-current py-7 md:grid-cols-3">
             <div><p className="text-xs uppercase tracking-widest">{fr?'Quand ?':'When?'}</p><p className="echo-serif mt-3 text-3xl">{copy('practicalDates',copy('dates','03 — 07.03.2027','03 — 07.03.2027'),copy('dates','03 — 07.03.2027','03 — 07.03.2027'))}</p></div>
@@ -252,13 +252,13 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
           <p className="mt-8 max-w-3xl whitespace-pre-line text-lg">{copy('practicalText', 'Préparez votre venue au festival. Les informations détaillées seront complétées à l’approche de l’événement.', 'Plan your visit to the festival. Further details will be added closer to the event.')}</p>
         </section>
-        <section className="echo-paper bg-[#283225] px-6 py-14 text-[#f7eb78] md:px-16 md:py-20">
+        <section className={`relative border-t border-[#f7eb78]/40 px-6 py-14 text-[#f7eb78] md:px-16 md:py-20 ${practicalNav ? "bg-[#283225]/65" : "bg-[#283225]"}`}>
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div><p className="text-xs uppercase tracking-widest">01 / {fr?'Les lieux':'Venues'}</p><h2 className="echo-serif mt-5 text-4xl md:text-5xl">{copy('venueName','La Ferme Guilhembaqué','La Ferme Guilhembaqué')}</h2><p className="mt-5 max-w-prose text-lg">{fr?'Le festival prend place à Laroin, près de Pau. Les lieux précis des projections et rencontres seront indiqués dans le programme.':'The festival takes place in Laroin, near Pau. Screening and event venues will be listed in the programme.'}</p><div className="mt-7 flex flex-wrap gap-4"><Link href="/festivals/echo/programme" className="echo-ticket">Programme ↗</Link><a href="https://www.google.com/maps/search/?api=1&query=La+Ferme+Guilhembaqu%C3%A9+Laroin+France" className="echo-ticket">{fr?'Voir sur la carte':'View map'} ↗</a></div></div>
             {(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) && <div className="relative aspect-[4/3]"><Image src={(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) as string} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" /></div>}
           </div>
         </section>
-        <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+        <section className={`relative px-6 py-14 md:px-16 md:py-20 ${practicalNav ? "border-t border-[#f7eb78]/40 bg-[#283225]/75 text-[#f7eb78]" : "bg-[#f7eb78] text-[#283225]"}`}>
           <h2 className="echo-serif mb-8 text-4xl md:text-5xl">{fr?'Préparer sa venue':'Plan your visit'}</h2>
           <div className="grid gap-x-10 md:grid-cols-2">
             {[
@@ -270,7 +270,7 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
           <div className="mt-8 border-t border-current pt-8"><h3 className="echo-serif text-3xl">{fr?'Une question ?':'Any questions?'}</h3><Link href="/contact" className="echo-ticket mt-5 inline-block">{fr?'Nous contacter':'Contact us'} ↗</Link></div>
         </section>
-      </>}
+      </div>}
       {page === 'about' && <section id="echo-team" className="echo-paper bg-[#283225] px-6 py-16 text-[#f7eb78] md:px-16 md:py-24"><h2 className="echo-serif mb-12 text-5xl md:text-7xl">{fr?'Les équipes d’Ec(h)o':'The Ec(h)o teams'}</h2>
         {[
           {id:'team',title:fr?'L’équipe coordinatrice':'Festival coordination team'},
