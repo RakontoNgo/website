@@ -60,7 +60,7 @@ export default async function ServicesPage() {
 
   const images = projects.map((project) => ({
     src: urlForImage(project.mainImage.asset).width(1500).height(1200).fit('crop').quality(90).url(),
-    detailSrc: urlForImage(project.mainImage).width(1500).height(1800).fit('crop').quality(92).url(),
+    detailSrc: urlForImage(project.mainImage.asset).width(1500).height(1800).fit('crop').quality(92).url(),
     alt: project.mainImage.alt || project.title,
   }));
 
@@ -88,7 +88,7 @@ export default async function ServicesPage() {
     image: service.image?.asset
       ? {
           src: urlForImage(service.image.asset).width(1500).height(1200).fit('crop').quality(90).url(),
-          detailSrc: urlForImage(service.image).width(1500).height(1800).fit('crop').quality(92).url(),
+          detailSrc: urlForImage(service.image.asset).width(1500).height(1800).fit('crop').quality(92).url(),
           alt: service.image.alt || service.titleFr,
         }
       : undefined,
