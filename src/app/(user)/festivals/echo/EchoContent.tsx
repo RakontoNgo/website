@@ -39,6 +39,7 @@ type FestivalContent = {
   partnerLogos?: { name: string; logo?: string; website?: string }[];
   instagram?: string;
   heroBackground?: string;
+  practicalHeroPhoto?: string;
   heroCustomLogo?: string;
   heroLogoVersion?: string;
   heroTextColor?: string;
@@ -97,9 +98,11 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
-  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#283225", "#f7eb78"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f7eb78", "#283225"] };
+  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#283225", "#f7eb78"], lab: ["#aa6028", "#f1e8d5"], visit: ["#283225", "#f7eb78"] };
   const [navBackground, navForeground] = pageNavColors[page] || ["#283225", "#f7eb78"];
+  const practicalPhoto = content?.practicalHeroPhoto || content?.homeTerritoryPhoto || content?.venuePhotos?.[0] || content?.heroBackground;
   const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
+  const practicalNav = page === 'visit' && Boolean(practicalPhoto);
   const openMenuLabel = fr ? 'Ouvrir le menu' : 'Open menu';
   const closeMenuLabel = fr ? 'Fermer le menu' : 'Close menu';
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
@@ -238,7 +241,8 @@ The festival itself is conceived around these echoes: between films and new crea
         </section>)}
       </>}
       {page === 'visit' && <>
-        <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+        <section className={`echo-paper relative isolate flex min-h-[60svh] flex-col justify-end overflow-hidden px-6 py-14 md:min-h-[65vh] md:px-16 md:py-20 ${practicalNav ? 'bg-[#283225] text-[#f7eb78]' : 'bg-[#f7eb78] text-[#283225]'}`}>
+          {practicalPhoto && <motion.div initial={reduced ? false : {scale:1.08}} animate={{scale:1}} transition={{duration:1.4}} className="pointer-events-none absolute inset-0 -z-10"><Image src={practicalPhoto} alt="" fill priority sizes="100vw" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#182017]/95 via-[#182017]/70 to-[#182017]/35"/></motion.div>}
           <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
           <div className="mt-10 grid gap-6 border-y border-current py-7 md:grid-cols-3">
             <div><p className="text-xs uppercase tracking-widest">{fr?'Quand ?':'When?'}</p><p className="echo-serif mt-3 text-3xl">{copy('practicalDates',copy('dates','03 — 07.03.2027','03 — 07.03.2027'),copy('dates','03 — 07.03.2027','03 — 07.03.2027'))}</p></div>
