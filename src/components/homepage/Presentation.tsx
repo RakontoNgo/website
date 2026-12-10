@@ -72,7 +72,7 @@ function Presentation({ data }: IProps) {
             pointerX.set((event.clientX-rect.left)/rect.width*2-1);
             pointerY.set((event.clientY-rect.top)/rect.height*2-1);
           }} onPointerLeave={() => {pointerX.set(0);pointerY.set(0);}}>
-            <div className="relative z-10 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
+            <div className="relative z-10 order-2 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
                   <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => selectActivity(index)} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(1.65rem,3.5vw,3.75rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
@@ -87,7 +87,7 @@ function Presentation({ data }: IProps) {
                 </div>
               ))}
             </div>
-            <div className="relative aspect-[5/4] lg:order-1 lg:self-start" style={{perspective:1000}}>
+            <div className="relative order-1 aspect-[5/4] lg:order-1 lg:self-start" style={{perspective:1000}}>
               <motion.div className="absolute inset-[6%]" style={{rotateX,rotateY,x:photoX,y:photoY,transformStyle:"preserve-3d"}}>
               {items.map((item,index) => item.image?.asset && (
                 <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
