@@ -25,7 +25,7 @@ export default function HeroLab({ variant, data, fr, headline, photos }: { varia
       {!collage && <div className="flex justify-between gap-4 border-b border-current pb-4 text-xs font-bold uppercase tracking-[0.2em]"><span>{eyebrow}</span><span>Rakonto / 01</span></div>}
       {collage ? <HeroCollage photos={images} headline={headline}/> : <div className="relative py-8"><div className="relative z-10">{title}</div></div>}
       {archive && <div className="relative -mx-5 overflow-hidden md:-mx-12"><motion.div animate={reduced?undefined:{x:['0%','-50%']}} transition={{duration:45,repeat:Infinity,ease:'linear'}} className="flex w-max gap-3">{[0,1].map(copy=><div key={copy} className="flex gap-3">{images.map(src=><div key={src} className="relative h-32 w-48 shrink-0 md:h-48 md:w-72"><Image src={src} alt="" fill sizes="288px" className="object-cover"/></div>)}</div>)}</motion.div></div>}
-      <div className="flex flex-col items-start justify-between gap-6 border-t border-current pt-6 md:flex-row md:items-center"><BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr}/><div className="bg-[#fffff8] p-1 text-[#184f39]"><LinkButton textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link}/></div></div>
+      <div className="flex flex-col items-start justify-between gap-6 border-t border-current pt-6 md:flex-row md:items-center"><BasicText className="max-w-2xl font-josefin text-lg" contentEn={data.textEn} contentFr={data.textFr}/><div className="bg-[#fffff8] p-1 text-[#184f39]"><LinkButton className="rakonto-discover-button" textEn="Discover Rakonto" textFr="Découvrir Rakonto" link={data.callToAction.link}/></div></div>
     </div>
   </section>;
 }
