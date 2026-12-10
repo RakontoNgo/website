@@ -490,3 +490,10 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
     }
   }
 }
+
+#rakonto-home-hero .rakonto-discover-button:hover,
+#rakonto-home-hero .rakonto-discover-button:focus-visible {
+  background: #febe10;
+  border-color: #febe10;
+  color: #184f39;
+}
