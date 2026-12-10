@@ -207,11 +207,10 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'people' && <>
         <section className="echo-paper bg-[#f1e8d5] px-6 py-16 text-[#283225] md:px-16 md:py-24">
           <p className="text-xs uppercase tracking-widest">Ec(h)o / 2027</p>
-          <h1 className="echo-serif mt-6 text-5xl leading-none md:text-8xl">{fr?'Les visages d’Ec(h)o.':'People behind Ec(h)o.'}</h1>
-          <p className="mt-8 max-w-2xl text-xl">{fr?'Un festival se construit à plusieurs.':'A festival is a collective endeavour.'}</p>
+          <h1 className="echo-serif mt-6 text-5xl leading-none md:text-8xl">{fr?'Jury & sélection.':'Jury & selection.'}</h1>
+          <p className="mt-8 max-w-2xl text-xl">{fr?'Découvrez les personnes qui sélectionnent les films et décernent les prix.':'Meet the people who select the films and award the prizes.'}</p>
         </section>
         {[
-          {id:'team',title:fr?'L’équipe du festival':'The festival team',style:'bg-[#283225] text-[#f7eb78]'},
           {id:'selection',title:fr?'Le comité de sélection':'The selection committee',style:'bg-[#f7eb78] text-[#283225]'},
           {id:'jury',title:fr?'Le jury':'The jury',style:'bg-[#aa6028] text-[#f1e8d5]'}
         ].map(group=><section key={group.id} id={group.id} className={`echo-paper px-6 py-16 md:px-16 md:py-24 ${group.style}`}>
@@ -256,6 +255,25 @@ The festival itself is conceived around these echoes: between films and new crea
           <div className="mt-8 border-t border-current pt-8"><h3 className="echo-serif text-3xl">{fr?'Une question ?':'Any questions?'}</h3><Link href="/contact" className="echo-ticket mt-5 inline-block">{fr?'Nous contacter':'Contact us'} ↗</Link></div>
         </section>
       </>}
+      {page === 'about' && <section id="echo-team" className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16"><h2 className="echo-serif text-5xl">{fr?'Les équipes d’Ec(h)o':'The Ec(h)o teams'}</h2></section>}
+      {page === 'about' && <>
+        {[
+          {id:'team',title:fr?'L’équipe coordinatrice':'Festival coordination team',style:'bg-[#283225] text-[#f7eb78]'},
+          {id:'lab',title:fr?'L’équipe du Lab':'The Lab team',style:'bg-[#f7eb78] text-[#283225]'},
+          {id:'logistics',title:fr?'L’équipe logistique':'The logistics team',style:'bg-[#aa6028] text-[#f1e8d5]'}
+        ].map(group=><section key={group.id} id={group.id} className={`echo-paper px-6 py-16 md:px-16 md:py-24 ${group.style}`}>
+          <h2 className="echo-serif text-4xl md:text-6xl">{group.title}</h2>
+          {!(content?.people || []).some(person=>person.group===group.id) && <p className="mt-8 border-t border-current pt-6">{fr?'Les membres seront présentés prochainement.':'Members will be announced soon.'}</p>}
+          <div className="mt-10 grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {(content?.people || []).filter(person=>person.group===group.id).map(person=><article key={person._key}>
+              {person.photo && <div className="relative aspect-[4/5] overflow-hidden"><Image src={person.photo} alt={person.name} fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover transition-transform duration-700 hover:scale-105" /></div>}
+              <h3 className="echo-serif mt-5 text-3xl">{person.name}</h3>
+              <p className="mt-2 text-sm uppercase tracking-wider">{fr?person.roleFr:person.roleEn}</p>
+              {(fr?person.bioFr:person.bioEn) && <details className="mt-4 border-t border-current pt-3"><summary className="cursor-pointer">{fr?'Biographie':'Biography'}</summary><p className="mt-4 whitespace-pre-line leading-relaxed">{fr?person.bioFr:person.bioEn}</p></details>}
+            </article>)}
+          </div>
+        </section>)}
+      </>}
       {(page === 'home' || page === 'about') && <section id="echo-partners" className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
         <div className="mx-auto max-w-7xl text-center">
           <p className="text-sm uppercase tracking-widest">{copy('partnersTitle', 'Un festival porté par', 'A festival by')}</p>
@@ -283,7 +301,7 @@ The festival itself is conceived around these echoes: between films and new crea
               <Link className="hover:underline" href="/festivals/echo/about">{fr ? 'À propos' : 'About'}</Link>
               <Link className="hover:underline" href="/festivals/echo/programme">{fr ? 'Programme' : 'Programme'}</Link>
               <Link className="hover:underline" href="/festivals/echo/lab">Ecocinema Lab</Link>
-              <Link className="hover:underline" href="/festivals/echo/people">{fr ? 'Équipe & jury' : 'Team & jury'}</Link>
+              <Link className="hover:underline" href="/festivals/echo/people">{fr ? 'Jury & sélection' : 'Jury & selection'}</Link>
               <Link className="hover:underline" href="/festivals/echo/about#echo-partners">{fr ? 'Partenaires' : 'Partners'}</Link>
             </div>
             <div className="flex flex-col items-start gap-3 text-sm">
