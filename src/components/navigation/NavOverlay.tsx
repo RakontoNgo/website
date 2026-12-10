@@ -57,7 +57,7 @@ function NavOverlay({
               </div>;
             })}
             <div className="border-b border-background/30 py-3">
-              <button type="button" aria-expanded={festivalsOpen} onClick={() => setFestivalsOpen(!festivalsOpen)} className={`${mainClass} flex w-full items-center justify-between`}>Festivals <span className="flex h-11 w-11 items-center justify-center text-3xl">{festivalsOpen ? '−' : '+'}</span></button>
+              <button type="button" aria-expanded={festivalsOpen} onClick={() => setFestivalsOpen(!festivalsOpen)} className="flex w-full items-center justify-between gap-3 text-left font-francoisOne text-[clamp(1.7rem,7vw,2.7rem)] leading-tight"><span className="rakonto-overlay-link text-left">Festivals</span><span className="flex h-11 w-11 items-center justify-center text-3xl">{festivalsOpen ? '−' : '+'}</span></button>
               {festivalsOpen && <div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg"><Link href="/festivals/echo" onClick={close}>Ec(h)o Film Festival</Link><Link href="/festivals/our-little-secret" onClick={close}>{fr ? 'Notre petit secret' : 'Our little secret'}</Link></div>}
             </div>
             {!navLinks.some(item => /^\/articles\/?$/.test(item.link)) && <Link href="/articles" onClick={close} className={`${mainClass} border-b border-background/30 py-3`}>{journalLabel}</Link>}
