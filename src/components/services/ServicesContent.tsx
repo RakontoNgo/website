@@ -111,6 +111,27 @@ interface EditableService {
   details?: Partial<(typeof details)[number]> & { actionLink?: string };
 }
 
+function CommunicationStats({ fr, compact = false }: { fr: boolean; compact?: boolean }) {
+  const reduced = useReducedMotion();
+  const stats = [
+    { value: fr ? '1,17 M' : '1.17M', label: fr ? 'de vues' : 'views' },
+    { value: fr ? '342 000' : '342,000', label: fr ? 'personnes atteintes' : 'people reached' },
+    { value: fr ? '4 083' : '4,083', label: fr ? 'nouveaux abonnés' : 'new followers' },
+    { value: fr ? '16,34 %' : '16.34%', label: fr ? 'taux d’engagement' : 'engagement rate' },
+  ];
+  return <div className={`relative bg-[#184f39] text-white overflow-hidden border border-[#febe10] ${compact ? 'p-4 lg:p-5' : 'p-6 lg:p-10'}`}>
+    <div aria-hidden="true" className="absolute right-0 top-0 h-5 w-5 bg-[#febe10]" />
+    <p className="font-josefin text-xs uppercase tracking-widest text-[#febe10] mb-2">{fr ? 'Notre communication en chiffres' : 'Our communication in numbers'}</p>
+    <p className="font-josefin text-sm mb-5">{fr ? 'Septembre 2025 — Septembre 2026' : 'September 2025 — September 2026'}</p>
+    <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+      {stats.map((stat, i) => <motion.div key={stat.label} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : i * 0.12 }} className="min-w-0 border-t border-white/40 pt-3">
+        <div className={`font-francoisOne leading-none tracking-tight text-[#febe10] ${compact ? 'text-[clamp(1.5rem,2.5vw,3rem)]' : 'text-[clamp(1.7rem,3.5vw,4rem)]'}`}>{stat.value}</div>
+        <p className="font-josefin mt-2 text-sm leading-snug">{stat.label}</p>
+      </motion.div>)}
+    </div>
+  </div>;
+}
+
 export default function ServicesContent({
   images,
   services,
@@ -166,7 +187,8 @@ export default function ServicesContent({
             </div>
             <div className="relative aspect-[5/4] hidden lg:block">
               <div className="absolute inset-[5%] border-2 border-[#febe10] rotate-3"/>
-              {visibleOffers.map((offer,index)=>offer.image && <motion.div key={offer.id} initial={false} animate={{opacity:active===index?1:0,scale:active===index?1:0.96,rotate:active===index?-2:2}} transition={{duration:reduceMotion?0:0.45}} className="absolute inset-[5%] overflow-hidden"><Image src={offer.image.src} alt={offer.image.alt} fill sizes="40vw" className="object-cover"/></motion.div>)}
+              {active===0 && <motion.div key="communication-stats" initial={reduceMotion ? false : {opacity:0,y:12}} animate={{opacity:1,y:0}} className="absolute inset-[5%] flex flex-col justify-center bg-primary"><CommunicationStats fr={fr} compact /></motion.div>}
+              {visibleOffers.map((offer,index)=>index!==0 && offer.image && <motion.div key={offer.id} initial={false} animate={{opacity:active===index?1:0,scale:active===index?1:0.96,rotate:active===index?-2:2}} transition={{duration:reduceMotion?0:0.45}} className="absolute inset-[5%] overflow-hidden"><Image src={offer.image.src} alt={offer.image.alt} fill sizes="40vw" className="object-cover"/></motion.div>)}
               <span className="absolute bottom-0 right-0 bg-[#febe10] text-[#184f39] font-francoisOne text-3xl px-4 py-2">0{active+1}</span>
             </div>
           </div>
@@ -220,7 +242,8 @@ export default function ServicesContent({
               
               </div>
               <div className={index % 2 === 1 ? 'md:order-1 md:sticky md:top-24' : 'md:sticky md:top-24'}>
-                {visibleOffers[index].image && (
+                {index===0 && <CommunicationStats fr={fr} />}
+                {index!==0 && visibleOffers[index].image && (
                   <ScrollServiceImage
                     src={visibleOffers[index].image!.src}
                     alt={visibleOffers[index].image!.alt}
