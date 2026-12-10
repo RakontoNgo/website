@@ -137,6 +137,7 @@ export default defineType({
     defineField({ name: 'labTaglineEn', title: 'lab Tagline — En', type: 'string', group: 'lab' }),
     defineField({ name: 'labApplyFr', title: 'lab Apply — Fr', type: 'string', group: 'lab' }),
     defineField({ name: 'labApplyEn', title: 'lab Apply — En', type: 'string', group: 'lab' }),
+    defineField({ name: 'practicalHeroPhoto', title: 'Practical information — header image', type: 'image', group: 'practical', options: { hotspot: true } }),
     defineField({ name: 'practicalTitleFr', title: 'practical Title — Fr', type: 'string', group: 'practical' }),
     defineField({ name: 'practicalTitleEn', title: 'practical Title — En', type: 'string', group: 'practical' }),
     defineField({ name: 'practicalDatesFr', title: 'practical Dates — Fr', type: 'string', group: 'practical' }),
