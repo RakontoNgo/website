@@ -137,7 +137,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
   const timelinePanelRef = useRef<HTMLDivElement>(null);
   const [scrollStory, setScrollStory] = useState(false);
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px)');
+    const media = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
     const update = () => {
       const panel = timelinePanelRef.current;
       setScrollStory(media.matches && !reduced && !!panel && panel.scrollHeight <= window.innerHeight - 112);
@@ -189,18 +189,18 @@ export default function AboutContent({ banner, sections, roots, mission, history
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} max-w-4xl mb-8`}>{fr ? 'La crise écosociale est aussi une ' : 'The ecosocial crisis is also a '}<span className="text-[#febe10]">{fr ? 'crise culturelle.' : 'cultural crisis.'}</span></motion.h2>
           <div className="grid md:grid-cols-2 items-center gap-8 text-lg">
             <div className="flex justify-center">
-              <svg viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
+              <motion.svg initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} viewBox="0 0 150 160" className="w-full max-w-[300px]" aria-hidden="true">
                 <g fill="none" stroke="#91c98c" strokeWidth="2.5">
-                  <motion.ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0 }} />
-                  <motion.ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.2 }} />
-                  <motion.ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4 }} />
-                  <motion.ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.6 }} />
-                  <motion.ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.8 }} />
-                  <motion.ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1 }} />
-                  <motion.ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" initial={reduced ? false : { pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1.2 }} />
+                  <motion.ellipse cx="75" cy="80" rx="24" ry="64" transform="rotate(0 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0 }} />
+                  <motion.ellipse cx="75" cy="80" rx="31" ry="61" transform="rotate(24 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.2 }} />
+                  <motion.ellipse cx="75" cy="80" rx="38" ry="58" transform="rotate(48 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.4 }} />
+                  <motion.ellipse cx="75" cy="80" rx="45" ry="55" transform="rotate(72 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.6 }} />
+                  <motion.ellipse cx="75" cy="80" rx="52" ry="52" transform="rotate(96 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 0.8 }} />
+                  <motion.ellipse cx="75" cy="80" rx="59" ry="49" transform="rotate(120 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1 }} />
+                  <motion.ellipse cx="75" cy="80" rx="66" ry="46" transform="rotate(144 75 80)" variants={{hidden: {pathLength: reduced ? 1 : 0, opacity: reduced ? 1 : 0}, visible: {pathLength: 1, opacity: 1}}} transition={{ duration: reduced ? 0 : 1.2, delay: reduced ? 0 : 1.2 }} />
                 </g>
-                <motion.circle cx="75" cy="80" r="13" fill="#febe10" initial={reduced ? false : { opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 1.1 }} />
-              </svg>
+                <motion.circle cx="75" cy="80" r="13" fill="#febe10" variants={{hidden: {opacity: reduced ? 1 : 0, scale: reduced ? 1 : 0}, visible: {opacity: 1, scale: 1}}} transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 1.1 }} />
+              </motion.svg>
             </div>
             <motion.div initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.2, ease: 'easeOut' }}><Body blockEn={mission.TextEn} blockFr={mission.textFr} /><Body blockEn={mission.TextEn2} blockFr={mission.textFr2} /></motion.div>
           </div>
@@ -217,7 +217,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
         <div ref={timelinePanelRef} className={`${inner} py-8 md:py-10 ${scrollStory ? 'md:sticky md:top-28' : ''}`}>
           <p className={`${label} text-primary`}>03 / {fr ? 'Notre histoire' : 'Our story'}</p>
           <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-10`}>{fr ? 'Une aventure qui continue.' : 'An ongoing adventure.'}</motion.h2>
-          <div className="flex overflow-x-auto gap-3 pb-4">{dates.map((item, index) => <motion.button initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : Math.min(index, 8) * 0.07, ease: 'easeOut' }} key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => selectYear(index)} className={`flex-1 min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</motion.button>)}</div>
+          <div className="grid grid-cols-3 gap-2 pb-4 sm:grid-cols-4 lg:flex lg:overflow-x-auto lg:gap-3">{dates.map((item, index) => <motion.button key={item._key} type="button" aria-pressed={index === dateIndex} onClick={() => selectYear(index)} className={`min-w-0 lg:flex-1 lg:min-w-[100px] border-b-4 py-3 text-primary font-francoisOne text-2xl ${index === dateIndex ? 'border-[#febe10]' : 'border-secondary'}`}>{item.date}</motion.button>)}</div>
           {scrollStory && dates.length > 1 && <div className="h-1 bg-secondary/40 overflow-hidden"><motion.div className="h-full bg-[#febe10] origin-left" style={{ scaleX: storyProgress }} /></div>}
           {date && <motion.div key={date._key} initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.55 }} className="grid md:grid-cols-2 gap-8 mt-5"><div><h3 className="font-francoisOne text-3xl text-primary mb-4">{fr ? date.titleFr : date.titleEn}</h3><p className="text-lg whitespace-pre-line">{fr ? date.textFr : date.textEn}</p></div><Photo image={date.image || banner.introImage} className="aspect-[3/2] w-full max-w-[min(100%,57vh)] mx-auto" /></motion.div>}
         </div>
