@@ -41,7 +41,7 @@ function SideBar({
 
   useEffect(() => {
     if (projectSelectedSuject) {
-      setSelected('Subjects');
+      setSelected('Themes');
     }
   }, [projectSelectedSuject]);
 
