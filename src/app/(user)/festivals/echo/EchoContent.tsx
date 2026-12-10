@@ -252,13 +252,13 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
           <p className="mt-8 max-w-3xl whitespace-pre-line text-lg">{copy('practicalText', 'Préparez votre venue au festival. Les informations détaillées seront complétées à l’approche de l’événement.', 'Plan your visit to the festival. Further details will be added closer to the event.')}</p>
         </section>
-        <section className={`relative border-t border-[#f7eb78]/40 px-6 py-14 text-[#f7eb78] md:px-16 md:py-20 ${practicalNav ? "bg-[#283225]/65" : "bg-[#283225]"}`}>
+        <section className={`relative border-t border-[#f7eb78]/40 px-6 py-14 text-[#f7eb78] md:px-16 md:py-20 ${practicalNav ? "bg-transparent" : "bg-[#283225]"}`}>
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div><p className="text-xs uppercase tracking-widest">01 / {fr?'Les lieux':'Venues'}</p><h2 className="echo-serif mt-5 text-4xl md:text-5xl">{copy('venueName','La Ferme Guilhembaqué','La Ferme Guilhembaqué')}</h2><p className="mt-5 max-w-prose text-lg">{fr?'Le festival prend place à Laroin, près de Pau. Les lieux précis des projections et rencontres seront indiqués dans le programme.':'The festival takes place in Laroin, near Pau. Screening and event venues will be listed in the programme.'}</p><div className="mt-7 flex flex-wrap gap-4"><Link href="/festivals/echo/programme" className="echo-ticket">Programme ↗</Link><a href="https://www.google.com/maps/search/?api=1&query=La+Ferme+Guilhembaqu%C3%A9+Laroin+France" className="echo-ticket">{fr?'Voir sur la carte':'View map'} ↗</a></div></div>
             {(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) && <div className="relative aspect-[4/3]"><Image src={(content?.venuePhotos?.[0] || content?.homeTerritoryPhoto) as string} alt="" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" /></div>}
           </div>
         </section>
-        <section className={`relative px-6 py-14 md:px-16 md:py-20 ${practicalNav ? "border-t border-[#f7eb78]/40 bg-[#283225]/75 text-[#f7eb78]" : "bg-[#f7eb78] text-[#283225]"}`}>
+        <section className={`relative px-6 py-14 md:px-16 md:py-20 ${practicalNav ? "border-t border-[#f7eb78]/40 bg-transparent text-[#f7eb78]" : "bg-[#f7eb78] text-[#283225]"}`}>
           <h2 className="echo-serif mb-8 text-4xl md:text-5xl">{fr?'Préparer sa venue':'Plan your visit'}</h2>
           <div className="grid gap-x-10 md:grid-cols-2">
             {[
@@ -304,11 +304,11 @@ The festival itself is conceived around these echoes: between films and new crea
           </div>
         </div>
       </section>}
-      <footer className="echo-paper border-t border-[#283225]/20 bg-[#f7eb78] px-6 pb-6 pt-12 text-[#283225] md:px-16 md:pt-16">
+      <footer className={`echo-paper border-t px-6 pb-6 pt-12 md:px-16 md:pt-16 ${page === 'visit' ? 'border-[#f7eb78]/30 bg-[#283225] text-[#f7eb78]' : 'border-[#283225]/20 bg-[#f7eb78] text-[#283225]'}`}>
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
-              <Link href="/festivals/echo" aria-label="Ec(h)o Film Festival" className="relative block h-24 w-48"><Image src="/echo/logo-green.webp" alt="Ec(h)o Film Festival" fill sizes="192px" className="object-contain object-left" /></Link>
+              <Link href="/festivals/echo" aria-label="Ec(h)o Film Festival" className="relative block h-24 w-48"><Image src={page === 'visit' ? "/echo/logo-yellow.webp" : "/echo/logo-green.webp"} alt="Ec(h)o Film Festival" fill sizes="192px" className="object-contain object-left" /></Link>
               <p className="mt-5 max-w-xs text-sm leading-relaxed">{copy('footerText', 'Festival international de cinéma écologique.', 'International ecological film festival.')}</p>
             </div>
             <div className="flex flex-col items-start gap-3 text-sm">
@@ -332,7 +332,7 @@ The festival itself is conceived around these echoes: between films and new crea
               <p className="mt-3">{copy('tagline', 'Entrée gratuite · Laroin, près de Pau', 'Free entry · Laroin, near Pau')}</p>
             </div>
           </div>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#283225]/30 pt-5 text-xs">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-current/30 pt-5 text-xs">
             <p>© {new Date().getFullYear()} Ec(h)o · {fr ? 'Un festival porté par Rakonto' : 'A festival by Rakonto'}</p>
             <Link href="/legalNotices" className="hover:underline">{fr ? 'Mentions légales' : 'Legal notices'}</Link>
             <Link href="/" className="hover:underline">← {fr ? 'Retour à Rakonto' : 'Back to Rakonto'}</Link>
