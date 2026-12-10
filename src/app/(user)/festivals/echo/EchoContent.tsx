@@ -52,7 +52,7 @@ type FestivalContent = {
 
 export default function EchoContent({ festival, homePhotos, content, programmeEvents = [], page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; programmeEvents?: ProgrammeEvent[]; page?: string }) {
   const [fr, setFr] = useState(true);
-  useEffect(() => { setFr(sessionStorage.getItem('echo-language') !== 'en'); }, []);
+  useEffect(() => { setFr(localStorage.getItem('Lang') === 'Fr'); }, []);
   const copy = (key: string, french: string, english: string): string => {
     const value = content?.[`${key}${fr ? 'Fr' : 'En'}`];
     if (typeof value === 'string' && value.trim()) return value;
@@ -106,9 +106,9 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
         <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
         <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Équipe & jury' : 'Team & jury'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
         <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="flex shrink-0 items-center gap-2 text-sm">
-          <button type="button" lang="fr" aria-pressed={fr} onClick={() => { sessionStorage.setItem('echo-language', 'fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
+          <button type="button" lang="fr" aria-pressed={fr} onClick={() => { localStorage.setItem('Lang', 'Fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
           <span aria-hidden="true" className="opacity-50">/</span>
-          <button type="button" lang="en" aria-pressed={!fr} onClick={() => { sessionStorage.setItem('echo-language', 'en'); setFr(false); }} className={!fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>EN</button>
+          <button type="button" lang="en" aria-pressed={!fr} onClick={() => { localStorage.setItem('Lang', 'En'); setFr(false); }} className={!fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>EN</button>
         </div>
         <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
       </nav>
