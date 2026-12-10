@@ -52,6 +52,8 @@ type FestivalContent = {
 
 export default function EchoContent({ festival, homePhotos, content, programmeEvents = [], page = 'home' }: { festival: IOffer | null; homePhotos: string[]; content: FestivalContent | null; programmeEvents?: ProgrammeEvent[]; page?: string }) {
   const [fr, setFr] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); }, [page]);
   useEffect(() => { setFr(localStorage.getItem('Lang') === 'Fr'); }, []);
   const copy = (key: string, french: string, english: string): string => {
     const value = content?.[`${key}${fr ? 'Fr' : 'En'}`];
@@ -101,16 +103,23 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   const closed = fr ? 'Candidatures closes' : 'Applications closed';
   return (
     <main className="echo-world echo-paper w-full bg-[#283225] text-[#f7eb78]">
-      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav ? "transparent" : navBackground, color: transparentNav ? heroColors[content?.heroTextColor || "yellow"] : navForeground, borderColor: transparentNav ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
-        <Link href="/" className="text-xs">← Rakonto</Link>
-        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
-        <div className="flex flex-wrap gap-4 text-sm">{[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Équipe & jury' : 'Team & jury'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
-        <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="flex shrink-0 items-center gap-2 text-sm">
+      <nav ref={nav} aria-label="Ec(h)o" style={{ backgroundColor: transparentNav && !menuOpen ? "transparent" : navBackground, color: transparentNav && !menuOpen ? heroColors[content?.heroTextColor || "yellow"] : navForeground, borderColor: transparentNav && !menuOpen ? "transparent" : undefined }} className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-current px-5 py-3 transition-colors duration-300 md:px-10">
+        <Link href="/" className="hidden text-xs xl:block">← Rakonto</Link>
+        <Link href="/festivals/echo" className="relative block h-10 w-24"><Image src={(transparentNav && !menuOpen ? content?.heroTextColor === "green" : navForeground === "#283225") ? "/echo/logo-green.webp" : "/echo/logo-yellow.webp"} alt="Ec(h)o Film Festival" fill sizes="96px" className="object-contain" /></Link>
+        <div className="hidden flex-wrap gap-4 text-sm xl:flex">{[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Équipe & jury' : 'Team & jury'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} className={page === slug ? 'underline underline-offset-4' : undefined}>{label}</Link>)}</div>
+        <div role="group" aria-label={fr ? 'Langue' : 'Language'} className="ml-auto flex shrink-0 items-center gap-2 text-sm xl:ml-0">
           <button type="button" lang="fr" aria-pressed={fr} onClick={() => { localStorage.setItem('Lang', 'Fr'); setFr(true); }} className={fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>FR</button>
           <span aria-hidden="true" className="opacity-50">/</span>
           <button type="button" lang="en" aria-pressed={!fr} onClick={() => { localStorage.setItem('Lang', 'En'); setFr(false); }} className={!fr ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100'}>EN</button>
         </div>
-        <Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} />
+        <div className="hidden xl:block"><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed} /></div>
+        <button type="button" aria-label={menuOpen ? (fr ? 'Fermer le menu' : 'Close menu') : (fr ? 'Ouvrir le menu' : 'Open menu')} aria-expanded={menuOpen} aria-controls="echo-mobile-menu" onClick={() => setMenuOpen(value => !value)} className="flex h-11 w-11 shrink-0 items-center justify-center xl:hidden"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d={menuOpen ? 'M5 3L23 21M23 3L5 21' : 'M2 8H26M2 16H26'} stroke="currentColor" strokeWidth="2"/></svg></button>
+        {menuOpen && <div id="echo-mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-current bg-[#283225] px-5 pb-8 pt-4 text-[#f7eb78] xl:hidden">
+          <Link href="/festivals/echo" onClick={() => setMenuOpen(false)} className="block border-b border-[#f7eb78]/30 py-4 echo-serif text-3xl">{fr ? 'Accueil' : 'Home'}</Link>
+          {[['about',fr ? 'Le festival' : 'About'],['people',fr ? 'Jury & sélection' : 'Jury & selection'],['programme','Programme'],['lab','The Lab'],['get-involved',fr ? 'Participer' : 'Get involved'],['visit',fr ? 'Infos pratiques' : 'Visit']].map(([slug,label]) => <Link key={slug} href={`/festivals/echo/${slug}`} aria-current={page === slug ? 'page' : undefined} onClick={() => setMenuOpen(false)} className={`block border-b border-[#f7eb78]/30 py-4 echo-serif text-3xl ${page === slug ? "underline underline-offset-4" : ""}`}>{label}</Link>)}
+          <div className="mt-6"><Apply offer={festival} path={festivalPath} label={copy('submit', 'Soumettre un film', 'Submit a film')} closed={closed}/></div>
+          <Link href="/" className="mt-6 block text-sm" onClick={() => setMenuOpen(false)}>← Rakonto</Link>
+        </div>}
       </nav>
       {page !== 'home' && <section ref={hero} />}
       {page !== 'about' && <section ref={story} />}
