@@ -97,7 +97,7 @@ export default function EchoContent({ festival, homePhotos, content, programmeEv
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(4, Math.max(0, Math.round(value * 4)))));
   const heroColors: Record<string, string> = { yellow: '#f7eb78', green: '#283225', cream: '#f1e8d5' };
   const heroLogo = content?.heroCustomLogo || (content?.heroLogoVersion === 'green' ? '/echo/logo-green.webp' : '/echo/logo-yellow.webp');
-  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#f1e8d5", "#283225"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f1e8d5", "#283225"] };
+  const pageNavColors: Record<string, [string, string]> = { about: ["#f7eb78", "#283225"], people: ["#283225", "#f7eb78"], lab: ["#aa6028", "#f1e8d5"], visit: ["#f7eb78", "#283225"] };
   const [navBackground, navForeground] = pageNavColors[page] || ["#283225", "#f7eb78"];
   const transparentNav = Boolean(page === 'home' && content?.heroBackground && overHero);
   const openMenuLabel = fr ? 'Ouvrir le menu' : 'Open menu';
@@ -216,7 +216,7 @@ The festival itself is conceived around these echoes: between films and new crea
       {page === 'lab' && <EchoLab fr={fr} copy={copy} photos={Array.from(new Set([content?.labPhoto, content?.homeLabPhoto, ...(content?.labGallery || []), ...homePhotos].filter((photo): photo is string => Boolean(photo))))} techniques={content?.labTechniques} creations={content?.labCreations} />}
       {page === 'get-involved' && <EchoInvolved fr={fr} opportunities={content?.involvedOpportunities} photos={{film:content?.homeScreeningsPhoto,lab:content?.labPhoto||content?.homeLabPhoto,volunteer:content?.homeWorkshopsPhoto,partner:content?.homeTerritoryPhoto}} title={copy('involvedTitle','Participer','Get involved')} intro={copy('involvedIntro','','')} />}
       {page === 'people' && <>
-        <section className="echo-paper bg-[#f1e8d5] px-6 py-16 text-[#283225] md:px-16 md:py-24">
+        <section className="echo-paper bg-[#283225] px-6 py-16 text-[#f7eb78] md:px-16 md:py-24">
           <p className="text-xs uppercase tracking-widest">Ec(h)o / 2027</p>
           <h1 className="echo-serif mt-6 text-5xl leading-none md:text-8xl">{fr?'Jury & sélection.':'Jury & selection.'}</h1>
           <p className="mt-8 max-w-2xl text-xl">{fr?'Découvrez les personnes qui sélectionnent les films et décernent les prix.':'Meet the people who select the films and award the prizes.'}</p>
@@ -238,7 +238,7 @@ The festival itself is conceived around these echoes: between films and new crea
         </section>)}
       </>}
       {page === 'visit' && <>
-        <section className="echo-paper bg-[#f1e8d5] px-6 py-14 text-[#283225] md:px-16 md:py-20">
+        <section className="echo-paper bg-[#f7eb78] px-6 py-14 text-[#283225] md:px-16 md:py-20">
           <motion.h1 initial={reduced ? false : {y:24}} animate={{y:0}} transition={{duration:0.65}} className="echo-serif text-5xl leading-none md:text-[clamp(3rem,7vw,7rem)]">{copy('practicalTitle','Infos pratiques','Visit')}</motion.h1>
           <div className="mt-10 grid gap-6 border-y border-current py-7 md:grid-cols-3">
             <div><p className="text-xs uppercase tracking-widest">{fr?'Quand ?':'When?'}</p><p className="echo-serif mt-3 text-3xl">{copy('practicalDates',copy('dates','03 — 07.03.2027','03 — 07.03.2027'),copy('dates','03 — 07.03.2027','03 — 07.03.2027'))}</p></div>
