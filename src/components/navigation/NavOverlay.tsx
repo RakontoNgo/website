@@ -24,6 +24,7 @@ function NavOverlay({
   const fr = selectedLanguage === 'Fr';
   const journalLabel = fr ? 'Le journal' : 'Journal';
   const [storyOpen, setStoryOpen] = useState(false);
+  const [artworksOpen, setArtworksOpen] = useState(false);
   const [festivalsOpen, setFestivalsOpen] = useState(false);
   const close = () => setIsOverlayOpen(false);
   const mainClass = 'rakonto-overlay-link font-francoisOne text-[clamp(1.7rem,7vw,2.7rem)] leading-tight';
@@ -48,6 +49,7 @@ function NavOverlay({
             {navLinks.filter(item => item.nameEn !== 'Explore' && item.link !== '/community' && !/^(our values|nos valeurs)$/i.test(item.nameEn.trim())).map(item => {
               const story = /ourhistory/i.test(item.link);
               const label = fr ? item.nameFr : item.nameEn;
+              if(item.link === '/gallery') return <div key={item.link} className="border-b border-background/30 py-3"><button type="button" aria-expanded={artworksOpen} onClick={()=>setArtworksOpen(!artworksOpen)} className="flex w-full items-center justify-between gap-3 text-left font-francoisOne text-[clamp(1.7rem,7vw,2.7rem)] leading-tight"><span className="rakonto-overlay-link text-left">{label}</span><span className="flex h-11 w-11 items-center justify-center text-3xl">{artworksOpen?'−':'+'}</span></button>{artworksOpen&&<div className="flex flex-col gap-3 py-4 pl-4 font-josefin text-lg"><Link href="/gallery" onClick={close}>{fr?'Œuvres sélectionnées':'Selected artworks'}</Link><Link href="/exhibitions" onClick={close}>{fr?'Expositions en ligne':'Online exhibitions'}</Link></div>}</div>;
               return <div key={item.link} className="border-b border-background/30 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <Link href={item.link} onClick={close} aria-current={isCurrent(item.link) ? 'page' : undefined} className={mainClass}>{/^\/articles\/?$/.test(item.link) ? journalLabel : label}</Link>
