@@ -36,6 +36,7 @@ import author from './schemas/author';
 import offers from './schemas/ourOffers/offers';
 import noOffers from './schemas/ourOffers/noOffers';
 import serviceOffer from './schemas/serviceOffer';
+import artwork from './schemas/artwork';
 import communityPage from './schemas/communityPage';
 import echoFestival from './schemas/echoFestival';
 import { echoEdition, echoFilm, echoVenue, echoGuest, echoEvent, echoAward, echoCall, echoPartner, echoNews } from './schemas/echoCollections';
@@ -88,6 +89,7 @@ const schema: { types: SchemaTypeDefinition[] } = {
     noOffers,
     serviceOffer,
     communityPage,
+    artwork,
     echoFestival,
     echoEdition,
     echoFilm,
