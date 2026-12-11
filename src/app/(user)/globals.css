@@ -507,3 +507,11 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 .rakonto-gallery-nav .absolute > .bg-background { background: #111111; border-color: #ffffff33; }
 .rakonto-gallery-nav .absolute > .bg-background a { color: #f4f1e8; }
 .rakonto-gallery-nav .absolute > .bg-background a:hover, .rakonto-gallery-nav .absolute > .bg-background a:focus-visible { background: #333333; }
+
+/* Cinematic room lighting transition, only at the Artworks boundary. */
+.rakonto-lights-off, .rakonto-lights-on { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: #000; animation-fill-mode: forwards; }
+.rakonto-lights-off { animation: rakontoLightsOff 850ms ease-in-out forwards; }
+.rakonto-lights-on { animation: rakontoLightsOn 650ms ease-out forwards; }
+@keyframes rakontoLightsOff { 0% { opacity: .25; } 22%, 38% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes rakontoLightsOn { 0% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .rakonto-lights-off, .rakonto-lights-on { display: none; } }
