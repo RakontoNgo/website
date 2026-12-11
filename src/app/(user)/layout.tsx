@@ -80,8 +80,15 @@ export default async function RootLayout({
     return result;
   };
 
-  const previewNavLinks = withServices(navLinks);
-  const previewDesktopNavLinks = withServices(desktopNavLinks);
+  const withGallery = (links: INavLinks[]) => {
+    if (links.some(link => link.link === '/gallery')) return links;
+    const result = [...links];
+    const index = result.findIndex(link => link.link === '/projects');
+    result.splice(index >= 0 ? index + 1 : result.length, 0, {nameEn:'Gallery',nameFr:'Galerie',link:'/gallery'} as INavLinks);
+    return result;
+  };
+  const previewNavLinks = withGallery(withServices(navLinks));
+  const previewDesktopNavLinks = withGallery(withServices(desktopNavLinks));
 
   const socialMedia = await clientFetch(getAllSocialMedia);
   const contactInfos = await clientFetch(getContactInfos);
