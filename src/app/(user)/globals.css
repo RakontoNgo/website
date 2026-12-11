@@ -497,3 +497,13 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
   border-color: #febe10;
   color: #184f39;
 }
+
+/* Selected artworks: continuous dark gallery chrome. */
+.rakonto-main-nav.rakonto-gallery-nav { background: #111111; color: #f4f1e8; }
+.rakonto-gallery-nav > a:first-child img { filter: brightness(0) invert(1); }
+.rakonto-gallery-nav .rakonto-nav-link, .rakonto-gallery-nav button.text-primary, .rakonto-gallery-nav > .text-primary { color: #f4f1e8; }
+.rakonto-gallery-nav .relative > span.bg-primary { background: #f4f1e8; }
+.rakonto-gallery-nav .rakonto-button-primary { background: #f4f1e8; color: #111111; border-color: #f4f1e8; }
+.rakonto-gallery-nav .absolute > .bg-background { background: #111111; border-color: #ffffff33; }
+.rakonto-gallery-nav .absolute > .bg-background a { color: #f4f1e8; }
+.rakonto-gallery-nav .absolute > .bg-background a:hover, .rakonto-gallery-nav .absolute > .bg-background a:focus-visible { background: #333333; }
