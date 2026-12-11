@@ -509,11 +509,3 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 .rakonto-gallery-nav .absolute > .bg-background a:hover, .rakonto-gallery-nav .absolute > .bg-background a:focus-visible { background: #333333; }
 
 
-/* Artworks navigation: a light switch, without a page blackout. */
-.rakonto-artworks-switch { display: inline-flex; align-items: center; gap: 7px; color: inherit; white-space: nowrap; }
-.rakonto-switch-track { display: inline-flex; align-items: center; width: 30px; height: 17px; padding: 2px; border: 1px solid currentColor; border-radius: 12px; background: #febe10; color: #184f39; }
-.rakonto-switch-track > span { width: 11px; height: 11px; border-radius: 50%; background: currentColor; transform: translateX(12px); transition: transform .25s ease; }
-.rakonto-switch-track.is-dark { background: #111; color: #f4f1e8; }
-.rakonto-switch-track.is-dark > span { transform: translateX(0); }
-.rakonto-artworks-switch:hover .rakonto-switch-track { box-shadow: 0 0 0 3px #febe1033; }
-@media (prefers-reduced-motion: reduce) { .rakonto-switch-track > span { transition: none; } }
