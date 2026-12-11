@@ -33,8 +33,8 @@ export default function Artwork({work}:{work:ArtworkData}){
  const embed=film&&work.mediaUrl?videoEmbed(work.mediaUrl):'';
  const direct=Boolean(film&&work.mediaUrl&&/^https:\/\/[^\s]+\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(work.mediaUrl));
  const playing=Boolean(embed||direct);
- return <main className="w-full bg-background text-primary min-h-screen pt-16">
- <section className="bg-[#184f39] text-[#fffff8] px-5 md:px-16 py-8">
+ return <main className="w-full bg-[#111111] text-[#f4f1e8] min-h-screen pt-16">
+ <section className="bg-[#111111] text-[#f4f1e8] px-5 md:px-16 py-8">
  <Link href="/gallery" className="text-sm hover:underline">← {fr?'Œuvres sélectionnées':'Selected artworks'}</Link>
  {embed&&<div className="w-full max-w-[1280px] mx-auto mt-6 aspect-video bg-black"><iframe src={embed} title={title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen className="w-full h-full border-0"/></div>}
  {direct&&<div className="w-full max-w-[1280px] mx-auto mt-6 aspect-video bg-black"><video src={work.mediaUrl} controls autoPlay playsInline className="w-full h-full object-contain"><track kind="captions"/></video></div>}
@@ -43,7 +43,7 @@ export default function Artwork({work}:{work:ArtworkData}){
  </section>
  <section className="max-w-6xl mx-auto px-5 md:px-12 py-16">
  <p className="uppercase text-xs tracking-widest">{work.medium} · {work.year}</p><h1 className="font-francoisOne text-[clamp(3rem,7vw,7rem)] leading-none mt-4">{title}</h1><p className="mt-4 text-xl">{work.artists}</p>
- <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-primary/30 pt-8"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
+ <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-white/25 pt-8"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
  {work.images?.map((im,i)=><div key={im.url} className="relative h-[65vh] mt-12"><Image src={im.url} alt={im.alt||`${title} ${i+1}`} fill sizes="90vw" className="object-contain"/></div>)}
  </section></main>;
 }
