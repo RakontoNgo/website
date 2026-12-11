@@ -28,7 +28,7 @@ interface IProps {
 function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const pathname = usePathname();
-  const galleryDark = pathname === '/gallery';
+  const galleryDark = pathname === '/gallery' || pathname.startsWith('/gallery/') || pathname === '/exhibitions' || pathname.startsWith('/exhibitions/');
   const isCurrent = (link: string) => {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
