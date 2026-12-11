@@ -84,7 +84,7 @@ export default async function RootLayout({
     if (links.some(link => link.link === '/gallery')) return links;
     const result = [...links];
     const index = result.findIndex(link => link.link === '/projects');
-    result.splice(index >= 0 ? index + 1 : result.length, 0, {nameEn:'Gallery',nameFr:'Galerie',link:'/gallery'} as INavLinks);
+    result.splice(index >= 0 ? index + 1 : result.length, 0, {nameEn:'Artworks',nameFr:'Œuvres',link:'/gallery'} as INavLinks);
     return result;
   };
   const previewNavLinks = withGallery(withServices(navLinks));
