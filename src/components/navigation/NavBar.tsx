@@ -28,6 +28,7 @@ interface IProps {
 function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const pathname = usePathname();
+  const galleryDark = pathname === '/gallery';
   const isCurrent = (link: string) => {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
@@ -54,7 +55,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
-    <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'} ${((pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret' || (pathname === '/services' && overHero)) ? 'rakonto-community-nav' : ''} ${overHero && (pathname === '/services' || pathname === '/ourhistory' || (pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret') ? 'rakonto-nav-over-story' : ''}`}>
+    <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'} ${galleryDark ? 'rakonto-gallery-nav' : ''} ${((pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret' || (pathname === '/services' && overHero)) ? 'rakonto-community-nav' : ''} ${overHero && (pathname === '/services' || pathname === '/ourhistory' || (pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret') ? 'rakonto-nav-over-story' : ''}`}>
       {/* LOGO */}
       <Link href="/">
         <Image
