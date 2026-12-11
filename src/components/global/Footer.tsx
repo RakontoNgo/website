@@ -30,7 +30,7 @@ export default function Footer({ contactInfos, socialMedia }: IProps) {
   const pathname = usePathname();
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
-  const galleryDark = pathname === '/gallery';
+  const galleryDark = pathname === '/gallery' || pathname.startsWith('/gallery/') || pathname === '/exhibitions' || pathname.startsWith('/exhibitions/');
   const continuous = pathname === '/articles' || pathname.startsWith('/articles/') || pathname === '/community' || pathname === '/festivals/our-little-secret' || pathname === '/services';
   return (
     <footer className={`w-full font-josefin ${galleryDark ? 'bg-[#111111] text-[#f4f1e8] border-t border-white/20' : 'bg-primary text-background'} ${continuous ? 'border-t border-background/25' : ''} ${pathname === '/' ? 'border-t-[6px] border-white' : ''}`}>
