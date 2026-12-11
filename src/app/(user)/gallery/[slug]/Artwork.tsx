@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {useSelectedLanguagesFromStore} from '@/store/selectedLanguages.slice';
@@ -28,6 +29,8 @@ function videoEmbed(value:string) {
 export default function Artwork({work}:{work:ArtworkData}){
  const {selectedLanguage}=useSelectedLanguagesFromStore();
  const fr=selectedLanguage==='Fr';
+ const [expanded,setExpanded]=useState<string|null>(null);
+ useEffect(()=>{if(!expanded)return undefined;const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setExpanded(null);};window.addEventListener('keydown',close);return ()=>window.removeEventListener('keydown',close);},[expanded]);
  const title=fr?(work.titleFr||work.title):work.title;
  const film=work.medium==='Moving image';
  const embed=film&&work.mediaUrl?videoEmbed(work.mediaUrl):'';
@@ -41,9 +44,10 @@ export default function Artwork({work}:{work:ArtworkData}){
  {!playing&&work.image&&<div className="relative w-full h-[65vh] md:h-[75vh] mt-6"><Image src={work.image} alt={work.alt||title} fill sizes="95vw" className="object-contain" priority/></div>}
  <div className="flex flex-wrap justify-center gap-6 py-5">{!playing&&work.mediaUrl&&<a href={work.mediaUrl} target="_blank" rel="noreferrer" className="underline">{fr?'Découvrir l’œuvre':'Experience the work'} ↗</a>}{work.pdf&&<a href={work.pdf} target="_blank" rel="noreferrer" className="underline">{fr?'Lire la publication':'Read publication'} ↗</a>}{!playing&&work.image&&<a href={work.image} target="_blank" rel="noreferrer" className="underline">{fr?'Voir en grand':'View full size'} ↗</a>}</div>
  </section>
- <section className="max-w-6xl mx-auto px-5 md:px-12 py-16">
+ <section className="max-w-[1600px] mx-auto px-5 md:px-12 py-16">
  <p className="uppercase text-xs tracking-widest">{work.medium} · {work.year}</p><h1 className="font-francoisOne text-[clamp(3rem,7vw,7rem)] leading-none mt-4">{title}</h1><p className="mt-4 text-xl">{work.artists}</p>
- <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-white/25 pt-8"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
- {work.images?.map((im,i)=><div key={im.url} className="relative h-[65vh] mt-12"><Image src={im.url} alt={im.alt||`${title} ${i+1}`} fill sizes="90vw" className="object-contain"/></div>)}
+ <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-white/25 pt-8 max-w-6xl"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mt-16 items-start">{work.images?.map((im,i)=><button type="button" key={im.url} onClick={()=>setExpanded(im.url)} className={`group relative block w-full overflow-hidden text-left ${i%5===4?'md:col-span-2':''}`} aria-label={fr?'Agrandir la photographie':'Enlarge photograph'}><Image src={im.url} alt={im.alt||`${title} ${i+1}`} width={1800} height={1200} sizes="(min-width: 768px) 50vw, 95vw" className="w-full h-auto transition-transform duration-700 motion-safe:group-hover:scale-[1.025]"/><span aria-hidden="true" className="absolute bottom-3 right-3 bg-black/70 text-white px-3 py-2">↗</span></button>)}</div>
+ {expanded&&<div role="dialog" aria-modal="true" aria-label={fr?'Photographie agrandie':'Enlarged photograph'} className="fixed inset-0 z-[200] bg-black flex items-center justify-center p-4 md:p-10"><button type="button" onClick={()=>setExpanded(null)} className="absolute top-4 right-4 z-10 bg-black/80 text-white px-4 py-3">{fr?'Fermer':'Close'} ×</button><div className="relative w-full h-full"><Image src={expanded} alt={title} fill sizes="100vw" className="object-contain"/></div></div>}
  </section></main>;
 }
