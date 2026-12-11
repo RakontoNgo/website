@@ -35,7 +35,7 @@ export default function Artwork({work}:{work:ArtworkData}){
  const playing=Boolean(embed||direct);
  return <main className="w-full bg-background text-primary min-h-screen pt-16">
  <section className="bg-[#184f39] text-[#fffff8] px-5 md:px-16 py-8">
- <Link href="/gallery" className="text-sm hover:underline">← {fr?'La Collection':'The Collection'}</Link>
+ <Link href="/gallery" className="text-sm hover:underline">← {fr?'Œuvres sélectionnées':'Selected artworks'}</Link>
  {embed&&<div className="w-full max-w-[1280px] mx-auto mt-6 aspect-video bg-black"><iframe src={embed} title={title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen className="w-full h-full border-0"/></div>}
  {direct&&<div className="w-full max-w-[1280px] mx-auto mt-6 aspect-video bg-black"><video src={work.mediaUrl} controls autoPlay playsInline className="w-full h-full object-contain"><track kind="captions"/></video></div>}
  {!playing&&work.image&&<div className="relative w-full h-[65vh] md:h-[75vh] mt-6"><Image src={work.image} alt={work.alt||title} fill sizes="95vw" className="object-contain" priority/></div>}
