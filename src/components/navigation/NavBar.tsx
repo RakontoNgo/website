@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -29,6 +29,13 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const pathname = usePathname();
   const galleryDark = pathname === '/gallery' || pathname.startsWith('/gallery/') || pathname === '/exhibitions' || pathname.startsWith('/exhibitions/');
+  const previousGallery = useRef(galleryDark);
+  const [lightTransition, setLightTransition] = useState(0);
+  useEffect(() => {
+    if (previousGallery.current === galleryDark) return;
+    previousGallery.current = galleryDark;
+    setLightTransition(value => value + 1);
+  }, [galleryDark]);
   const isCurrent = (link: string) => {
     const path = link.split(/[?#]/)[0].replace(/\/$/, '') || '/';
     return pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
@@ -56,6 +63,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
 
   return (
     <div className={`rakonto-main-nav h-16 z-50 fixed top-0 w-full px-4 md:px-10 flex justify-between items-center transition-colors duration-300 ${overHero ? 'rakonto-nav-over-hero' : 'bg-background'} ${galleryDark ? 'rakonto-gallery-nav' : ''} ${((pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret' || (pathname === '/services' && overHero)) ? 'rakonto-community-nav' : ''} ${overHero && (pathname === '/services' || pathname === '/ourhistory' || (pathname === '/community' || pathname === '/articles' || pathname.startsWith('/articles/')) || pathname === '/festivals/our-little-secret') ? 'rakonto-nav-over-story' : ''}`}>
+      {lightTransition > 0 && <div key={lightTransition} aria-hidden="true" className={galleryDark ? 'rakonto-lights-off' : 'rakonto-lights-on'} />}
       {/* LOGO */}
       <Link href="/">
         <Image
