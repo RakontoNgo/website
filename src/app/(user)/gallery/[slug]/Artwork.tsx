@@ -1,4 +1,5 @@
 'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {useSelectedLanguagesFromStore} from '@/store/selectedLanguages.slice';
@@ -16,7 +17,7 @@ export default function Artwork({work}:{work:ArtworkData}){
  </section>
  <section className="max-w-6xl mx-auto px-5 md:px-12 py-16">
  <p className="uppercase text-xs tracking-widest">{work.medium} · {work.year}</p><h1 className="font-francoisOne text-[clamp(3rem,7vw,7rem)] leading-none mt-4">{title}</h1><p className="mt-4 text-xl">{work.artists}</p>
- <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-primary/30 pt-8"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={'/projects/'+p.slug} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
- {work.images?.map((im,i)=><div key={im.url} className="relative h-[65vh] mt-12"><Image src={im.url} alt={im.alt||title+' '+(i+1)} fill sizes="90vw" className="object-contain"/></div>)}
+ <div className="grid md:grid-cols-[2fr_1fr] gap-12 mt-12 border-t border-primary/30 pt-8"><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'À propos de l’œuvre':'About the work'}</h2><p className="whitespace-pre-line leading-relaxed text-lg">{fr?(work.descriptionFr||work.descriptionEn):(work.descriptionEn||work.descriptionFr)}</p></div><div><h2 className="font-francoisOne text-2xl mb-4">{fr?'Crédits':'Credits'}</h2><p>{work.artists}</p><p>{work.rights}</p>{work.projects?.map(p=><Link key={p.slug} href={`/projects/${p.slug}`} className="block underline mt-4">{fr?p.title:p.titleEn} ↗</Link>)}</div></div>
+ {work.images?.map((im,i)=><div key={im.url} className="relative h-[65vh] mt-12"><Image src={im.url} alt={im.alt||`${title} ${i+1}`} fill sizes="90vw" className="object-contain"/></div>)}
  </section></main>;
 }
