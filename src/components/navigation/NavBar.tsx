@@ -50,6 +50,7 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
   }, [pathname]);
   const [festivalsOpen, setFestivalsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [artworksOpen, setArtworksOpen] = useState(false);
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   return (
@@ -91,7 +92,11 @@ function NavBar({ navLinks, desktopNavLinks, socialMedia }: IProps) {
                 {storyOpen && <div className="absolute z-[100] top-full left-0 pt-1 min-w-[220px]"><div className="bg-background border border-primary/20 shadow-lg py-2">{storyChapters.map((chapter, index) => <Link key={chapter.id} href={`/ourhistory#${chapter.id}`} onClick={() => setStoryOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-primary hover:bg-apple-light focus-visible:bg-apple-light"><span className="text-xs">0{index + 1}</span>{selectedLanguage === 'Fr' ? chapter.fr : chapter.en}</Link>)}</div></div>}
               </div>
             )}
-            {item.nameEn !== 'Explore' && !isStory && (
+            {item.link === '/gallery' && <div className="relative" onMouseEnter={() => setArtworksOpen(true)} onMouseLeave={() => setArtworksOpen(false)}>
+              <button type="button" aria-expanded={artworksOpen} onClick={() => setArtworksOpen(!artworksOpen)} onKeyDown={event => { if (event.key === 'Escape') setArtworksOpen(false); }} className="rakonto-nav-link">{selectedLanguage === 'Fr' ? 'Œuvres' : 'Artworks'} <span className="text-xs">{artworksOpen ? '−' : '+'}</span></button>
+              {artworksOpen && <div className="absolute z-[100] top-full left-0 pt-1 min-w-[230px]"><div className="bg-background border border-primary/20 shadow-lg py-2"><Link href="/gallery" onClick={() => setArtworksOpen(false)} className="block px-4 py-3 text-primary hover:bg-apple-light">{selectedLanguage === 'Fr' ? 'Œuvres sélectionnées' : 'Selected artworks'}</Link><Link href="/exhibitions" onClick={() => setArtworksOpen(false)} className="block px-4 py-3 text-primary hover:bg-apple-light">{selectedLanguage === 'Fr' ? 'Expositions en ligne' : 'Online exhibitions'}</Link></div></div>}
+            </div>}
+            {item.nameEn !== 'Explore' && !isStory && item.link !== '/gallery' && (
               <Link href={item.link} aria-current={isCurrent(item.link) ? 'page' : undefined} className="rakonto-nav-link">
                 {selectedLanguage === 'Fr' ? (/^\/articles\/?$/.test(item.link) && 'Le journal' || item.nameFr) : (/^\/articles\/?$/.test(item.link) && 'Journal' || item.nameEn)}
               </Link>
