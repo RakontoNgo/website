@@ -30,13 +30,13 @@ export default function Exhibition() {
   setNotes(previous=>({...previous,[active]:[...(previous[active]||[]),note]}));
   setDraft('');
  };
- return <main className="w-full min-h-screen pt-24 md:pt-28 bg-background text-primary">
+ return <main className="w-full min-h-screen pt-24 md:pt-28 bg-[#111111] text-[#f4f1e8]">
   <header className="max-w-6xl mx-auto px-6 md:px-16 pt-4 pb-8">
    <h1 className="font-francoisOne text-4xl md:text-6xl">{fr?'Expositions en ligne':'Online exhibitions'}</h1>
    <p className="max-w-xl mt-4 text-base">{fr?'Des espaces à explorer librement. Des œuvres, des questions et des traces laissées par les visiteurs.':'Spaces to explore freely. Artworks, questions and traces left by visitors.'}</p>
   </header>
   <section className="max-w-6xl mx-auto px-6 md:px-16 pb-20">
-   <button type="button" onClick={()=>setEntered(true)} className="group w-full text-left bg-[#191b19] text-[#e7e3d9] overflow-hidden">
+   <button type="button" onClick={()=>setEntered(true)} className="group w-full text-left bg-[#191b19] text-[#e7e3d9] overflow-hidden border border-white/15">
     <div className="relative h-64 md:h-[390px] bg-[#191b19] text-[#e7e3d9] overflow-hidden" aria-hidden="true">
      <div className="absolute inset-0 flex items-center justify-center opacity-40"><svg viewBox="0 0 800 400" className="w-full h-full" fill="none"><ellipse cx="400" cy="200" rx="300" ry="100" stroke="currentColor" strokeWidth=".7" transform="rotate(-25 400 200)"/><ellipse cx="400" cy="200" rx="300" ry="100" stroke="currentColor" strokeWidth=".7" transform="rotate(25 400 200)"/><circle cx="400" cy="200" r="130" stroke="currentColor" strokeWidth=".7"/><path d="M0 200H800M400 0V400" stroke="currentColor" strokeWidth=".4"/></svg></div>
      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-10"><span className="text-xs tracking-[.3em] uppercase">Rakonto / 001</span><span className="font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[.9] tracking-tight max-w-3xl italic group-hover:translate-x-2 transition-transform duration-700">{fr?'Et si les choses pouvaient être différentes ?':'What if things could be different?'}</span><span className="text-xs tracking-[.25em] uppercase">{fr?'Une exposition participative':'A participatory exhibition'}</span></div>
