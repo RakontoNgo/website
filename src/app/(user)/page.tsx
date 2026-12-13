@@ -38,7 +38,7 @@ export default async function Home() {
   const articles = await clientFetch(getAllArticles);
   const subjects = await clientFetch(getSubjects);
   const projects = await clientFetch(getProjects);
-  const offers = await client.withConfig({ useCdn: false }).fetch('*[_type == "offers" && !(_id in path("drafts.**")) && defined(slug.current) && endDate >= string::split(now(), "T")[0] && ( !defined(PlacesAvailable) || PlacesAvailable > coalesce(placesOccupied, 0))] | order(endDate asc)[0...3]');
+  const offers = await client.withConfig({ useCdn: false }).fetch('*[_type == "offers" && !(_id in path("drafts.**")) && defined(slug.current) && endDate >= string::split(now(), "T")[0] && ( !defined(PlacesAvailable) || PlacesAvailable > coalesce(placesOccupied, 0))] | order(endDate asc)');
   const editorial = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
 
   return (
