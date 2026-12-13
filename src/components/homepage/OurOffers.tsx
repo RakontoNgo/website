@@ -47,16 +47,12 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       const center = element.getBoundingClientRect().left + element.clientWidth / 2;
       element.querySelectorAll<HTMLElement>('[data-floating-card]').forEach(card => {
         const bounds = card.getBoundingClientRect();
-        const offset = (bounds.left + bounds.width / 2 - center) / (bounds.width + 48);
-        const travel = Math.max(-1, Math.min(1, offset));
-        const bend = Math.sin(travel * Math.PI / 2);
-        const depth = -90 * Math.abs(bend);
-        const float = -bend * 26;
+        const offset = Math.max(-1, Math.min(1, (bounds.left + bounds.width / 2 - center) / element.clientWidth));
+        const depth = Math.abs(offset);
         const surface = card.firstElementChild as HTMLElement | null;
         if (surface) {
-          surface.style.transform = `perspective(1600px) translate3d(0, ${float}px, ${depth}px) rotateY(${bend * -11}deg) rotateZ(${bend * 3}deg) skewY(${bend * 2}deg)`;
-          surface.style.opacity = '1';
-          card.style.zIndex = '';
+          surface.style.transform = `perspective(1100px) translate3d(0, ${depth * 30}px, ${-depth * 180}px) rotateY(${offset * -13}deg) rotateZ(${offset * 2}deg)`;
+          surface.style.opacity = String(1 - depth * 0.24);
         }
       });
       setActive(Math.round(progress * (offers.length - 1)));
@@ -75,7 +71,6 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       rail.current?.querySelectorAll<HTMLElement>('[data-floating-card] > a').forEach(surface => {
         surface.style.transform = '';
         surface.style.opacity = '';
-        if (surface.parentElement) surface.parentElement.style.zIndex = '';
       });
     };
   }, [immersive, offers.length]);
@@ -116,9 +111,9 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
               <button type="button" aria-label={fr ? 'Suivant' : 'Next'} onClick={() => move(1)} className="border border-primary/30 w-10 h-10 hover:bg-[#febe10] hover:text-primary">→</button>
             </div>}
           </div>
-          <div ref={rail} className={`flex gap-5 md:gap-12 pb-4 ${immersive ? "overflow-hidden px-[8%] pt-8 pb-12" : "overflow-x-auto snap-x snap-mandatory"}`} style={immersive ? { paddingRight: "21%", paddingLeft: "21%" } : undefined}>
+          <div ref={rail} className={`flex gap-5 md:gap-8 pb-4 ${immersive ? "overflow-hidden px-[8%] pt-8 pb-12" : "overflow-x-auto snap-x snap-mandatory"}`} style={immersive ? { paddingRight: "8%" } : undefined}>
             {offers.map((offer, index) => (
-              <motion.article data-floating-card key={offer._id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : Math.min(index, 3) * 0.08 }} className={`relative min-w-0 shrink-0 snap-start ${immersive ? "w-[58%]" : "w-[92%] sm:w-[80%] lg:w-[70%] max-w-[850px]"}`}>
+              <motion.article data-floating-card key={offer._id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : Math.min(index, 3) * 0.08 }} className={`min-w-0 shrink-0 snap-start ${immersive ? "w-[84%]" : "w-[92%] sm:w-[80%] lg:w-[70%] max-w-[850px]"}`}>
                 <Link href={`/offers/${offer.slug.current}`} className="group grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 sm:gap-7 lg:gap-10 bg-primary text-background p-3 sm:p-5 border border-primary/10 shadow-[0_12px_36px_rgba(0,0,0,0.07)] will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#febe10]">
                   {offer.mainImage?.asset && <div className="relative w-full aspect-[1080/1030] max-h-[min(36vh,330px)] overflow-hidden bg-primary"><Image src={urlForImage(offer.mainImage.asset).width(900).url()} alt={offer.mainImage.alt || ''} fill sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw" className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" /><span aria-hidden="true" className="absolute bottom-0 right-0 grid h-10 w-10 place-items-center bg-[#febe10] text-primary text-3xl transition-all duration-300 group-hover:h-14 group-hover:w-14">↗</span></div>}
                   <div className="flex min-w-0 flex-col justify-center py-2">
