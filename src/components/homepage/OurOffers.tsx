@@ -37,16 +37,25 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
   useEffect(() => {
     if (!immersive) return undefined;
     let frame = 0;
+    let lastProgress = -1;
+    let lastWidth = -1;
+    let lastScrollWidth = -1;
     const update = () => {
       const element = rail.current;
       const wrapper = stage.current;
       if (!element || !wrapper) return;
       const distance = wrapper.offsetHeight - window.innerHeight;
       const progress = Math.max(0, Math.min(1, -wrapper.getBoundingClientRect().top / Math.max(1, distance)));
-      element.scrollLeft = progress * (element.scrollWidth - element.clientWidth);
+      const width = element.clientWidth;
+      const scrollWidth = element.scrollWidth;
+      if (progress === lastProgress && width === lastWidth && scrollWidth === lastScrollWidth) return;
+      lastProgress = progress;
+      lastWidth = width;
+      lastScrollWidth = scrollWidth;
+      element.scrollLeft = progress * (scrollWidth - width);
       const center = element.getBoundingClientRect().left + element.clientWidth / 2;
-      element.querySelectorAll<HTMLElement>('[data-floating-card]').forEach(card => {
-        const bounds = card.getBoundingClientRect();
+      const cards = Array.from(element.querySelectorAll<HTMLElement>('[data-floating-card]')).map(card => ({ card, bounds: card.getBoundingClientRect() }));
+      cards.forEach(({ card, bounds }) => {
         const offset = Math.max(-1, Math.min(1, (bounds.left + bounds.width / 2 - center) / element.clientWidth));
         const depth = Math.abs(offset);
         const surface = card.firstElementChild as HTMLElement | null;
@@ -115,7 +124,7 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
             {offers.map((offer, index) => (
               <motion.article data-floating-card key={offer._id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : Math.min(index, 3) * 0.08 }} className={`min-w-0 shrink-0 snap-start ${immersive ? "w-[84%]" : "w-[92%] sm:w-[80%] lg:w-[70%] max-w-[850px]"}`}>
                 <Link href={`/offers/${offer.slug.current}`} className="group grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 sm:gap-7 lg:gap-10 bg-primary text-background p-3 sm:p-5 border border-primary/10 shadow-[0_12px_36px_rgba(0,0,0,0.07)] will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#febe10]">
-                  {offer.mainImage?.asset && <div className="relative w-full aspect-[1080/1030] max-h-[min(36vh,330px)] overflow-hidden bg-primary"><Image src={urlForImage(offer.mainImage.asset).width(900).url()} alt={offer.mainImage.alt || ''} fill sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw" className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" /><span aria-hidden="true" className="absolute bottom-0 right-0 grid h-10 w-10 place-items-center bg-[#febe10] text-primary text-3xl transition-all duration-300 group-hover:h-14 group-hover:w-14">↗</span></div>}
+                  {offer.mainImage?.asset && <div className="relative w-full aspect-[1080/1030] max-h-[min(36vh,330px)] overflow-hidden bg-primary"><Image src={urlForImage(offer.mainImage.asset).width(900).url()} alt={offer.mainImage.alt || ''} fill sizes="(min-width: 1024px) 40vw, (min-width: 640px) 40vw, 46vw" className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" /><span aria-hidden="true" className="absolute bottom-0 right-0 grid h-10 w-10 place-items-center bg-[#febe10] text-primary text-3xl transition-all duration-300 group-hover:h-14 group-hover:w-14">↗</span></div>}
                   <div className="flex min-w-0 flex-col justify-center py-2">
                     <p className="text-[10px] sm:text-xs uppercase tracking-widest mb-2 text-[#febe10]">{(categories[offer.opportunityType || (offer.isArtisticGrant ? 'residency' : 'other')] || categories.other)[fr ? 1 : 0]}</p>
                     <h3 className="font-francoisOne text-2xl md:text-3xl leading-[1.05] mb-2 group-hover:text-[#febe10] transition-colors">{fr ? offer.title : offer.titleEn}</h3>
