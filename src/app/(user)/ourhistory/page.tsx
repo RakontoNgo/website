@@ -27,13 +27,14 @@ async function page() {
   const pages = await clientFetch(getPages);
 
   const team = await clientFetch(getAllTeamMembers);
+  const editorial = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
   const pageContent = getPageContent(pages, '/ourHistory').pageBuilder;
 
   const textSectionArray = pageContent.slice(2, 6);
 
   return (
     <PageContainer>
-      <AboutContent banner={pageContent[0]} sections={textSectionArray} roots={pageContent[6]} mission={pageContent[7]} history={pageContent[8]} team={team} />
+      <AboutContent editorial={editorial || undefined} banner={pageContent[0]} sections={textSectionArray} roots={pageContent[6]} mission={pageContent[7]} history={pageContent[8]} team={team} />
     </PageContainer>
   );
 }
