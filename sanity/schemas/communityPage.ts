@@ -5,6 +5,19 @@ export default defineType({
   title: 'Community page',
   type: 'document',
   fields: [
+    defineField({ name: 'participation', title: 'Four ways to participate', type: 'object', fields: [
+defineField({name:'titleFr',title:'Title FR',type:'string'}),
+defineField({name:'titleEn',title:'Title EN',type:'string'}),
+defineField({name:'introFr',title:'Introduction FR',type:'text'}),
+defineField({name:'introEn',title:'Introduction EN',type:'text'}),
+ defineField({name:'entries',title:'Connect / Contribute / Collaborate / Initiate',description:'Keep the four entries in this order. Empty fields retain the website defaults.',type:'array',validation: Rule => Rule.max(4),of:[{type:'object',fields:[defineField({name:'titleFr',title:'Title FR',type:'string'}),
+defineField({name:'titleEn',title:'Title EN',type:'string'}),
+defineField({name:'textFr',title:'Text FR',type:'text'}),
+defineField({name:'textEn',title:'Text EN',type:'text'}),
+defineField({name:'actionFr',title:'Action FR',type:'string'}),
+defineField({name:'actionEn',title:'Action EN',type:'string'}),
+defineField({name:'link',title:'Destination (blank uses default)',type:'string'})]}]})
+    ] }),
     defineField({ name: 'headlineFr', title: 'headline Fr', type: 'string' }),
     defineField({ name: 'headlineEn', title: 'headline En', type: 'string' }),
     defineField({ name: 'introFr', title: 'intro Fr', type: 'text' }),
