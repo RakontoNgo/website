@@ -52,10 +52,12 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
         const radius = (bounds.width + 32) / 0.85;
         const arcAngle = Math.max(-1.45, Math.min(1.45, angle));
         const depth = radius * (1 - Math.cos(arcAngle));
+        const float = Math.sin(arcAngle * 1.7) * 22;
+        const tilt = Math.sin(arcAngle) * -9;
         const shift = radius * Math.sin(arcAngle) - offset * (bounds.width + 32);
         const surface = card.firstElementChild as HTMLElement | null;
         if (surface) {
-          surface.style.transform = `perspective(1200px) translate3d(${shift}px, ${-depth * 0.12}px, ${-depth}px)`;
+          surface.style.transform = `perspective(1200px) translate3d(${shift}px, ${-depth * 0.12 + float}px, ${-depth * 1.85}px) rotateZ(${tilt}deg) rotateX(${Math.abs(Math.sin(arcAngle)) * 8}deg)`;
           surface.style.opacity = String(Math.max(0, 1 - Math.max(0, Math.abs(offset) - 1.1) * 1.5));
           card.style.zIndex = String(Math.max(0, 100 - Math.round(Math.abs(offset) * 20)));
         }
