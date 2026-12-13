@@ -23,7 +23,49 @@ export default defineConfig({
   schema,
   plugins: [
     deskTool({
-      structure: S => S.list().title('Content').items([
+      structure: S => S.list().title('Website content').items([
+        S.listItem().id('website-pages').title('01 · Website pages').child(
+          S.list().title('Website pages').items([
+            ...[
+              ['home', 'Homepage', '/'],
+              ['story', 'Our story', '/ourHistory'],
+              ['opportunities', 'Opportunities — page content', '/offers'],
+              ['legal', 'Legal notices', '/legalNotices'],
+            ].map(([id, title, link]) => S.listItem().id(id).title(title).child(
+              S.documentList().title(title).schemaType('pages').filter('_type == "pages" && link == $link').params({ link })
+            )),
+            S.documentTypeListItem('communityPage').title('Community'),
+            S.documentTypeListItem('serviceOffer').title('Collaborate — services & page content'),
+            S.documentTypeListItem('pages').title('All pages & SEO (advanced)'),
+          ])
+        ),
+        S.listItem().id('project-library').title('02 · Projects').child(
+          S.list().title('Projects').items([
+            S.documentTypeListItem('projects').title('All projects'),
+            S.documentTypeListItem('projectsCategories').title('Artistic fields'),
+            S.documentTypeListItem('subjects').title('Themes'),
+            S.documentTypeListItem('projectsYear').title('Years'),
+          ])
+        ),
+        S.listItem().id('artworks-library').title('03 · Artworks').child(
+          S.list().title('Artworks').items([
+            S.documentTypeListItem('artwork').title('Selected artworks'),
+          ])
+        ),
+        S.listItem().id('journal-library').title('04 · Journal').child(
+          S.list().title('Journal').items([
+            S.documentTypeListItem('articles').title('Articles'),
+            S.documentTypeListItem('author').title('Authors'),
+          ])
+        ),
+        S.documentTypeListItem('offers').title('05 · Opportunities'),
+        S.listItem().id('people-partners').title('06 · People & partners').child(
+          S.list().title('People & partners').items([
+            S.documentTypeListItem('team').title('Team members'),
+            S.documentTypeListItem('partners').title('Partner organisations'),
+          ])
+        ),
+        S.divider(),
         S.listItem().id('echo-festival').title('EC(H)O Film Festival').child(
           S.list().title('EC(H)O Film Festival').items([
             S.documentTypeListItem('echoFestival').title('Website — page content & identity'),
@@ -40,7 +82,16 @@ export default defineConfig({
           ])
         ),
         S.divider(),
-        ...S.documentTypeListItems().filter(item => !item.getId()?.startsWith('echo')),
+        S.listItem().id('website-settings').title('Website settings').child(
+          S.list().title('Website settings').items([
+            S.documentTypeListItem('desktopNavigationLinks').title('Main navigation'),
+            S.documentTypeListItem('navigationLinks').title('Mobile navigation (legacy)'),
+            S.documentTypeListItem('contactInfos').title('Contact details'),
+            S.documentTypeListItem('socialMedia').title('Social media'),
+            S.documentTypeListItem('externalLinks').title('External links'),
+          ])
+        ),
+        ...S.documentTypeListItems().filter(item => !item.getId()?.startsWith('echo') && !['pages','communityPage','serviceOffer','projects','projectsCategories','subjects','projectsYear','artwork','articles','author','offers','team','partners','desktopNavigationLinks','navigationLinks','contactInfos','socialMedia','externalLinks'].includes(item.getId() || '')),
       ]),
     }),
     colorInput(),
