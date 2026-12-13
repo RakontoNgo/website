@@ -5,6 +5,10 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
+    defineField({ name: 'homePlaceTitleEn', title: 'Our home — place name EN', type: 'string' }),
+    defineField({ name: 'homePlaceTitleFr', title: 'Our home — place name FR', type: 'string' }),
+    defineField({ name: 'homePlaceTextEn', title: 'Our home — description EN', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
+    defineField({ name: 'homePlaceTextFr', title: 'Our home — description FR', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
     defineField({ name: 'homeHeadingEn', title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
     defineField({ name: 'homeHighlightEn', title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
     defineField({ name: 'homeHeadingFr', title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
