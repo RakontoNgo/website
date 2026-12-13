@@ -73,6 +73,7 @@ const defaultLevels = [
     "/contact"
   ]
 ];
+const participationDefaults = [["Connect","Rencontrer","Meet people who share your curiosity for other possible futures. Start a conversation, exchange ideas or organise an informal meetup.","Rencontrez des personnes qui partagent votre curiosité pour d’autres futurs possibles. Lancez une discussion, échangez des idées ou organisez une rencontre.","Join the conversation","Rejoindre les échanges",""],["Contribute","Contribuer","Share an artwork, a resource, an idea or propose a webinar. You don’t need to wait for an invitation or become a member.","Partagez une œuvre, une ressource, une idée ou proposez un webinaire. Pas besoin d’attendre une invitation ni de devenir adhérent.","Share something","Partager quelque chose",""],["Collaborate","Collaborer","Join an existing project, find people to create with or offer your skills to a collective initiative.","Rejoignez un projet existant, trouvez des personnes avec qui créer ou proposez vos compétences à une initiative collective.","Explore opportunities","Voir les opportunités","/offers"],["Initiate","Initier","Have an idea for a project? Start discussing it with the community, find collaborators and explore how to make it happen together.","Une idée de projet ? Commencez à en discuter avec la communauté, trouvez des partenaires et explorez ensemble comment lui donner vie.","Start a conversation","Lancer une discussion",""]];
 const colors = ['#e5efdf', '#c9e4bf', '#91c98c', '#13795f', '#184f39'];
 
 export default function CommunityContent({ membershipLink, content }: { membershipLink: string; content?: ICommunityPage | null }) {
@@ -83,6 +84,7 @@ export default function CommunityContent({ membershipLink, content }: { membersh
   const fields = ["nameFr","nameEn","taglineFr","taglineEn","joinFr","joinEn","expectFr","expectEn","actionFr","actionEn","actionLink"] as const;
   const levels = defaultLevels.map((item, index) => fields.map((field, i) => content?.circles?.[index]?.[field] || item[i]));
   const level = levels[active];
+  const participation = content?.participation;
   const memberHref = content?.membershipLink || membershipLink || '/contact';
   return (
     <main className="rakonto-community-green bg-primary text-background">
@@ -92,10 +94,31 @@ export default function CommunityContent({ membershipLink, content }: { membersh
       <motion.h1 initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0, ease: 'easeOut' }} className="max-w-5xl font-francoisOne text-4xl uppercase leading-tight text-background md:text-6xl">{fr ? content?.headlineFr || 'Votre temps. Vos idées. Votre façon de vous engager.' : content?.headlineEn || 'Your time. Your ideas. Your way to get involved.'}</motion.h1>
       <motion.p initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.12, ease: 'easeOut' }} className="mt-6 max-w-3xl font-josefin text-lg">{fr ? content?.introFr || 'Il n’existe pas une seule façon de faire partie de Rakonto. Que vous disposiez de quelques heures par an ou que vous souhaitiez vous consacrer à des projets collectifs, vous êtes libre de vous engager à votre manière, selon vos envies et vos disponibilités.' : content?.introEn || 'There is no single way to be part of Rakonto. Whether you have a few hours a year or want to dedicate yourself to collective projects, you are welcome to contribute in whatever way feels right for you.'}</motion.p>
       <motion.div initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.24, ease: 'easeOut' }} className="mt-8 flex flex-wrap items-center gap-4">
-        <a href={memberHref} className="rakonto-button border-tertiary bg-tertiary text-forest-dark hover:bg-background">{fr ? content?.memberButtonFr || 'Devenir adhérent' : content?.memberButtonEn || 'Become a member'} ↗</a>
+        <a href="#community-participation" className="rakonto-button border-tertiary bg-tertiary text-forest-dark hover:bg-background">{fr ? 'Trouver ma façon de participer' : 'Find my way to take part'} ↓</a>
         <Link href={content?.discordLink || "/contact"} className="rakonto-button border-background text-background hover:bg-background hover:text-primary">{fr ? content?.discordButtonFr || 'Demander le lien Discord' : content?.discordButtonEn || 'Request the Discord link'} ↗</Link>
       </motion.div>
-      <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <section id="community-participation" className="mt-16 scroll-mt-28 border-t border-background/40 pt-10 md:mt-24 md:pt-14">
+        <h2 className="max-w-4xl font-francoisOne text-4xl leading-tight md:text-6xl">{(fr ? participation?.titleFr : participation?.titleEn) || (fr ? 'La communauté, c’est vous.' : 'The community is yours to shape.')}</h2>
+        <p className="mt-5 max-w-3xl text-lg whitespace-pre-line">{(fr ? participation?.introFr : participation?.introEn) || (fr ? 'Pas besoin d’attendre qu’un membre de l’équipe vous confie une mission. Commencez par ce qui vous anime, à votre rythme. Ces quatre portes d’entrée ne sont ni des étapes ni une hiérarchie.' : 'You don’t need to wait for someone on the team to give you a task. Start with what interests you, at your own pace. These four entry points are not steps or a hierarchy.')}</p>
+        <div className="mt-8 grid gap-px bg-background/30 border border-background/30 sm:grid-cols-2 xl:grid-cols-4">
+          {participationDefaults.map((item, index) => {
+            const entry = participation?.entries?.[index];
+            const href = entry?.link || item[6] || content?.discordLink || '/contact';
+            return <motion.article key={item[0]} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : index * 0.08 }} className="group flex flex-col bg-primary p-6 md:p-8">
+              <span aria-hidden="true" className="mb-8 text-4xl text-tertiary">{['↔','+','✳','↗'][index]}</span>
+              <h3 className="font-francoisOne text-3xl text-tertiary">{(fr ? entry?.titleFr : entry?.titleEn) || item[fr ? 1 : 0]}</h3>
+              <p className="mt-4 mb-8 flex-1 whitespace-pre-line">{(fr ? entry?.textFr : entry?.textEn) || item[fr ? 3 : 2]}</p>
+              <Link href={href} className="border-t border-background/40 pt-4 font-bold hover:text-tertiary flex justify-between gap-3">{(fr ? entry?.actionFr : entry?.actionEn) || item[fr ? 5 : 4]} <span aria-hidden="true">↗</span></Link>
+            </motion.article>;
+          })}
+        </div>
+        <p className="mt-6 max-w-3xl text-sm">{fr ? 'Pour les projets portés officiellement par Rakonto, les modalités d’adhésion et de coordination sont détaillées ci-dessous.' : 'For projects officially carried by Rakonto, membership and coordination arrangements are explained below.'}</p>
+      </section>
+      <div id="community-circles" className="mt-16 scroll-mt-28 border-t border-background/40 pt-10">
+        <h2 className="font-francoisOne text-3xl md:text-4xl">{fr ? 'Comment nous nous organisons' : 'How we organise ourselves'}</h2>
+        <a href={memberHref} className="mt-5 inline-block underline hover:text-tertiary">{fr ? content?.memberButtonFr || 'Devenir adhérent' : content?.memberButtonEn || 'Become a member'} ↗</a>
+      </div>
+      <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="mb-6 font-josefin text-sm text-background">{fr ? content?.diagramLabelFr || 'Explorez les cercles d’engagement' : content?.diagramLabelEn || 'Explore the circles of involvement'}</p>
           <p className="mb-2 font-josefin text-sm text-background/90">{fr ? "Cliquez sur un cercle pour découvrir ce niveau." : "Click a circle to explore this level."}</p>
