@@ -93,12 +93,13 @@ export default defineConfig({
           S.list().title('Website settings').items([
             S.documentTypeListItem('desktopNavigationLinks').title('Main navigation'),
             S.documentTypeListItem('navigationLinks').title('Mobile navigation (legacy)'),
+            S.listItem().id('footer-settings').title('Footer').child(S.document().schemaType('footerSettings').documentId('footerSettings')),
             S.documentTypeListItem('contactInfos').title('Contact details'),
             S.documentTypeListItem('socialMedia').title('Social media'),
             S.documentTypeListItem('externalLinks').title('External links'),
           ])
         ),
-        ...S.documentTypeListItems().filter(item => !item.getId()?.startsWith('echo') && !['pages','storyEditorial','communityPage','serviceOffer','projects','projectsCategories','subjects','projectsYear','artwork','articles','author','offers','team','partners','desktopNavigationLinks','navigationLinks','contactInfos','socialMedia','externalLinks'].includes(item.getId() || '')),
+        ...S.documentTypeListItems().filter(item => !item.getId()?.startsWith('echo') && !['pages','storyEditorial','communityPage','serviceOffer','projects','projectsCategories','subjects','projectsYear','artwork','articles','author','offers','team','partners','desktopNavigationLinks','navigationLinks','footerSettings','contactInfos','socialMedia','externalLinks'].includes(item.getId() || '')),
       ]),
     }),
     colorInput(),
