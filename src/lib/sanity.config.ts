@@ -28,13 +28,12 @@ export default defineConfig({
           S.list().title('Website pages').items([
             ...[
               ['home', 'Homepage', '/'],
-              ['story', 'Our story', '/ourHistory'],
               ['opportunities', 'Opportunities — page content', '/offers'],
               ['legal', 'Legal notices', '/legalNotices'],
             ].map(([id, title, link]) => S.listItem().id(id).title(title).child(
               S.documentList().title(title).schemaType('pages').filter('_type == "pages" && link == $link').params({ link })
             )),
-            S.listItem().id('story-editorial').title('Our story — headings, captions & impact').child(S.document().schemaType('storyEditorial').documentId('storyEditorial')),
+            S.listItem().id('story-editorial').title('Our story').child(S.document().schemaType('storyEditorial').documentId('storyEditorial')),
             S.documentTypeListItem('communityPage').title('Community'),
             S.documentTypeListItem('serviceOffer').title('Collaborate — services & page content'),
             S.documentTypeListItem('pages').title('All pages & SEO (advanced)'),
