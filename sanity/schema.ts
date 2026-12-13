@@ -36,6 +36,7 @@ import author from './schemas/author';
 import offers from './schemas/ourOffers/offers';
 import noOffers from './schemas/ourOffers/noOffers';
 import serviceOffer from './schemas/serviceOffer';
+import footerSettings from './schemas/footerSettings';
 import storyEditorial from './schemas/storyEditorial';
 import artwork from './schemas/artwork';
 import communityPage from './schemas/communityPage';
@@ -92,6 +93,7 @@ const schema: { types: SchemaTypeDefinition[] } = {
     communityPage,
     artwork,
     storyEditorial,
+    footerSettings,
     echoFestival,
     echoEdition,
     echoFilm,
