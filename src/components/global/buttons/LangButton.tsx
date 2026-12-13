@@ -22,12 +22,16 @@ function LangButton() {
     }
   });
 
+  useEffect(() => {
+    document.documentElement.lang = selectedLanguage === 'Fr' ? 'fr' : 'en';
+  }, [selectedLanguage]);
+
   return (
     <div className="flex  relative">
-      <button onClick={() => handleClick('En')} className="mr-2" type="button">
+      <button onClick={() => handleClick('En')} className="mr-2" type="button" lang="en" aria-label="English" aria-pressed={selectedLanguage === 'En'}>
         EN
       </button>
-      <button onClick={() => handleClick('Fr')} type="button">
+      <button onClick={() => handleClick('Fr')} type="button" lang="fr" aria-label="Français" aria-pressed={selectedLanguage === 'Fr'}>
         FR
       </button>
       <span
