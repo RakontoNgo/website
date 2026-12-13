@@ -20,6 +20,8 @@ const categories: Record<string, [string, string]> = {
 export default function OurOffers({ offers }: { offers: IOffer[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
+  const singularLabel = fr ? 'opportunité' : 'opportunity';
+  const pluralLabel = fr ? 'opportunités' : 'opportunities';
   const reduced = useReducedMotion();
   const rail = useRef<HTMLDivElement>(null);
   const move = (direction: number) => {
@@ -46,7 +48,7 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
         ) : (
           <div>
           <div className="flex items-center justify-between mb-4">
-            <p className="text-sm opacity-80">{offers.length} {fr ? (offers.length === 1 ? 'opportunité' : 'opportunités') : (offers.length === 1 ? 'opportunity' : 'opportunities')}</p>
+            <p className="text-sm opacity-80">{offers.length} {offers.length === 1 ? singularLabel : pluralLabel}</p>
             {offers.length > 1 && <div className="flex gap-2">
               <button type="button" aria-label={fr ? 'Précédent' : 'Previous'} onClick={() => move(-1)} className="border border-background/40 w-10 h-10 hover:bg-[#febe10] hover:text-primary">←</button>
               <button type="button" aria-label={fr ? 'Suivant' : 'Next'} onClick={() => move(1)} className="border border-background/40 w-10 h-10 hover:bg-[#febe10] hover:text-primary">→</button>
