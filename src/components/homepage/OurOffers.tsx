@@ -44,6 +44,17 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       const distance = wrapper.offsetHeight - window.innerHeight;
       const progress = Math.max(0, Math.min(1, -wrapper.getBoundingClientRect().top / Math.max(1, distance)));
       element.scrollLeft = progress * (element.scrollWidth - element.clientWidth);
+      const center = element.getBoundingClientRect().left + element.clientWidth / 2;
+      element.querySelectorAll<HTMLElement>('[data-floating-card]').forEach(card => {
+        const bounds = card.getBoundingClientRect();
+        const offset = Math.max(-1, Math.min(1, (bounds.left + bounds.width / 2 - center) / element.clientWidth));
+        const depth = Math.abs(offset);
+        const surface = card.firstElementChild as HTMLElement | null;
+        if (surface) {
+          surface.style.transform = `perspective(1100px) translate3d(0, ${depth * 30}px, ${-depth * 180}px) rotateY(${offset * -13}deg) rotateZ(${offset * 2}deg)`;
+          surface.style.opacity = String(1 - depth * 0.24);
+        }
+      });
       setActive(Math.round(progress * (offers.length - 1)));
     };
     const schedule = () => {
@@ -57,6 +68,10 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      rail.current?.querySelectorAll<HTMLElement>('[data-floating-card] > a').forEach(surface => {
+        surface.style.transform = '';
+        surface.style.opacity = '';
+      });
     };
   }, [immersive, offers.length]);
   const move = (direction: number) => {
@@ -71,7 +86,7 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
   };
   const formatDate = (date: string) => new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
   return (
-    <section id="current-opportunities" className="bg-primary text-background">
+    <section id="current-opportunities" className="bg-white text-primary">
       <div ref={stage} style={immersive ? { height: `${100 + (offers.length - 1) * 65}vh` } : undefined}>
       <div className={`max-w-content mx-auto px-5 md:px-10 xl:px-12 py-12 md:py-16 ${immersive ? "sticky top-0 h-screen flex flex-col justify-center" : ""}`}>
         <div className="flex flex-wrap items-end justify-between gap-6 mb-7 md:mb-9">
@@ -79,10 +94,10 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
             <p className="font-josefin uppercase tracking-[0.2em] text-xs mb-4">{fr ? 'À vous de jouer' : 'Get involved'}</p>
             <h2 className="font-francoisOne text-4xl md:text-6xl leading-[0.95] tracking-tight">{fr ? 'Opportunités du moment' : 'Current opportunities'}</h2>
           </div>
-          <Link href="/offers" className="border-b border-current pb-2 font-bold hover:text-[#febe10] transition-colors">{fr ? 'Toutes les opportunités' : 'All opportunities'} ↗</Link>
+          <Link href="/offers" className="border-b border-current pb-2 font-bold hover:text-primary/70 transition-colors">{fr ? 'Toutes les opportunités' : 'All opportunities'} ↗</Link>
         </div>
         {offers.length === 0 ? (
-          <div className="border-t border-background/30 py-8 md:py-12">
+          <div className="border-t border-primary/20 py-8 md:py-12">
             <h3 className="font-francoisOne text-3xl md:text-4xl mb-3">{fr ? 'La suite se prépare.' : 'More to come.'}</h3>
             <p className="max-w-xl mb-6">{fr ? 'Aucun appel en cours pour le moment. Rejoignez notre communauté pour suivre les prochaines opportunités.' : 'No calls at the moment. Join our community to keep up with future opportunities.'}</p>
             <Link href="/community" className="inline-block bg-[#febe10] text-primary px-5 py-3 font-bold">{fr ? 'Rejoindre la communauté' : 'Join the community'} ↗</Link>
@@ -92,27 +107,27 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
           <div className="flex items-center justify-between mb-4">
             <p className="text-sm opacity-80">{offers.length} {offers.length === 1 ? singularLabel : pluralLabel}</p>
             {offers.length > 1 && <div className="flex gap-2">
-              <button type="button" aria-label={fr ? 'Précédent' : 'Previous'} onClick={() => move(-1)} className="border border-background/40 w-10 h-10 hover:bg-[#febe10] hover:text-primary">←</button>
-              <button type="button" aria-label={fr ? 'Suivant' : 'Next'} onClick={() => move(1)} className="border border-background/40 w-10 h-10 hover:bg-[#febe10] hover:text-primary">→</button>
+              <button type="button" aria-label={fr ? 'Précédent' : 'Previous'} onClick={() => move(-1)} className="border border-primary/30 w-10 h-10 hover:bg-[#febe10] hover:text-primary">←</button>
+              <button type="button" aria-label={fr ? 'Suivant' : 'Next'} onClick={() => move(1)} className="border border-primary/30 w-10 h-10 hover:bg-[#febe10] hover:text-primary">→</button>
             </div>}
           </div>
-          <div ref={rail} className={`flex gap-5 md:gap-8 pb-4 ${immersive ? "overflow-hidden px-[12%]" : "overflow-x-auto snap-x snap-mandatory"}`} style={immersive ? { paddingRight: "12%" } : undefined}>
+          <div ref={rail} className={`flex gap-5 md:gap-8 pb-4 ${immersive ? "overflow-hidden px-[8%] pt-8 pb-12" : "overflow-x-auto snap-x snap-mandatory"}`} style={immersive ? { paddingRight: "8%" } : undefined}>
             {offers.map((offer, index) => (
-              <motion.article key={offer._id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : Math.min(index, 3) * 0.08 }} className={`min-w-0 shrink-0 snap-start ${immersive ? "w-[72%]" : "w-[85%] sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(33.333%_-_1rem)] max-w-[360px]"}`}>
-                <Link href={`/offers/${offer.slug.current}`} className="group flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#febe10]">
-                  {offer.mainImage?.asset && <div className={`relative overflow-hidden bg-background/10 ${immersive ? "h-[min(38vh,340px)]" : "aspect-[4/3] max-h-[230px]"}`}><Image src={urlForImage(offer.mainImage.asset).width(900).url()} alt={offer.mainImage.alt || ''} fill sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw" className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" /><span aria-hidden="true" className="absolute bottom-0 right-0 grid h-10 w-10 place-items-center bg-[#febe10] text-primary text-3xl transition-all duration-300 group-hover:h-14 group-hover:w-14">↗</span></div>}
-                  <div className="flex flex-1 flex-col pt-3 pb-2">
-                    <p className="text-xs uppercase tracking-widest mb-3 text-[#febe10]">{(categories[offer.opportunityType || (offer.isArtisticGrant ? 'residency' : 'other')] || categories.other)[fr ? 1 : 0]}</p>
+              <motion.article data-floating-card key={offer._id} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : Math.min(index, 3) * 0.08 }} className={`min-w-0 shrink-0 snap-start ${immersive ? "w-[84%]" : "w-[92%] sm:w-[80%] lg:w-[70%] max-w-[850px]"}`}>
+                <Link href={`/offers/${offer.slug.current}`} className="group grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 sm:gap-7 lg:gap-10 bg-white p-3 sm:p-5 border border-primary/10 shadow-[0_12px_36px_rgba(0,0,0,0.07)] will-change-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#febe10]">
+                  {offer.mainImage?.asset && <div className="relative w-full aspect-[1080/1030] max-h-[min(36vh,330px)] overflow-hidden bg-white"><Image src={urlForImage(offer.mainImage.asset).width(900).url()} alt={offer.mainImage.alt || ''} fill sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw" className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" /><span aria-hidden="true" className="absolute bottom-0 right-0 grid h-10 w-10 place-items-center bg-[#febe10] text-primary text-3xl transition-all duration-300 group-hover:h-14 group-hover:w-14">↗</span></div>}
+                  <div className="flex min-w-0 flex-col justify-center py-2">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-widest mb-2 text-primary/70">{(categories[offer.opportunityType || (offer.isArtisticGrant ? 'residency' : 'other')] || categories.other)[fr ? 1 : 0]}</p>
                     <h3 className="font-francoisOne text-2xl md:text-3xl leading-[1.05] mb-2 group-hover:text-[#febe10] transition-colors">{fr ? offer.title : offer.titleEn}</h3>
-                    <p className="text-sm mb-1 opacity-80">{offer.location}</p>
-                    {offer.startDate && <p className="text-sm mb-4 opacity-80">{formatDate(offer.startDate)} – {formatDate(offer.endDate)}</p>}
-                    <span className="mt-auto pt-4 border-t border-background/30 text-sm font-bold flex justify-between group-hover:border-[#febe10] transition-colors">{fr ? 'Découvrir l’opportunité' : 'Explore opportunity'} <span aria-hidden="true">↗</span></span>
+                    <p className="text-xs sm:text-sm mb-1 opacity-80">{offer.location}</p>
+                    {offer.startDate && <p className="text-xs sm:text-sm mb-3 opacity-80">{formatDate(offer.startDate)} – {formatDate(offer.endDate)}</p>}
+                    <span className="mt-2 pt-3 border-t border-primary/20 text-xs sm:text-sm font-bold flex justify-between group-hover:border-[#febe10] transition-colors">{fr ? 'Découvrir l’opportunité' : 'Explore opportunity'} <span aria-hidden="true">↗</span></span>
                   </div>
                 </Link>
               </motion.article>
             ))}
           </div>
-          {immersive && <div className="flex items-center gap-4 mt-3 text-sm"><span>{String(active + 1).padStart(2, "0")} / {String(offers.length).padStart(2, "0")}</span><div className="h-px flex-1 bg-background/30"><div className="h-px bg-[#febe10] transition-all" style={{ width: `${(active + 1) / offers.length * 100}%` }} /></div><span>{fr ? "Défiler pour découvrir" : "Scroll to explore"} ↓</span></div>}
+          {immersive && <div className="flex items-center gap-4 mt-3 text-sm"><span>{String(active + 1).padStart(2, "0")} / {String(offers.length).padStart(2, "0")}</span><div className="h-px flex-1 bg-primary/15"><div className="h-px bg-[#febe10] transition-all" style={{ width: `${(active + 1) / offers.length * 100}%` }} /></div><span>{fr ? "Défiler pour découvrir" : "Scroll to explore"} ↓</span></div>}
           </div>
         )}
       </div>
