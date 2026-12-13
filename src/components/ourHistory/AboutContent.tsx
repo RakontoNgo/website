@@ -302,7 +302,7 @@ export default function AboutContent({ banner, sections, roots, mission, history
           <div>
             <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-5`}>{copy('community1', fr, "Be part of the story.", "Faites partie de l’histoire.")}</motion.h2>
             <p className="text-lg mb-6">{copy('community2', fr, "Ideas, curiosity, a little time? Come imagine and create other futures with us.", "Des idées, des envies, un peu de temps ? Venez imaginer et créer d’autres futurs avec nous.")}</p>
-            <Link href="/community" className="rakonto-button rakonto-button-primary">{copy('community3', fr, "Join the community", "Rejoindre la communauté")} →</Link>
+            <Link href={String(editorial?.communityLink ?? "/community")} className="rakonto-button rakonto-button-primary">{copy('community3', fr, "Join the community", "Rejoindre la communauté")} →</Link>
           </div>
           <motion.div initial={reduced ? false : { opacity: 0, scale: 0.94, clipPath: 'inset(0 0 100% 0)' }} whileInView={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.9 }}><Photo image={roots.communityPhoto || banner.introImage} className="aspect-[4/3]" /></motion.div>
         </div>
