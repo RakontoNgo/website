@@ -33,12 +33,10 @@ async function page() {
   const pageContent = getPageContent(pages, '/ourHistory').pageBuilder;
 
   const e = editorial || {};
-  const textSectionArray = pageContent.slice(2, 6).map((section: IOurHistoryTextSection, index: number) => index === 0 ? {...section, TextEn: e.introBodyEn ?? section.TextEn, textFr: e.introBodyFr ?? section.textFr} : {...section, ...e['pillar' + (index - 1)]});
+  const textSectionArray = pageContent.slice(2, 6).map((section: IOurHistoryTextSection, index: number) => index === 0 ? {...section, TextEn: e.introBodyEn ?? section.TextEn, textFr: e.introBodyFr ?? section.textFr} : {...section, ...e[`pillar${index - 1}`]});
   const banner = {...pageContent[0], introImage: e.heroPhoto ?? pageContent[0].introImage};
   const roots = {...pageContent[6], image: e.homeMainPhoto ?? pageContent[6].image, homePhotos: e.homeGallery ?? pageContent[6].homePhotos, communityPhoto: e.communityPhoto ?? pageContent[6].communityPhoto};
-  for (const key of ['homeHeadingEn','homeHeadingFr','homeHighlightEn','homeHighlightFr','homePlaceTitleEn','homePlaceTitleFr','homePlaceTextEn','homePlaceTextFr']) {
-    if (e[key] !== undefined) roots[key] = e[key];
-  }
+  Object.assign(roots, Object.fromEntries(['homeHeadingEn','homeHeadingFr','homeHighlightEn','homeHighlightFr','homePlaceTitleEn','homePlaceTitleFr','homePlaceTextEn','homePlaceTextFr'].filter(key => e[key] !== undefined).map(key => [key, e[key]])));
   const mission = {...pageContent[7], TextEn: e.visionBodyEn ?? pageContent[7].TextEn, textFr: e.visionBodyFr ?? pageContent[7].textFr, TextEn2: e.visionSecondEn ?? pageContent[7].TextEn2, textFr2: e.visionSecondFr ?? pageContent[7].textFr2};
   const history = {...pageContent[8], Dates: e.milestones ?? pageContent[8].Dates};
 
