@@ -30,6 +30,7 @@ export default function HeroCollage({ photos, headline }: { photos: string[]; he
   const canvas = useRef<HTMLCanvasElement>(null);
   const points = useRef<Point[]>([]);
   const last = useRef(0);
+  const wakeCanvas = useRef<() => void>(() => {});
   const raw = useMotionValue(0);
   const pointer = useSpring(raw,{stiffness:35,damping:18});
   const orbit = useMotionValue(0);
@@ -93,10 +94,10 @@ export default function HeroCollage({ photos, headline }: { photos: string[]; he
         ctx.stroke();
       });
       ctx.globalAlpha=1;
-      frame=requestAnimationFrame(draw);
+      frame = points.current.length ? requestAnimationFrame(draw) : 0;
     };
-    frame=requestAnimationFrame(draw);
-    return ()=>{cancelAnimationFrame(frame);observer.disconnect();};
+    wakeCanvas.current = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    return ()=>{cancelAnimationFrame(frame);observer.disconnect();wakeCanvas.current = () => {};};
   },[reduced]);
   return <div ref={root} className="relative isolate" onPointerMove={event=>{
     if(reduced || event.pointerType!=='mouse') return;
@@ -108,6 +109,7 @@ export default function HeroCollage({ photos, headline }: { photos: string[]; he
     points.current.push({x,y,time:now,ink:inks[Math.floor(now/350)%inks.length],start:now-last.current>120});
     last.current=now;
     if(points.current.length>600) points.current.shift();
+    wakeCanvas.current();
   }} onPointerLeave={()=>{raw.set(0);last.current=0;}}>
     <div className="relative min-h-[clamp(420px,125vw,600px)] lg:min-h-[clamp(440px,39vw,600px)]">
       <svg aria-hidden="true" viewBox="0 0 1200 650" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
