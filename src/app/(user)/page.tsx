@@ -46,13 +46,13 @@ export default async function Home() {
       <Header data={homePageContent.pageBuilder[7]} gallery={homePageContent.pageBuilder[5].gallery} />
       <WorkWithUs cards={homePageContent.pageBuilder[7].engagementCards} />
       <Presentation data={homePageContent.pageBuilder[0]} />
+      <ImpactSection editorial={editorial || undefined} />
       <OurOffers offers={offers} />
       <OurProjects
         data={homePageContent.pageBuilder[2]}
         projectsSubjects={subjects}
         projects={projects}
       />
-      <ImpactSection editorial={editorial || undefined} />
       <LastestArticles
         data={homePageContent.pageBuilder[3]}
         articles={articles}
