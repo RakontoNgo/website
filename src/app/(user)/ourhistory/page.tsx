@@ -38,7 +38,8 @@ async function page() {
   const roots = {...pageContent[6], image: e.homeMainPhoto ?? pageContent[6].image, homePhotos: e.homeGallery ?? pageContent[6].homePhotos, communityPhoto: e.communityPhoto ?? pageContent[6].communityPhoto};
   Object.assign(roots, Object.fromEntries(['homeHeadingEn','homeHeadingFr','homeHighlightEn','homeHighlightFr','homePlaceTitleEn','homePlaceTitleFr','homePlaceTextEn','homePlaceTextFr'].filter(key => e[key] !== undefined).map(key => [key, e[key]])));
   const mission = {...pageContent[7], TextEn: e.visionBodyEn ?? pageContent[7].TextEn, textFr: e.visionBodyFr ?? pageContent[7].textFr, TextEn2: e.visionSecondEn ?? pageContent[7].TextEn2, textFr2: e.visionSecondFr ?? pageContent[7].textFr2};
-  const history = {...pageContent[8], Dates: e.milestones ?? pageContent[8].Dates};
+  const legacyHistory = pageContent.find((section: { _type?: string }) => section._type === 'formStartToToday') || pageContent[8];
+  const history = {...legacyHistory, Dates: e.milestones?.length ? e.milestones : legacyHistory?.Dates || []};
 
   return (
     <PageContainer>
