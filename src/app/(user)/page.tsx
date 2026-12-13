@@ -38,6 +38,7 @@ export default async function Home() {
   const articles = await clientFetch(getAllArticles);
   const subjects = await clientFetch(getSubjects);
   const projects = await clientFetch(getProjects);
+  const offers = await client.withConfig({ useCdn: false }).fetch('*[_type == "offers" && !(_id in path("drafts.**")) && defined(slug.current) && endDate >= string::split(now(), "T")[0] && ( !defined(PlacesAvailable) || PlacesAvailable > coalesce(placesOccupied, 0))] | order(endDate asc)[0...3]');
   const editorial = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
 
   return (
@@ -45,7 +46,7 @@ export default async function Home() {
       <Header data={homePageContent.pageBuilder[7]} gallery={homePageContent.pageBuilder[5].gallery} />
       <WorkWithUs cards={homePageContent.pageBuilder[7].engagementCards} />
       <Presentation data={homePageContent.pageBuilder[0]} />
-      <OurOffers data={homePageContent.pageBuilder[4]} />
+      <OurOffers offers={offers} />
       <OurProjects
         data={homePageContent.pageBuilder[2]}
         projectsSubjects={subjects}
