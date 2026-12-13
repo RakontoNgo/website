@@ -102,7 +102,7 @@ function StoryHero({ image, fr, copy }: { image: SanityImage; fr: boolean; copy:
           {id:'middle',color:'text-background',reverse:true},
           {id:'bottom',color:'text-[#febe10]',reverse:false},
         ].map(row => <motion.span key={row.id} aria-hidden="true" className={`flex w-max shrink-0 whitespace-nowrap ${row.color}`} initial={{x:row.reverse ? '0%' : '-50%'}} animate={{x:row.reverse ? '-50%' : '0%'}} transition={{duration:55,delay:row.id === 'bottom' ? -4.7 : 0,repeat:Infinity,ease:'linear'}}>
-          {['a','b','c','d','e','f','g','h'].map(copy => <span key={copy} className="shrink-0 pr-[0.4em]">{title}</span>)}
+          {['a','b','c','d','e','f','g','h'].map(repetition => <span key={repetition} className="shrink-0 pr-[0.4em]">{title}</span>)}
         </motion.span>)}
       </h1>
       {image?.asset && <motion.div ref={photoRef} style={{scale:reduced ? 1 : scale}} className={`relative z-10 ${reduced ? 'w-[85%] aspect-video' : 'w-full h-full'}`}>
