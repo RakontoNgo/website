@@ -7,7 +7,6 @@ interface IProps {
   textEn: string;
   textFr: string;
   className?: string;
-  query?: string;
 }
 
 function LinkButton2({ link, textEn, textFr, className }: IProps) {
