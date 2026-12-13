@@ -92,6 +92,7 @@ export default async function RootLayout({
 
   const socialMedia = await clientFetch(getAllSocialMedia);
   const contactInfos = await clientFetch(getContactInfos);
+  const footerSettings = await client.withConfig({ useCdn: false }).fetch('*[_id == "footerSettings"][0]');
 
   return (
     <html className="bg-background" lang="en">
@@ -106,7 +107,7 @@ export default async function RootLayout({
           /></div>
           {children}
           <div className="rakonto-site-chrome contents"><TypographyPreview />
-          <Footer contactInfos={contactInfos[0]} socialMedia={socialMedia} /></div>
+          <Footer contactInfos={contactInfos[0]} socialMedia={socialMedia} settings={footerSettings || undefined} /></div>
         </ReduxProvider>
         <Analytics />
       </body>
