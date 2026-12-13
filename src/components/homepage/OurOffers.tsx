@@ -37,6 +37,7 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
   useEffect(() => {
     if (!immersive) return undefined;
     let frame = 0;
+    const cleanupRail = rail.current;
     let lastProgress = -1;
     let lastWidth = -1;
     let lastScrollWidth = -1;
@@ -46,8 +47,8 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       if (!element || !wrapper) return;
       const distance = wrapper.offsetHeight - window.innerHeight;
       const progress = Math.max(0, Math.min(1, -wrapper.getBoundingClientRect().top / Math.max(1, distance)));
-      const width = element.clientWidth;
-      const scrollWidth = element.scrollWidth;
+      const { clientWidth: width } = element;
+      const { scrollWidth } = element;
       if (progress === lastProgress && width === lastWidth && scrollWidth === lastScrollWidth) return;
       lastProgress = progress;
       lastWidth = width;
@@ -77,7 +78,7 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
-      rail.current?.querySelectorAll<HTMLElement>('[data-floating-card] > a').forEach(surface => {
+      cleanupRail?.querySelectorAll<HTMLElement>('[data-floating-card] > a').forEach(surface => {
         surface.style.transform = '';
         surface.style.opacity = '';
       });
