@@ -449,6 +449,7 @@ export interface IRakontoNumbers {
 }
 
 export interface ICommunityPage {
+  participation?: { titleFr?: string; titleEn?: string; introFr?: string; introEn?: string; entries?: { titleFr?: string; titleEn?: string; textFr?: string; textEn?: string; actionFr?: string; actionEn?: string; link?: string }[] };
   headlineFr?: string;
   headlineEn?: string;
   introFr?: string;
