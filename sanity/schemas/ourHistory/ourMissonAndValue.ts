@@ -7,15 +7,17 @@ export default defineType({
   fields: [
     defineField({
       name: 'titleEn',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       title: 'Section Title EN',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
       name: 'titleFr',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       title: 'Section Title FR',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
       name: 'textFr',
@@ -39,6 +41,7 @@ export default defineType({
     }),
     defineField({
       name: 'image',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       title: 'Image',
       type: 'image',
       options: {
