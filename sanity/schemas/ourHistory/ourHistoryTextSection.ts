@@ -5,6 +5,10 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
+    defineField({ name: 'homeHeadingEn', title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
+    defineField({ name: 'homeHighlightEn', title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
+    defineField({ name: 'homeHeadingFr', title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
+    defineField({ name: 'homeHighlightFr', title: 'Our home — highlighted words FR', type: 'string', description: 'Copy the exact words to highlight from the heading.' }),
     defineField({ name: 'communityPhoto', title: 'Join the community — team photograph', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }] }),
     defineField({
       name: 'homePhotos',
