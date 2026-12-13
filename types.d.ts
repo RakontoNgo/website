@@ -409,6 +409,10 @@ export interface ITeam extends SanityDocument {
 }
 
 export interface IOurHistoryTextSection {
+  homePlaceTitleEn?: string;
+  homePlaceTitleFr?: string;
+  homePlaceTextEn?: string;
+  homePlaceTextFr?: string;
   homeHeadingEn?: string;
   homeHeadingFr?: string;
   homeHighlightEn?: string;
