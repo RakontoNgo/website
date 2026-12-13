@@ -46,7 +46,7 @@ function ImpactNumber({ value, fr = false, percent = false }: { value: number; f
     return () => controls.stop();
   }, [visible, reduced, value]);
   const formatted = (reduced || !visible ? value : number).toFixed(percent ? 1 : 0);
-  return <motion.span onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>{fr ? formatted.replace('.', ',') : formatted}{percent && (copy('hero2', fr, "%", " %"))}</motion.span>;
+  return <motion.span onViewportEnter={() => setVisible(true)} viewport={{ once: true }}>{fr ? formatted.replace('.', ',') : formatted}{percent && ((fr ? ' %' : '%'))}</motion.span>;
 }
 
 function Photo({ image, className }: { image?: SanityImage; className: string }) {
