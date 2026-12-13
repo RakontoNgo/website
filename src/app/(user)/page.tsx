@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import OurProjects from '@/components/homepage/OurProjects';
 import { cache } from 'react';
 import { getAllArticles, getPages, getSubjects, getProjects } from '@/lib/queries';
-import ImagesGallery from '@/components/homepage/gallery/ImagesGallery';
+import ImpactSection from '@/components/ourHistory/ImpactSection';
 import SupportUs from '@/components/homepage/SupportUs';
 import WorkWithUs from '@/components/homepage/WorkWithUs';
 
@@ -38,24 +38,24 @@ export default async function Home() {
   const articles = await clientFetch(getAllArticles);
   const subjects = await clientFetch(getSubjects);
   const projects = await clientFetch(getProjects);
+  const editorial = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
 
   return (
     <PageContainer>
       <Header data={homePageContent.pageBuilder[7]} gallery={homePageContent.pageBuilder[5].gallery} />
       <WorkWithUs cards={homePageContent.pageBuilder[7].engagementCards} />
       <Presentation data={homePageContent.pageBuilder[0]} />
-      {/* <OurGoals data={homePageContent.pageBuilder[1]} /> */}
+      <OurOffers data={homePageContent.pageBuilder[4]} />
       <OurProjects
         data={homePageContent.pageBuilder[2]}
         projectsSubjects={subjects}
         projects={projects}
       />
+      <ImpactSection editorial={editorial || undefined} />
       <LastestArticles
         data={homePageContent.pageBuilder[3]}
         articles={articles}
       />
-      <OurOffers data={homePageContent.pageBuilder[4]} />
-      <ImagesGallery data={homePageContent.pageBuilder[5]} />
       <SupportUs />
     </PageContainer>
   );
