@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
 interface IProps {
   onClick: () => void;
@@ -6,8 +7,9 @@ interface IProps {
 }
 
 function CloseButton({ onClick, background = 'bg-primary' }: IProps) {
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
-    <button onClick={onClick} type="button">
+    <button onClick={onClick} type="button" aria-label={selectedLanguage === 'Fr' ? 'Fermer' : 'Close'}>
       <div
         className={`${background} border group   border-background transform hover:border-none hover:bg-background rounded-full h-10 w-10 flex items-center justify-center duration-300`}
       >
