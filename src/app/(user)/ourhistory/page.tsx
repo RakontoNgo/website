@@ -4,6 +4,7 @@ import AboutContent from '@/components/ourHistory/AboutContent';
 import { getAllTeamMembers, getPages } from '@/lib/queries';
 import getPageContent from '@/utils/getPageContent';
 import { Metadata } from 'next';
+import type { IOurHistoryTextSection } from '../../../../types';
 import client from '../../../../sanity/lib/client';
 
 const clientFetch = cache(client.fetch.bind(client));
@@ -32,7 +33,7 @@ async function page() {
   const pageContent = getPageContent(pages, '/ourHistory').pageBuilder;
 
   const e = editorial || {};
-  const textSectionArray = pageContent.slice(2, 6).map((section: import('../../../../types').IOurHistoryTextSection, index: number) => index === 0 ? {...section, TextEn: e.introBodyEn ?? section.TextEn, textFr: e.introBodyFr ?? section.textFr} : {...section, ...e['pillar' + (index - 1)]});
+  const textSectionArray = pageContent.slice(2, 6).map((section: IOurHistoryTextSection, index: number) => index === 0 ? {...section, TextEn: e.introBodyEn ?? section.TextEn, textFr: e.introBodyFr ?? section.textFr} : {...section, ...e['pillar' + (index - 1)]});
   const banner = {...pageContent[0], introImage: e.heroPhoto ?? pageContent[0].introImage};
   const roots = {...pageContent[6], image: e.homeMainPhoto ?? pageContent[6].image, homePhotos: e.homeGallery ?? pageContent[6].homePhotos, communityPhoto: e.communityPhoto ?? pageContent[6].communityPhoto};
   for (const key of ['homeHeadingEn','homeHeadingFr','homeHighlightEn','homeHighlightFr','homePlaceTitleEn','homePlaceTitleFr','homePlaceTextEn','homePlaceTextFr']) {
