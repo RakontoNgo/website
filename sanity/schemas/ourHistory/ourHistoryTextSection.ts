@@ -1,76 +1,62 @@
 import { defineField, defineType } from 'sanity';
 
+import type { ConditionalPropertyCallback } from 'sanity';
+
+const hideExcept = (positions: number[]): ConditionalPropertyCallback => ({ document, parent }) => {
+  if (document?.link !== '/ourHistory') return false;
+  const sections = document.pageBuilder;
+  if (!Array.isArray(sections)) return false;
+  const index = sections.findIndex(section => section?._key === parent?._key);
+  return index >= 0 && !positions.includes(index);
+};
+
 export default defineType({
   name: 'ourHistoryTextSection',
   type: 'object',
   title: 'Our History Text Section',
   fields: [
-    defineField({ name: 'homePlaceTitleEn', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — place name EN', type: 'string' }),
-    defineField({ name: 'homePlaceTitleFr', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — place name FR', type: 'string' }),
-    defineField({ name: 'homePlaceTextEn', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — description EN', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
-    defineField({ name: 'homePlaceTextFr', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — description FR', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
-    defineField({ name: 'homeHeadingEn', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
-    defineField({ name: 'homeHighlightEn', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
-    defineField({ name: 'homeHeadingFr', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
-    defineField({ name: 'homeHighlightFr', hidden: ({ document, parent }) => {
-      const sections = document?.pageBuilder;
-      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
-    }, title: 'Our home — highlighted words FR', type: 'string', description: 'Copy the exact words to highlight from the heading.' }),
-    defineField({ name: 'communityPhoto', title: 'Join the community — team photograph', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }] }),
+    defineField({ name: 'homePlaceTitleEn', hidden: hideExcept([6]), title: 'Our home — place name EN', type: 'string' }),
+    defineField({ name: 'homePlaceTitleFr', hidden: hideExcept([6]), title: 'Our home — place name FR', type: 'string' }),
+    defineField({ name: 'homePlaceTextEn', hidden: hideExcept([6]), title: 'Our home — description EN', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
+    defineField({ name: 'homePlaceTextFr', hidden: hideExcept([6]), title: 'Our home — description FR', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
+    defineField({ name: 'homeHeadingEn', hidden: hideExcept([6]), title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
+    defineField({ name: 'homeHighlightEn', hidden: hideExcept([6]), title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
+    defineField({ name: 'homeHeadingFr', hidden: hideExcept([6]), title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
+    defineField({ name: 'homeHighlightFr', hidden: hideExcept([6]), title: 'Our home — highlighted words FR', type: 'string', description: 'Copy the exact words to highlight from the heading.' }),
+    defineField({ name: 'communityPhoto', hidden: hideExcept([6]), title: 'Join the community — team photograph', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }] }),
     defineField({
-      name: 'homePhotos',
+      name: 'homePhotos', hidden: hideExcept([6]),
       title: 'Our home — additional photographs (up to 5)',
       type: 'array',
       of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Alternative text' }] }],
       validation: Rule => Rule.max(5),
     }),
-    defineField({ name: 'keywordsEn', title: 'Keywords EN (separate with ·)', type: 'string' }),
-    defineField({ name: 'keywordsFr', title: 'Keywords FR (separate with ·)', type: 'string' }),
+    defineField({ name: 'keywordsEn', hidden: hideExcept([3, 4, 5]), title: 'Keywords EN (separate with ·)', type: 'string' }),
+    defineField({ name: 'keywordsFr', hidden: hideExcept([3, 4, 5]), title: 'Keywords FR (separate with ·)', type: 'string' }),
     defineField({
-      name: 'titleEn',
+      name: 'titleEn', hidden: hideExcept([3, 4, 5]),
       title: 'Section Title EN',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
-      name: 'titleFr',
+      name: 'titleFr', hidden: hideExcept([3, 4, 5]),
       title: 'Section Title FR',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
-      name: 'textFr',
+      name: 'textFr', hidden: hideExcept([2, 3, 4, 5]),
       title: 'Text FR',
       type: 'blockContent',
     }),
     defineField({
-      name: 'TextEn',
+      name: 'TextEn', hidden: hideExcept([2, 3, 4, 5]),
       title: 'Content EN',
       type: 'blockContent',
     }),
     defineField({
-      name: 'image',
+      name: 'image', hidden: hideExcept([3, 4, 5, 6]),
       title: 'Image',
       type: 'image',
       options: {
@@ -85,7 +71,7 @@ export default defineType({
       ],
     }),
     defineField({
-      name: 'callToAction',
+      name: 'callToAction', hidden: hideExcept([]),
       title: 'Call to action',
       type: 'object',
       fields: [
