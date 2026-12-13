@@ -33,7 +33,14 @@ export default defineConfig({
             ].map(([id, title, link]) => S.listItem().id(id).title(title).child(
               S.documentList().title(title).schemaType('pages').filter('_type == "pages" && link == $link').params({ link })
             )),
-            S.listItem().id('story-editorial').title('Our story').child(S.document().schemaType('storyEditorial').documentId('storyEditorial')),
+            S.listItem().id('story-editorial').title('Our story').child(
+              S.list().title('Our story').items([
+                S.listItem().id('story-main').title('Editorial content & impact').child(S.document().schemaType('storyEditorial').documentId('storyEditorial')),
+                S.listItem().id('story-original').title('Original content & timeline archive').child(
+                  S.documentList().title('Original content & timeline archive').schemaType('pages').filter('_type == "pages" && link == $link').params({ link: '/ourHistory' })
+                ),
+              ])
+            ),
             S.documentTypeListItem('communityPage').title('Community'),
             S.documentTypeListItem('serviceOffer').title('Collaborate — services & page content'),
             S.documentTypeListItem('pages').title('All pages & SEO (advanced)'),
