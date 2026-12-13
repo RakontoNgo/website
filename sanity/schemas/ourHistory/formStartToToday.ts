@@ -7,18 +7,21 @@ export default defineType({
   fields: [
     defineField({
       name: 'titleEn',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       title: 'Section Title EN',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
       name: 'titleFr',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       title: 'Section Title FR',
       type: 'string',
-      validation: (Rule) => Rule.required(),
+      
     }),
     defineField({
       name: 'logos',
+      hidden: ({ document }) => document?.link === '/ourHistory',
       type: 'array',
       title: 'Logo History',
       of: [
@@ -42,7 +45,7 @@ export default defineType({
               ],
             },
           ],
-          validation: (Rule) => Rule.required(),
+          
         },
       ],
     }),
