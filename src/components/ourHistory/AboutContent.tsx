@@ -261,7 +261,17 @@ export default function AboutContent({ banner, sections, roots, mission, history
       <section id="home" className={`scroll-mt-28 ${inner} pb-12 md:pb-20`}>
         <div className="border-t border-secondary pt-10">
           <p className={`${label} text-primary`}>06 / {fr ? 'Notre maison' : 'Our home'} — Laroin, France</p>
-          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{fr ? 'Un lieu où ' : 'A place to '}<span className="bg-[#febe10] px-1">{fr ? 'prendre racine.' : 'call home.'}</span></motion.h2>
+          <motion.h2 initial={reduced ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0, ease: 'easeOut' }} className={`${heading} text-primary mb-8`}>{(() => {
+            const custom = fr ? roots.homeHeadingFr : roots.homeHeadingEn;
+            const selected = fr ? roots.homeHighlightFr : roots.homeHighlightEn;
+            const fallback = fr ? 'Un lieu où prendre racine.' : 'A place to call home.';
+            const title = custom || fallback;
+            const defaultHighlight = fr ? 'prendre racine.' : 'call home.';
+            const highlight = selected ?? (custom ? '' : defaultHighlight);
+            const index = highlight ? title.indexOf(highlight) : -1;
+            if (index < 0) return title;
+            return <>{title.slice(0,index)}<span className="bg-[#febe10] px-1">{highlight}</span>{title.slice(index+highlight.length)}</>;
+          })()}</motion.h2>
           <div className="relative md:flow-root">
             <HomePhoto image={roots.image} className={`relative [--home-ratio:16/9] ${roots.homePhotos?.[0]?.asset ? 'md:w-[78%]' : 'w-full'}`} caption="01 — La Ferme Guilhembaqué · Laroin, France" />
             {roots.homePhotos?.[0]?.asset && <HomePhoto image={roots.homePhotos[0]} className="relative z-10 w-4/5 ml-auto -mt-6 md:absolute md:right-0 md:bottom-0 md:w-[27%] md:mt-0 md:translate-y-[12%] bg-background p-2 md:p-3 [--home-ratio:3/4]" caption={fr ? '02 — Les matières' : '02 — Materials'} />}
