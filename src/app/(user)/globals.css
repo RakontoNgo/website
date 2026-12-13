@@ -509,3 +509,10 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 .rakonto-gallery-nav .absolute > .bg-background a:hover, .rakonto-gallery-nav .absolute > .bg-background a:focus-visible { background: #333333; }
 
 
+
+/* Keyboard focus: visible on both light and dark editorial surfaces. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #febe10;
+}
