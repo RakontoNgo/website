@@ -10,11 +10,11 @@ interface IProps {
   query?: string;
 }
 
-function LinkButton2({ link, textEn, textFr, className, query }: IProps) {
+function LinkButton2({ link, textEn, textFr, className }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   return (
     <Link
-      className={`flex  text-left items-center justify-start text-background bg-transparent hover:bg-white hover:text-primary  border border-white px-4 py-3 hover:bg-transparent  transform duration-500  font-bold ${className}`}
+      className={`inline-flex min-h-[48px] gap-3 text-left items-center justify-start leading-tight text-background bg-transparent hover:text-background  border border-white px-6 py-3 hover:bg-transparent  transform duration-500  font-bold ${className}`}
       href={{ pathname: link }}
     >
       <p>{`> ${selectedLanguage === 'Fr' ? textFr : textEn}`}</p>
