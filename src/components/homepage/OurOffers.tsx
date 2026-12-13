@@ -48,18 +48,18 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
       element.querySelectorAll<HTMLElement>('[data-floating-card]').forEach(card => {
         const bounds = card.getBoundingClientRect();
         const offset = (bounds.left + bounds.width / 2 - center) / (bounds.width + 32);
-        const angle = offset * 0.85;
-        const radius = (bounds.width + 32) / 0.85;
-        const arcAngle = Math.max(-1.45, Math.min(1.45, angle));
-        const depth = radius * (1 - Math.cos(arcAngle));
-        const float = Math.sin(arcAngle * 1.7) * 22;
-        const tilt = Math.sin(arcAngle) * -9;
-        const shift = radius * Math.sin(arcAngle) - offset * (bounds.width + 32);
+        const travel = Math.max(-1.5, Math.min(1.5, offset));
+        const distanceFromCenter = Math.abs(offset);
+        const depth = travel >= 0 ? -620 * travel : -240 * travel;
+        const horizontal = bounds.width * 0.66 * travel;
+        const shift = horizontal - offset * (bounds.width + 32);
+        const float = -Math.sin(travel * 1.2) * 38;
+        const tilt = travel * 12;
         const surface = card.firstElementChild as HTMLElement | null;
         if (surface) {
-          surface.style.transform = `perspective(1200px) translate3d(${shift}px, ${-depth * 0.12 + float}px, ${-depth * 1.85}px) rotateZ(${tilt}deg) rotateX(${Math.abs(Math.sin(arcAngle)) * 8}deg)`;
-          surface.style.opacity = String(Math.max(0, 1 - Math.max(0, Math.abs(offset) - 1.1) * 1.5));
-          card.style.zIndex = String(Math.max(0, 100 - Math.round(Math.abs(offset) * 20)));
+          surface.style.transform = `perspective(1400px) translate3d(${shift}px, ${float}px, ${depth}px) rotateY(${travel * 19}deg) rotateX(${travel * -10}deg) rotateZ(${tilt}deg)`;
+          surface.style.opacity = String(Math.max(0, 1 - Math.max(0, distanceFromCenter - 0.85) * 1.8));
+          card.style.zIndex = String(Math.max(0, 100 - Math.round(travel * 30)));
         }
       });
       setActive(Math.round(progress * (offers.length - 1)));
