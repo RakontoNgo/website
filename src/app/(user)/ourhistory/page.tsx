@@ -16,10 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const pagecContent = getPageContent(pages, '/ourHistory');
 
+  const settings = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
   return {
-    title: pagecContent.title,
-    description: pagecContent.description,
-    keywords: pagecContent.keywords,
+    title: settings?.seoTitle ?? pagecContent.title,
+    description: settings?.seoDescription ?? pagecContent.description,
+    keywords: settings?.seoKeywords ?? pagecContent.keywords,
   };
 }
 
@@ -30,11 +31,19 @@ async function page() {
   const editorial = await client.withConfig({ useCdn: false }).fetch('*[_id == "storyEditorial"][0]');
   const pageContent = getPageContent(pages, '/ourHistory').pageBuilder;
 
-  const textSectionArray = pageContent.slice(2, 6);
+  const e = editorial || {};
+  const textSectionArray = pageContent.slice(2, 6).map((section: import('../../../../types').IOurHistoryTextSection, index: number) => index === 0 ? {...section, TextEn: e.introBodyEn ?? section.TextEn, textFr: e.introBodyFr ?? section.textFr} : {...section, ...e['pillar' + (index - 1)]});
+  const banner = {...pageContent[0], introImage: e.heroPhoto ?? pageContent[0].introImage};
+  const roots = {...pageContent[6], image: e.homeMainPhoto ?? pageContent[6].image, homePhotos: e.homeGallery ?? pageContent[6].homePhotos, communityPhoto: e.communityPhoto ?? pageContent[6].communityPhoto};
+  for (const key of ['homeHeadingEn','homeHeadingFr','homeHighlightEn','homeHighlightFr','homePlaceTitleEn','homePlaceTitleFr','homePlaceTextEn','homePlaceTextFr']) {
+    if (e[key] !== undefined) roots[key] = e[key];
+  }
+  const mission = {...pageContent[7], TextEn: e.visionBodyEn ?? pageContent[7].TextEn, textFr: e.visionBodyFr ?? pageContent[7].textFr, TextEn2: e.visionSecondEn ?? pageContent[7].TextEn2, textFr2: e.visionSecondFr ?? pageContent[7].textFr2};
+  const history = {...pageContent[8], Dates: e.milestones ?? pageContent[8].Dates};
 
   return (
     <PageContainer>
-      <AboutContent editorial={editorial || undefined} banner={pageContent[0]} sections={textSectionArray} roots={pageContent[6]} mission={pageContent[7]} history={pageContent[8]} team={team} />
+      <AboutContent editorial={editorial || undefined} banner={banner} sections={textSectionArray} roots={roots} mission={mission} history={history} team={team} />
     </PageContainer>
   );
 }
