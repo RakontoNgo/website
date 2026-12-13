@@ -5,14 +5,38 @@ export default defineType({
   type: 'object',
   title: 'Our History Text Section',
   fields: [
-    defineField({ name: 'homePlaceTitleEn', title: 'Our home — place name EN', type: 'string' }),
-    defineField({ name: 'homePlaceTitleFr', title: 'Our home — place name FR', type: 'string' }),
-    defineField({ name: 'homePlaceTextEn', title: 'Our home — description EN', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
-    defineField({ name: 'homePlaceTextFr', title: 'Our home — description FR', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
-    defineField({ name: 'homeHeadingEn', title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
-    defineField({ name: 'homeHighlightEn', title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
-    defineField({ name: 'homeHeadingFr', title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
-    defineField({ name: 'homeHighlightFr', title: 'Our home — highlighted words FR', type: 'string', description: 'Copy the exact words to highlight from the heading.' }),
+    defineField({ name: 'homePlaceTitleEn', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — place name EN', type: 'string' }),
+    defineField({ name: 'homePlaceTitleFr', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — place name FR', type: 'string' }),
+    defineField({ name: 'homePlaceTextEn', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — description EN', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
+    defineField({ name: 'homePlaceTextFr', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — description FR', type: 'text', rows: 6, description: 'Separate paragraphs with a blank line.' }),
+    defineField({ name: 'homeHeadingEn', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — heading EN', type: 'string', description: 'Optional. Full heading; defaults to A place to call home.' }),
+    defineField({ name: 'homeHighlightEn', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — highlighted words EN', type: 'string', description: 'Copy the exact words to highlight from the heading. Leave empty to remove highlighting when using a custom heading.' }),
+    defineField({ name: 'homeHeadingFr', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — heading FR', type: 'string', description: 'Optional. Full heading; defaults to Un lieu où prendre racine.' }),
+    defineField({ name: 'homeHighlightFr', hidden: ({ document, parent }) => {
+      const sections = document?.pageBuilder;
+      return !Array.isArray(sections) || !parent?._key || sections[6]?._key !== parent._key || document?.link !== '/ourHistory';
+    }, title: 'Our home — highlighted words FR', type: 'string', description: 'Copy the exact words to highlight from the heading.' }),
     defineField({ name: 'communityPhoto', title: 'Join the community — team photograph', type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }] }),
     defineField({
       name: 'homePhotos',
