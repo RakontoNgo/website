@@ -71,7 +71,7 @@ function Presentation({ data }: IProps) {
             <div className="relative z-10 order-2 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
-                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-2xl md:text-3xl leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
+                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => selectActivity(index)} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-2xl md:text-3xl leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
                   <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
