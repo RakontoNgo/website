@@ -9,7 +9,6 @@ interface IProps {
   offersLength: number;
   futurOffersLength: number;
   pastOffersLength: number;
-  artisticGrantLenght: number;
 }
 
 function OffersFilter({
@@ -18,7 +17,6 @@ function OffersFilter({
   futurOffersLength,
   pastOffersLength,
   offersLength,
-  artisticGrantLenght,
 }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const buttonsArray = [
@@ -37,23 +35,20 @@ function OffersFilter({
       buttonNameEn: `All (${offersLength})`,
       buttonValue: 'All',
     },
-    {
-      buttonNameFr: `Résidences artistiques (${artisticGrantLenght})`,
-      buttonNameEn: `Artistic calls (${artisticGrantLenght})`,
-      buttonValue: 'Artistic Offers',
-    },
   ];
   return (
-    <div className="flex flex-wrap gap-2 mb-8 text-primary">
+    <div className="flex flex-wrap gap-2 mb-4 text-primary items-center">
+      <span className="w-full text-sm font-bold mb-1">{selectedLanguage === 'Fr' ? 'Quand ?' : 'When?'}</span>
       {buttonsArray.map((item) => (
         <button
           key={item.buttonValue}
-          className={`rounded-full border border-primary px-4 py-2 font-josefin text-sm transition-colors ${
+          className={`border border-primary px-4 py-2 font-josefin text-sm transition-colors ${
             offersFilter === item.buttonValue
               ? 'bg-primary text-background'
               : 'bg-background text-primary hover:bg-primary/10'
           }`}
           onClick={() => setOffersFilter(item.buttonValue)}
+          aria-pressed={offersFilter === item.buttonValue}
           type="button"
         >
           {selectedLanguage === 'Fr' ? item.buttonNameFr : item.buttonNameEn}
