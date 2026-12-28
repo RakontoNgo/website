@@ -13,7 +13,7 @@ import GalleryImage from '../global/images/GalleryImage';
 import Partners from '../global/Partners';
 import SectionContainer from '../global/SectionContainer';
 
-const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, marks: { ...RichTextComponents.marks, link: ({ children, value }) => value?.href ? <a href={value.href} target="_blank" rel="noopener noreferrer" className="inline underline text-background">{children}</a> : children }, block: { ...RichTextComponents.block, normal: ({ children }) => <p className="font-josefin text-xl md:text-[22px] leading-[1.85] mb-6">{children}</p>, h2: ({ children }) => <h2 className="font-francoisOne text-3xl mt-12 mb-5">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-2xl mt-8 mb-4">{children}</h3>, blockquote: ({ children }) => <blockquote className="border-l-4 border-background pl-6 my-8 font-josefin italic text-2xl text-background">{children}</blockquote> } };
+const journalComponents: React.ComponentProps<typeof PortableText>['components'] = { ...RichTextComponents, marks: { ...RichTextComponents.marks, link: ({ children, value }) => value?.href ? <a href={value.href} target="_blank" rel="noopener noreferrer" className="inline underline text-background">{children}</a> : children }, block: { ...RichTextComponents.block, normal: ({ children }) => <p className="font-josefin text-base leading-[1.75] mb-5 whitespace-pre-line">{children}</p>, h1: ({ children }) => <h2 className="font-francoisOne text-2xl md:text-3xl bg-apple-light text-forest-dark px-4 py-3 mt-12 mb-5 leading-tight">{children}</h2>, h2: ({ children }) => <h2 className="font-francoisOne text-2xl md:text-3xl bg-apple-light text-forest-dark px-4 py-3 mt-12 mb-5 leading-tight">{children}</h2>, h3: ({ children }) => <h3 className="font-francoisOne text-xl mt-8 mb-4 border-b border-apple-light pb-2">{children}</h3>, h4: ({ children }) => <h4 className="font-josefin text-lg font-bold mt-6 mb-3">{children}</h4>, blockquote: ({ children }) => <blockquote className="border-l-4 border-apple-light pl-5 my-8 font-josefin italic text-lg leading-relaxed text-background">{children}</blockquote> } };
 
 function JournalArticle({ article, allArticles }: { article: Article; allArticles: Article[] }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
@@ -32,7 +32,7 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
         </div>
         <header className="rakonto-editorial-enter max-w-4xl mx-auto text-center py-12 md:py-20">
           <h1 className="font-francoisOne text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight">{fr ? article.title : article.titleEn}</h1>
-          <p className="mt-6 text-xl md:text-2xl leading-relaxed">{fr ? article.descriptionFR : article.descriptionEN}</p>
+          <p className="mt-6 text-lg leading-relaxed max-w-2xl mx-auto">{fr ? article.descriptionFR : article.descriptionEN}</p>
           <div className="mt-8 flex flex-wrap justify-center items-center gap-3 text-sm text-background">
             {article.author?.name && <span className="font-bold">{fr ? 'Par' : 'By'} {article.author.name}</span>}
             <DateFormat date={article.publishedAt} />
@@ -41,7 +41,7 @@ function JournalArticle({ article, allArticles }: { article: Article; allArticle
         <div className="rakonto-editorial-enter-later relative aspect-[16/9] max-h-[65vh] max-w-5xl mx-auto overflow-hidden">
           <Image src={urlForImage((article.banner || article.mainImage).asset).width(1800).url()} alt={article.mainImage.alt || article.title} fill sizes="(max-width: 768px) 100vw, 1024px" className="object-cover" priority />
         </div>
-        <div className="max-w-[720px] mx-auto py-10 md:py-16">
+        <div className="max-w-[680px] mx-auto py-10 md:py-16 text-base leading-[1.75]">
           {body && <PortableText value={body} components={journalComponents} />}
           {article.url && <a href={article.url} target="_blank" rel="noreferrer" className="text-background underline">{fr ? 'Voir la vidéo' : 'Watch the video'} ↗</a>}
         </div>
