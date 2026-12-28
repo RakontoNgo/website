@@ -90,17 +90,17 @@ function HoverFadeEffect({
           className={`flex items-center text-center justify-center absolute z-10 ${compact ? 'p-4' : 'h-[50%] w-[50%] p-10'}`}
         >
           <motion.div
-            initial={isMouseEnter.shouldAnimate}
+            initial={quickReveal ? { opacity: 0 } : isMouseEnter.shouldAnimate}
             animate={
               isMouseEnter && itemId === isMouseEnter.id
                 ? {
-                    opacity: quickReveal ? [0, 0, 1] : [0, 0, 0, 0, 0, 0, 1],
+                    opacity: quickReveal ? 1 : [0, 0, 0, 0, 0, 0, 1],
                   }
                 : {
-                    opacity: [1, 0, 0, 0, 0, 0, 0, 0, 0],
+                    opacity: quickReveal ? 0 : [1, 0, 0, 0, 0, 0, 0, 0, 0],
                   }
             }
-            transition={{ duration: quickReveal ? 0.65 : 1.5 }}
+            transition={quickReveal ? { duration: isMouseEnter.value ? 0.18 : 0, delay: isMouseEnter.value ? 0.65 : 0 } : { duration: 1.5 }}
             className={quickReveal ? 'w-full max-w-[78%] px-3' : undefined}
           >
             {children}
