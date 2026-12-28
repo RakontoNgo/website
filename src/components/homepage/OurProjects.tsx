@@ -40,7 +40,7 @@ function OurProjects({ data, projectsSubjects, projects }: IProps) {
     <SectionContainer className="py-12 md:py-20">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <H1 contentEn={data.titleEn} contentFr={data.titleFr} />
-        <LinkButton textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
+        <LinkButton className="rakonto-home-section-cta" textEn={data.callToAction.nameEn} textFr={data.callToAction.nameFr} link={data.callToAction.link} />
       </div>
       <BasicText className="mt-5 max-w-3xl" contentEn={data.textEn} contentFr={data.textFr} />
       <div className="mt-8 grid items-start gap-8 md:grid-cols-12 md:gap-8">
