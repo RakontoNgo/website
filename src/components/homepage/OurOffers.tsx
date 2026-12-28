@@ -98,13 +98,13 @@ export default function OurOffers({ offers }: { offers: IOffer[] }) {
   return (
     <section id="current-opportunities" className="bg-background text-primary">
       <div ref={stage} style={immersive ? { height: `${100 + (offers.length - 1) * 65}vh` } : undefined}>
-      <div className={`max-w-content mx-auto px-5 md:px-10 xl:px-12 py-12 md:py-16 ${immersive ? "sticky top-0 h-screen flex flex-col justify-center" : ""}`}>
+      <div className={`max-w-content mx-auto px-5 md:px-10 xl:px-12 py-12 md:py-20 ${immersive ? "sticky top-0 h-screen flex flex-col justify-center" : ""}`}>
         <div className="flex flex-wrap items-end justify-between gap-6 mb-7 md:mb-9">
           <div>
-            <p className="font-josefin uppercase tracking-[0.2em] text-xs mb-4">{fr ? 'À vous de jouer' : 'Get involved'}</p>
-            <h2 className="font-francoisOne text-4xl md:text-6xl leading-[0.95] tracking-tight">{fr ? 'Opportunités du moment' : 'Current opportunities'}</h2>
+            <p className="font-josefin uppercase tracking-[0.2em] text-sm mb-4">{fr ? 'À vous de jouer' : 'Get involved'}</p>
+            <h2 className="font-francoisOne text-4xl md:text-5xl xl:text-6xl leading-[1.08] uppercase">{fr ? 'Opportunités du moment' : 'Current opportunities'}</h2>
           </div>
-          <Link href="/offers" className="border-b border-current pb-2 font-bold hover:text-primary/70 transition-colors">{fr ? 'Toutes les opportunités' : 'All opportunities'} ↗</Link>
+          <Link href="/offers" className="rakonto-button rakonto-button-primary rakonto-home-section-cta">{fr ? 'Toutes les opportunités' : 'All opportunities'} ↗</Link>
         </div>
         {offers.length === 0 ? (
           <div className="border-t border-primary/20 py-8 md:py-12">
