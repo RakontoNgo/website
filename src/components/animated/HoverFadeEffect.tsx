@@ -16,6 +16,7 @@ interface IProps {
   containImage?: boolean;
   flushCorners?: boolean;
   spacedStart?: boolean;
+  quickReveal?: boolean;
 }
 
 function HoverFadeEffect({
@@ -29,6 +30,7 @@ function HoverFadeEffect({
   containImage = false,
   flushCorners = false,
   spacedStart = false,
+  quickReveal = false,
 }: IProps) {
   const [isMouseEnter, setIsMouseEnter] = useState<{
     id: string | null;
@@ -63,7 +65,7 @@ function HoverFadeEffect({
                   opacity: [0.8, 0.8, 0.8, 0],
                 }
           }
-          transition={{ duration: 1 }}
+          transition={{ duration: quickReveal ? 0.55 : 1 }}
           className="bg-background opacity-50 h-full w-full  "
         />
 
@@ -84,7 +86,7 @@ function HoverFadeEffect({
                   opacity: [1, 1, 1, 0],
                 }
           }
-          transition={compact ? { duration: 1.05, ease: 'easeInOut' } : { duration: 1 }}
+          transition={compact ? { duration: quickReveal ? 0.6 : 1.05, ease: 'easeInOut' } : { duration: 1 }}
           className={`flex items-center text-center justify-center absolute z-10 ${compact ? 'p-4' : 'h-[50%] w-[50%] p-10'}`}
         >
           <motion.div
@@ -92,13 +94,14 @@ function HoverFadeEffect({
             animate={
               isMouseEnter && itemId === isMouseEnter.id
                 ? {
-                    opacity: [0, 0, 0, 0, 0, 0, 1],
+                    opacity: quickReveal ? [0, 0, 1] : [0, 0, 0, 0, 0, 0, 1],
                   }
                 : {
                     opacity: [1, 0, 0, 0, 0, 0, 0, 0, 0],
                   }
             }
-            transition={{ duration: 1.5 }}
+            transition={{ duration: quickReveal ? 0.65 : 1.5 }}
+            className={quickReveal ? 'w-full max-w-[78%] px-3' : undefined}
           >
             {children}
           </motion.div>
