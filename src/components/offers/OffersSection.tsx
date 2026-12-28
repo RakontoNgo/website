@@ -13,8 +13,6 @@ import OffersFilter from './OffersFilter';
 
 interface IProps {
   offers: IOffer[];
-  futurOffers: IOffer[];
-  pastOffers: IOffer[];
   artisticGrant: IOffer[];
 }
 
