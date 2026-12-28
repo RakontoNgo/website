@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { ICommunityPage } from '../../../types';
@@ -99,11 +100,7 @@ export default function CommunityContent({ membershipLink, content }: { membersh
         <Link href={content?.discordLink || "/contact"} className="rakonto-button border-background text-background hover:bg-background hover:text-primary">{fr ? content?.discordButtonFr || 'Demander le lien Discord' : content?.discordButtonEn || 'Request the Discord link'} ↗</Link>
       </motion.div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 420 320" className="mx-auto w-full max-w-[360px] lg:max-w-none" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <g stroke="#f5efdf" strokeWidth="2.5"><path d="M105 88 Q156 29 210 75 T318 86 M90 119 Q45 175 103 232 T208 263 M320 119 Q377 176 320 232 T208 263 M120 108 Q206 165 302 108 M108 218 Q209 155 314 218 M210 90 Q182 159 210 244" strokeDasharray="5 8"/><path d="M85 100 Q70 78 88 64 Q107 52 119 70 Q130 90 112 102 Q98 112 85 100 M63 133 Q69 107 99 109 Q128 108 139 135 M298 100 Q282 81 298 65 Q316 51 331 69 Q344 88 326 102 Q310 112 298 100 M278 135 Q285 108 312 109 Q341 107 351 133 M86 232 Q69 214 84 197 Q101 182 117 199 Q131 218 114 232 Q100 244 86 232 M62 266 Q72 240 99 241 Q127 240 138 267 M301 232 Q283 213 300 198 Q317 183 333 201 Q346 219 329 233 Q315 245 301 232 M279 267 Q286 241 314 242 Q341 240 352 265"/><path d="M193 66 Q180 47 196 34 Q212 21 227 38 Q239 55 222 68 Q207 78 193 66 M174 101 Q181 76 209 77 Q237 76 246 102 M193 273 Q180 254 196 241 Q212 228 227 245 Q239 262 222 275 Q207 285 193 273 M174 306 Q181 283 209 284 Q237 283 246 307"/></g>
-        <g stroke="#febe10" strokeWidth="3"><path d="M209 139 C187 112 153 143 175 169 L210 202 L245 168 C267 143 233 112 209 139Z"/><path d="M210 119 L210 108 M164 132 L154 122 M256 132 L266 122 M162 183 L151 191 M258 183 L269 191"/></g>
-        <g stroke="#91c98c" strokeWidth="2.5"><path d="M42 65 l5 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5Z M371 247 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4Z M364 46 l9 9 m0 -9 l-9 9 M45 281 l10 10 m0 -10 l-10 10"/></g>
-      </svg></div>
+      <motion.div aria-hidden="true" className="mx-auto w-full max-w-[340px] lg:max-w-[420px]" whileHover={reduced ? undefined : { rotate: 2, scale: 1.035 }} transition={{ duration: 0.45 }}><Image src="/community-illustration.svg" alt="" width={890} height={910} className="h-auto w-full" unoptimized priority /></motion.div></div>
       <section id="community-participation" className="mt-16 scroll-mt-28 border-t border-background/40 pt-10 md:mt-24 md:pt-14">
         <h2 className="max-w-4xl font-francoisOne text-4xl leading-tight md:text-6xl">{(fr ? participation?.titleFr : participation?.titleEn) || (fr ? 'La communauté, c’est vous.' : 'The community is yours to shape.')}</h2>
         <p className="mt-5 max-w-3xl text-lg whitespace-pre-line">{(fr ? participation?.introFr : participation?.introEn) || (fr ? 'Pas besoin d’attendre qu’un membre de l’équipe vous confie une mission. Commencez par ce qui vous anime, à votre rythme. Ces quatre portes d’entrée ne sont ni des étapes ni une hiérarchie.' : 'You don’t need to wait for someone on the team to give you a task. Start with what interests you, at your own pace. These four entry points are not steps or a hierarchy.')}</p>
