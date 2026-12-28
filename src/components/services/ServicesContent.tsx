@@ -288,7 +288,7 @@ export default function ServicesContent({
           </p>
           <Link
             href="/contact"
-            className="rakonto-button rakonto-button-primary"
+            className="rakonto-button border border-[#febe10] bg-[#febe10] text-forest-dark hover:bg-background hover:border-background hover:text-forest-dark"
           >
             {fr ? 'Collaborons ensemble' : 'Let’s work together'}
             <span aria-hidden="true">→</span>
