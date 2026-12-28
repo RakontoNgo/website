@@ -1,139 +1,47 @@
 'use client';
 
-import React from 'react';
 import Image from 'next/image';
-import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import Link from 'next/link';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 import { IOffer } from '../../../types';
 import urlForImage from '../../../sanity/lib/image';
-import H2 from '../global/text/H2';
-import BasicText from '../global/text/BasicText';
-import LinkButton from '../global/buttons/LinkButton';
-import H3 from '../global/text/H3';
 import DateFormat from '../global/DateFormat';
 import Body from '../articles/Body';
 import Files from '../projects/Files';
 
 function OneOffer({ offer, link }: { offer: IOffer; link: string }) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
-
+  const fr = selectedLanguage === 'Fr';
+  const available = typeof offer.PlacesAvailable === 'number' ? Math.max(0, offer.PlacesAvailable - (offer.placesOccupied || 0)) : undefined;
+  const past = Boolean(offer.endDate && offer.endDate.slice(0, 10) < new Date().toISOString().slice(0, 10));
+  const closed = past || available === 0;
   return (
-    <div className="my-5 flex flex-col font-josefin lg:flex-row-reverse pt-20">
-      <div className="lg:w-5/12  lg:h-[80vh] lg:sticky lg:top-16 right-0">
-        <H2
-          className="lg:hidden flex"
-          contentEn={offer.titleEn}
-          contentFr={offer.title}
-        />
-        <Image
-          src={urlForImage(offer.mainImage.asset).url()}
-          width={1200}
-          height={300}
-          alt={offer.mainImage.alt ? offer.mainImage.alt : 'unkown image'}
-        />
+    <article className="pt-20 pb-16 font-josefin">
+      <Link href="/offers" className="inline-block mb-6 text-sm text-primary hover:underline">← {fr ? 'Toutes les opportunités' : 'All opportunities'}</Link>
+      <h1 className="max-w-4xl font-francoisOne text-3xl md:text-4xl xl:text-5xl leading-tight text-primary mb-8">{fr ? offer.title : offer.titleEn}</h1>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
+        <aside className="lg:order-2 lg:sticky lg:top-24">
+          {offer.mainImage?.asset && <Image src={urlForImage(offer.mainImage.asset).width(1200).url()} width={1200} height={1144} sizes="(min-width: 1024px) 40vw, 100vw" alt={offer.mainImage.alt || (fr ? offer.title : offer.titleEn)} className="w-full h-auto object-contain mb-5" />}
+          <div className="bg-primary text-background p-5 md:p-7">
+            <h2 className="font-francoisOne text-2xl mb-5">{fr ? 'Infos pratiques' : 'Practical information'}</h2>
+            <dl className="space-y-3 text-sm md:text-base">
+              {offer.location && <div><dt className="font-bold text-tertiary">{fr ? 'Lieu' : 'Location'}</dt><dd>{offer.location}</dd></div>}
+              {offer.startDate && <div><dt className="font-bold text-tertiary">Dates</dt><dd><DateFormat date={offer.startDate} />{offer.endDate && <> – <DateFormat date={offer.endDate} /></>}</dd></div>}
+              {!past && available !== undefined && <div><dt className="font-bold text-tertiary">{fr ? 'Places disponibles' : 'Available places'}</dt><dd>{available}</dd></div>}
+            </dl>
+            {closed ? <p className="mt-6 border-t border-background/40 pt-4 font-bold">{fr ? 'Les inscriptions sont closes' : 'Registration closed'}</p> : <Link href={offer.googleFormLink || link} target={offer.googleFormLink ? '_blank' : undefined} rel={offer.googleFormLink ? 'noopener noreferrer' : undefined} className="mt-6 flex justify-center bg-tertiary text-primary px-5 py-3 font-bold hover:bg-background transition-colors">{fr ? 'Postuler' : 'Apply'} ↗</Link>}
+          </div>
+        </aside>
+        <div className="min-w-0 lg:order-1">
+          <p className="text-base leading-relaxed whitespace-pre-line mb-8">{fr ? offer.descriptionFR : offer.descriptionEN}</p>
+          <section className="border-t border-primary/25 pt-6 rakonto-offer-body">
+            <h2 className="font-francoisOne text-2xl text-primary">{fr ? 'À propos du projet' : 'About the project'}</h2>
+            <Body blockEn={offer.bodyEn} blockFr={offer.bodyFr} />
+          </section>
+          {Boolean(offer.files?.length) && <section className="mt-8 border-t border-primary/25 pt-6"><h2 className="font-francoisOne text-2xl text-primary mb-4">{fr ? 'Documents utiles' : 'Useful documents'}</h2><Files files={offer.files} /><p className="mt-3 text-sm">{fr ? 'Merci de lire ces documents attentivement.' : 'Please read these documents carefully.'}</p></section>}
+        </div>
       </div>
-      <div className="lg:w-7/12 lg:pr-10">
-        <H2
-          className="hidden lg:flex"
-          contentEn={offer.titleEn}
-          contentFr={offer.title}
-        />
-        <BasicText
-          className="mt-10"
-          contentEn={offer.descriptionEN}
-          contentFr={offer.descriptionFR}
-        />
-
-        <div className="mt-10">
-          <H3 contentEn="Date & Location" contentFr="Date et lieux" />
-          <div className="flex">
-            <span className="mr-2">
-              {selectedLanguage === 'Fr' ? 'Date de début' : 'Starting Date'} :
-            </span>
-            <DateFormat date={offer.startDate} />
-          </div>
-          <div className="flex">
-            <span className="mr-2">
-              {selectedLanguage === 'Fr' ? 'Date de Fin' : 'Ending Date'} :
-            </span>
-            <DateFormat date={offer.endDate} />
-          </div>
-          <div className="flex">
-            <span className="mr-2">
-              {selectedLanguage === 'Fr' ? 'Localisation' : 'Location'} :
-            </span>
-            <span>{offer.location}</span>
-          </div>
-        </div>
-
-        <div className="mt-10">
-          <H3
-            contentEn="ABOUT THIS EVENT"
-            contentFr="À PROPOS DE CET ÉVÉNEMENT"
-          />
-          <Body blockEn={offer.bodyEn} blockFr={offer.bodyFr} />
-        </div>
-
-        {offer.files && (
-          <div>
-            <Files files={offer.files} />
-            <span className="mr-2">
-              {selectedLanguage === 'Fr'
-                ? `C'est important que vous lisiez ce document attentivement.`
-                : `It's important that you read this document carefully.`}
-            </span>
-          </div>
-        )}
-
-        <div className="mt-10 text-quaternary text-lg">
-          <div className="flex">
-            <span className="mr-2">
-              {selectedLanguage === 'Fr'
-                ? 'Place disponible'
-                : 'Place Available'}{' '}
-              :
-            </span>
-            <span>{offer.PlacesAvailable - offer.placesOccupied}</span>
-          </div>
-        </div>
-
-        {offer.PlacesAvailable - offer.placesOccupied !== 0 ? (
-          <div>
-            {offer.googleFormLink ? (
-              <a
-                rel="noopener noreferrer"
-                target="_blank"
-                className="flex items-center mt-10 text-background justify-center bg-primary border border-primary px-4 py-3 hover:bg-transparent hover:text-primary transform duration-500  font-bold"
-                href={offer.googleFormLink}
-              >
-                {selectedLanguage === 'Fr' ? 'Postuler' : 'Apply'}
-              </a>
-            ) : (
-              <LinkButton
-                className="mt-10"
-                textEn="Apply"
-                textFr="Postuler"
-                link={link}
-              />
-            )}
-          </div>
-        ) : (
-          <div className="bg-quaternary px-10 py-3 lg:w-6/12 flex flex-col items-center justify-center  text-white mt-5">
-            <p>
-              {' '}
-              {selectedLanguage === 'Fr'
-                ? 'Les inscriptions sont closes'
-                : 'Registration closed'}
-            </p>
-            <Link className="underline" href="/offers">
-              {selectedLanguage === 'Fr'
-                ? 'Voir autres événements'
-                : 'See other events'}
-            </Link>
-          </div>
-        )}
-      </div>
-    </div>
+    </article>
   );
 }
 
