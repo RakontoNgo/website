@@ -18,7 +18,7 @@ interface IProps {
   artisticGrant: IOffer[];
 }
 
-function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProps) {
+function OffersSection({ offers, artisticGrant }: IProps) {
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
   const reduceMotion = useReducedMotion();
@@ -28,14 +28,18 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
 
   useEffect(() => {
     if (searchParams.get('slug') === 'artisticGrant') {
-      setOffersFilter('Artistic Offers');
+      setOffersFilter('All');
+      setTypeFilter('residency');
     }
   }, [searchParams]);
 
-  let visibleOffers = offers;
-  if (offersFilter === 'pastOffers') visibleOffers = pastOffers;
-  if (offersFilter === 'futurOffers') visibleOffers = futurOffers;
-  if (offersFilter === 'Artistic Offers') visibleOffers = artisticGrant;
+  const allOffers = Array.from(new Map([...offers, ...artisticGrant].map(item => [item._id, item])).values());
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = allOffers.filter(item => !item.endDate || item.endDate.slice(0, 10) >= today);
+  const past = allOffers.filter(item => item.endDate && item.endDate.slice(0, 10) < today);
+  let visibleOffers = allOffers;
+  if (offersFilter === 'pastOffers') visibleOffers = past;
+  if (offersFilter === 'futurOffers') visibleOffers = upcoming;
 
   // Legacy artistic calls are kept alongside the existing offers.
   const categories = [
@@ -50,7 +54,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
   const filteredOffers = visibleOffers.filter((offer) => {
     if (typeFilter === 'all') return true;
     if (typeFilter === 'residency' && offer.isArtisticGrant && !offer.opportunityType) return true;
-    return offer.opportunityType === typeFilter;
+    return (offer.opportunityType || 'other') === typeFilter;
   });
 
   const fundingLabels: Record<string, { fr: string; en: string }> = {
@@ -100,14 +104,13 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
       >
       <OffersFilter
         offersFilter={offersFilter}
-        setOffersFilter={setOffersFilter}
-        futurOffersLength={futurOffers.length}
-        pastOffersLength={pastOffers.length}
-        offersLength={offers.length}
-        artisticGrantLenght={artisticGrant.length}
+        setOffersFilter={value => { setOffersFilter(value); setTypeFilter('all'); }}
+        futurOffersLength={upcoming.length}
+        pastOffersLength={past.length}
+        offersLength={allOffers.length}
       />
 
-      <div className="mb-8">
+      <div className="mb-8 border border-primary/20 bg-primary/5 p-4 md:p-5">
         <p className="font-josefin text-sm mb-3 text-primary">
           {fr ? 'Filtrer par type' : 'Filter by type'}
         </p>
@@ -118,9 +121,9 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
               type="button"
               onClick={() => setTypeFilter(category.value)}
               aria-pressed={typeFilter === category.value}
-              className={`rounded-full border border-primary px-3 py-2 font-josefin text-sm transition-colors ${
+              className={`border border-primary/40 px-3 py-2 font-josefin text-sm transition-colors ${
                 typeFilter === category.value
-                  ? 'bg-primary text-background'
+                  ? 'bg-[#febe10] text-primary'
                   : 'text-primary hover:bg-primary/10'
               }`}
             >
@@ -130,6 +133,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
         </div>
       </div>
 
+      <p aria-live="polite" className="mb-5 text-sm text-primary">{filteredOffers.length} {fr ? 'résultat(s)' : 'result(s)'}</p>
       </motion.div>
 
       {filteredOffers.length === 0 ? (
@@ -141,10 +145,10 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           {filteredOffers.map((item) => {
-            const available = Math.max(0, item.PlacesAvailable - item.placesOccupied);
-            const isPast = new Date(item.endDate).getTime() < Date.now();
+            const available = typeof item.PlacesAvailable === 'number' ? Math.max(0, item.PlacesAvailable - (item.placesOccupied || 0)) : undefined;
+            const isPast = Boolean(item.endDate && item.endDate.slice(0, 10) < today);
             let availabilityLabel = '';
-            if (!isPast) {
+            if (!isPast && available !== undefined) {
               if (available === 0) {
                 availabilityLabel = fr ? 'Places complètes' : 'Fully booked';
               } else {
@@ -170,7 +174,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                 className="group flex flex-col sm:flex-row overflow-hidden border border-primary/40 bg-background transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg"
               >
                 {imageSrc && (
-                  <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[260px] overflow-hidden bg-primary/5">
+                  <div className="relative w-full sm:w-[38%] sm:shrink-0 h-48 sm:h-auto sm:min-h-[220px] overflow-hidden bg-primary/5">
                     <HoverFadeEffect
                       compact
                       flushCorners
@@ -189,7 +193,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                   </div>
                 )}
                 <div className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
-                  <h2 className="font-francoisOne text-primary text-xl md:text-2xl leading-tight mb-3">
+                  <h2 className="font-francoisOne text-primary text-xl leading-tight mb-3">
                     {fr ? item.title : item.titleEn}
                   </h2>
                   <div className="flex flex-wrap gap-2 mb-3 font-josefin text-xs text-primary">
@@ -215,7 +219,7 @@ function OffersSection({ offers, futurOffers, pastOffers, artisticGrant }: IProp
                       </span>
                     )}
                   </div>
-                  <p className="font-josefin text-sm md:text-base leading-relaxed mb-5 flex-1">
+                  <p className="font-josefin text-sm leading-relaxed mb-5 flex-1 line-clamp-4">
                     {fr ? item.descriptionFR : item.descriptionEN}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
