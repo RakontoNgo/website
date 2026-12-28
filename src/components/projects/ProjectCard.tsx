@@ -27,6 +27,7 @@ function ProjectCard({ item }: { item: IProject }) {
         <div className="relative aspect-square w-full overflow-hidden bg-primary/5">
           <HoverFadeEffect
             compact
+            quickReveal
             flushCorners
             link={`/projects/${item.slug.current}`}
             itemId={item._id}
@@ -34,7 +35,7 @@ function ProjectCard({ item }: { item: IProject }) {
             altImage={item.mainImage.alt || (fr ? item.title : item.titleEn)}
             className="h-full w-full text-textColor"
           >
-            <span className="block max-h-40 overflow-hidden text-ellipsis font-josefin text-base md:text-lg leading-relaxed text-primary text-center">
+            <span className="block line-clamp-6 font-josefin text-sm leading-relaxed text-primary text-center">
               {fr ? item.descriptionFR : item.descriptionEN}
             </span>
           </HoverFadeEffect>
