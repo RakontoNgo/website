@@ -24,7 +24,7 @@ export default function ImpactSection({ editorial, numbered = false }: { editori
   const reduced = useReducedMotion();
   const copy = (key: string, french: boolean, en: string, frenchText: string) => String(editorial?.[`${key}${french ? 'Fr' : 'En'}`] ?? (french ? frenchText : en));
   const metric = (key: string, fallback: number) => Number(editorial?.[key] ?? fallback);
-  const heading = 'font-francoisOne text-3xl md:text-5xl leading-tight';
+  const heading = numbered ? 'font-francoisOne text-3xl md:text-5xl leading-tight' : 'font-francoisOne text-4xl md:text-5xl xl:text-6xl leading-tight';
   const label = 'font-josefin uppercase tracking-widest text-sm mb-4';
   const inner = 'max-w-content mx-auto px-5 md:px-10 xl:px-12';
   return (
