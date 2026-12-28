@@ -17,6 +17,7 @@ function Presentation({ data }: IProps) {
   const [active, setActive] = useState(0);
   const [positions, setPositions] = useState([[2,5],[57,19],[0,73],[54,88],[0,40],[60,55]]);
   const selectActivity = (index: number) => {
+    if (active === index) return;
     setActive(index);
     const zones = [[0,4],[54,8],[0,39],[55,43],[0,76],[54,80]];
     const shuffled = zones.map(([x,y]) => ({position:[x+Math.random()*8,y+Math.random()*10],order:Math.random()}))
@@ -58,24 +59,19 @@ function Presentation({ data }: IProps) {
       <p className="mb-5 font-josefin text-sm font-bold uppercase tracking-widest text-primary">
         {fr ? data.eyebrowFr || 'Notre démarche' : data.eyebrowEn || 'Our approach'}
       </p>
-      <h2 className="max-w-6xl font-francoisOne text-3xl uppercase leading-tight text-primary md:text-4xl">
+      <h2 className="max-w-6xl font-francoisOne text-4xl uppercase leading-tight text-primary md:text-5xl xl:text-6xl">
         {headline.join(' ')}
       </h2>
-      <p className="mt-4 max-w-3xl whitespace-pre-line font-josefin text-lg text-textColor">
+      <p className="mt-4 max-w-3xl whitespace-pre-line font-josefin text-base leading-relaxed text-textColor">
         {fr ? data.textFr : data.textEn}
       </p>
       {current && (
         <div className="mt-4">
-          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr]" onPointerMove={event => {
-            if (reduceMotion || event.pointerType !== 'mouse') return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            pointerX.set((event.clientX-rect.left)/rect.width*2-1);
-            pointerY.set((event.clientY-rect.top)/rect.height*2-1);
-          }} onPointerLeave={() => {pointerX.set(0);pointerY.set(0);}}>
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr]">
             <div className="relative z-10 order-2 flex flex-col gap-2 py-2 lg:order-2 lg:gap-4">
               {items.map((item, index) => (
                 <div key={item._key} className="relative">
-                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onMouseEnter={() => selectActivity(index)} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} animate={{x:active === index && !reduceMotion ? 12 : 0}} transition={{type:'spring',stiffness:110,damping:20}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-[clamp(1.65rem,3.5vw,3.75rem)] leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
+                  <motion.button type="button" aria-expanded={active === index} aria-controls={`approach-${item._key}`} onFocus={() => {if (active !== index) selectActivity(index);}} onClick={() => {if (active !== index) selectActivity(index);}} className={`relative z-10 block w-full py-3 text-left font-francoisOne text-2xl md:text-3xl leading-[1.02] tracking-tight focus-visible:outline focus-visible:outline-primary ${active === index ? 'text-primary' : 'text-primary/45'}`}>
                     {fr ? item.nameFr : item.nameEn}
                   </motion.button>
                   <motion.div id={`approach-${item._key}`} initial={false} animate={{height:active === index ? 'auto' : 0}} transition={{duration:reduceMotion ? 0 : 0.35,ease:'easeInOut'}} className="overflow-hidden" aria-hidden={active !== index}>
@@ -87,7 +83,12 @@ function Presentation({ data }: IProps) {
                 </div>
               ))}
             </div>
-            <div className="relative order-1 aspect-[5/4] lg:order-1 lg:self-start" style={{perspective:1000}}>
+            <div className="relative order-1 aspect-[5/4] max-w-[620px] w-full lg:order-1 lg:self-start" style={{perspective:1000}} onPointerMove={event => {
+              if (reduceMotion || event.pointerType !== 'mouse') return;
+              const rect = event.currentTarget.getBoundingClientRect();
+              pointerX.set((event.clientX-rect.left)/rect.width*2-1);
+              pointerY.set((event.clientY-rect.top)/rect.height*2-1);
+            }} onPointerLeave={() => {pointerX.set(0);pointerY.set(0);}}>
               <motion.div className="absolute inset-[6%]" style={{rotateX,rotateY,x:photoX,y:photoY,transformStyle:"preserve-3d"}}>
               {items.map((item,index) => item.image?.asset && (
                 <motion.div key={item._key} initial={false} animate={{opacity:active === index ? 1 : 0,scale:active === index ? 1 : 0.88}} transition={{duration:reduceMotion ? 0 : 0.65}} className="absolute inset-0" aria-hidden={active !== index}>
