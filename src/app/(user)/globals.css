@@ -516,3 +516,13 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
   outline-offset: 4px;
   box-shadow: 0 0 0 2px #febe10;
 }
+
+/* Homepage CTA system: one treatment for both editorial section links. */
+.rakonto-home-section-cta:hover, .rakonto-home-section-cta:focus-visible {
+  background: #febe10;
+  border-color: #febe10;
+  color: #184f39;
+}
+#rakonto-home-hero .rakonto-discover-button { border: 1px solid #fffff8; }
+#rakonto-home-hero .rakonto-discover-button:hover,
+#rakonto-home-hero .rakonto-discover-button:focus-visible { border-color: transparent; }
