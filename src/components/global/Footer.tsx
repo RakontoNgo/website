@@ -67,7 +67,7 @@ export default function Footer({ contactInfos, socialMedia, settings }: IProps) 
         <div className="mt-8 border-t border-background/30 pt-5 flex flex-wrap justify-between items-center gap-4 text-xs">
           <span>© {new Date().getFullYear()} {settings?.copyright ?? 'Rakonto'}</span>
           <Link href="/legalNotices" className="hover:text-[#febe10]">{fr?(settings?.legalFr ?? 'Mentions légales'):(settings?.legalEn ?? 'Legal notices')}</Link>
-          <button type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})} className="hover:text-[#febe10]">{fr?(settings?.topFr ?? 'Retour en haut'):(settings?.topEn ?? 'Back to top')} ↑</button>
+          <button type="button" onClick={() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }} className="hover:text-[#febe10]">{fr?(settings?.topFr ?? 'Retour en haut'):(settings?.topEn ?? 'Back to top')} ↑</button>
         </div>
       </div>
     </footer>
