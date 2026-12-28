@@ -29,7 +29,7 @@ function ArticlesSection({ subjects, articles }: IProps) {
       <header className="rakonto-editorial-enter border-y-2 border-background py-8 md:py-12 text-background">
         <p className="uppercase tracking-[0.25em] text-xs font-bold">Rakonto / {fr ? 'Éditorial' : 'Editorial'}</p>
         <h1 className="font-francoisOne text-[clamp(4rem,13vw,11rem)] leading-none tracking-tight">{fr ? 'Le journal' : 'Journal'}</h1>
-        <p className="mt-4 text-lg md:text-xl max-w-2xl">{fr ? 'Réflexions, récits et regards sur un monde en transformation.' : 'Reflections, stories and perspectives on a changing world.'}</p>
+        <p className="mt-4 text-base max-w-2xl">{fr ? 'Réflexions, récits et regards sur un monde en transformation.' : 'Reflections, stories and perspectives on a changing world.'}</p>
       </header>
       {featured && (
         <Link href={`/articles/${featured.slug.current}`} className="rakonto-editorial-enter-later group grid md:grid-cols-2 gap-6 md:gap-12 items-center py-10 border-b border-background/30">
@@ -40,19 +40,19 @@ function ArticlesSection({ subjects, articles }: IProps) {
             <p className="text-xs uppercase tracking-widest text-background font-bold mb-4">{fr ? 'À la une' : 'Latest story'}</p>
             <div className="text-sm opacity-70"><DateFormat date={featured.publishedAt} /></div>
             <h2 className="font-francoisOne text-3xl md:text-5xl leading-tight mt-3 group-hover:underline">{fr ? featured.title : featured.titleEn}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{fr ? featured.descriptionFR : featured.descriptionEN}</p>
+            <p className="mt-4 text-base leading-relaxed">{fr ? featured.descriptionFR : featured.descriptionEN}</p>
             <p className="mt-5 text-background font-bold">{fr ? 'Lire l’article' : 'Read the story'} →</p>
           </div>
         </Link>
       )}
       <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-background/30">
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <button type="button" onClick={() => setTheme('')} className={!theme ? 'font-bold underline text-background' : 'hover:underline'}>{fr ? 'Tout' : 'All'}</button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setTheme('')} aria-pressed={!theme} className={`border px-3 py-2 text-sm transition-colors ${!theme ? 'bg-[#febe10] border-[#febe10] text-forest-dark font-bold' : 'border-background/50 hover:bg-background/15'}`}>{fr ? 'Tout' : 'All'}</button>
           {subjects.filter(subject => articles.some(article => article.subjects?.some(item => item.titleEn === subject.titleEn))).map(subject => (
-            <button key={subject.titleEn} type="button" onClick={() => setTheme(subject.titleEn)} className={theme === subject.titleEn ? 'font-bold underline text-background' : 'hover:underline'}>{fr ? subject.titleFr : subject.titleEn}</button>
+            <button key={subject.titleEn} type="button" onClick={() => setTheme(subject.titleEn)} aria-pressed={theme === subject.titleEn} className={`border px-3 py-2 text-sm transition-colors ${theme === subject.titleEn ? 'bg-[#febe10] border-[#febe10] text-forest-dark font-bold' : 'border-background/50 hover:bg-background/15'}`}>{fr ? subject.titleFr : subject.titleEn}</button>
           ))}
         </div>
-        <input type="search" aria-label={fr ? 'Rechercher' : 'Search'} placeholder={fr ? 'Rechercher…' : 'Search…'} value={search} onChange={event => setSearch(event.target.value)} className="bg-transparent border-b border-background px-2 py-2" />
+        <input type="search" aria-label={fr ? 'Rechercher' : 'Search'} placeholder={fr ? 'Rechercher…' : 'Search…'} value={search} onChange={event => setSearch(event.target.value)} className="bg-transparent border border-background/50 px-3 py-2 text-sm placeholder:text-background/70" />
       </div>
       <div className="divide-y divide-background/20">
         {remaining.map(item => (
