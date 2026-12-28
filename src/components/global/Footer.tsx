@@ -34,14 +34,14 @@ const explore = [
 const involved = [
   ['/community', 'Community', 'Communauté'],
   ['/services', 'Collaborate', 'Collaborer'],
-  ['/become-member', 'Become a member', 'Devenir adhérent'],
+  ['https://www.helloasso.com/associations/rakonto/adhesions/2026-rakonto-s-membership', 'Become a member', 'Devenir adhérent'],
   ['/make-a-donation', 'Make a donation', 'Faire un don'],
   ['/contact', 'Contact', 'Contact'],
 ];
 
 function completeLinks(configured: FooterSettings['exploreLinks'], defaults: string[][]) {
   if (!configured?.length) return defaults;
-  const items = configured.map(item => [item.href, item.en, item.fr]);
+  const items = configured.map(item => [item.href === '/become-member' ? 'https://www.helloasso.com/associations/rakonto/adhesions/2026-rakonto-s-membership' : item.href, item.en, item.fr]);
   return [...items, ...defaults.filter(([href]) => !items.some(([existing]) => existing === href))];
 }
 
