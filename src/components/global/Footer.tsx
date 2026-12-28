@@ -24,6 +24,8 @@ interface IProps {
 const explore = [
   ['/ourhistory', 'Our story', 'Notre histoire'],
   ['/projects', 'Projects', 'Projets'],
+  ['/gallery', 'Selected artworks', 'Œuvres sélectionnées'],
+  ['/exhibitions', 'Online exhibitions', 'Expositions en ligne'],
   ['/festivals/echo', 'Ec(h)o Film Festival', 'Festival Ec(h)o'],
   ['/festivals/our-little-secret', 'Shhhh', 'Shhhh'],
   ['/offers', 'Opportunities', 'Opportunités'],
@@ -32,15 +34,29 @@ const explore = [
 const involved = [
   ['/community', 'Community', 'Communauté'],
   ['/services', 'Collaborate', 'Collaborer'],
+  ['/become-member', 'Become a member', 'Devenir adhérent'],
+  ['/make-a-donation', 'Make a donation', 'Faire un don'],
   ['/contact', 'Contact', 'Contact'],
 ];
+
+function completeLinks(configured: FooterSettings['exploreLinks'], defaults: string[][]) {
+  if (!configured?.length) return defaults;
+  const items = configured.map(item => [item.href, item.en, item.fr]);
+  return [...items, ...defaults.filter(([href]) => !items.some(([existing]) => existing === href))];
+}
+
+function socialRank(item: ISocialMedia) {
+  const identity = `${item.name} ${item.link}`.toLowerCase();
+  const index = ['instagram', 'linkedin', 'youtube', 'facebook'].findIndex(platform => identity.includes(platform));
+  return index === -1 ? 4 : index;
+}
 
 export default function Footer({ contactInfos, socialMedia, settings }: IProps) {
   const pathname = usePathname();
   const { selectedLanguage } = useSelectedLanguagesFromStore();
   const fr = selectedLanguage === 'Fr';
-  const exploreItems = settings?.exploreLinks?.length ? settings.exploreLinks.map(item => [item.href, item.en, item.fr]) : explore;
-  const involvedItems = settings?.involvedLinks?.length ? settings.involvedLinks.map(item => [item.href, item.en, item.fr]) : involved;
+  const exploreItems = completeLinks(settings?.exploreLinks, explore);
+  const involvedItems = completeLinks(settings?.involvedLinks, involved);
   const galleryDark = pathname === '/gallery' || pathname.startsWith('/gallery/') || pathname === '/exhibitions' || pathname.startsWith('/exhibitions/');
   const continuous = pathname === '/articles' || pathname.startsWith('/articles/') || pathname === '/community' || pathname === '/festivals/our-little-secret' || pathname === '/services';
   return (
@@ -61,7 +77,7 @@ export default function Footer({ contactInfos, socialMedia, settings }: IProps) 
               {contactInfos.email && <a className="break-all hover:text-[#febe10]" href={`mailto:${contactInfos.email}`}>{contactInfos.email}</a>}
               {contactInfos.phoneNumber && <a className="hover:text-[#febe10]" href={`tel:${contactInfos.phoneNumber}`}>{contactInfos.phoneNumber}</a>}
             </div>
-            <div className="mt-5"><SocialMedia socialMedia={socialMedia} isFooter={false}/></div>
+            <div className="mt-5"><SocialMedia socialMedia={[...socialMedia].sort((a, b) => socialRank(a) - socialRank(b))} isFooter={false}/></div>
           </div>
         </div>
         <div className="mt-8 border-t border-background/30 pt-5 flex flex-wrap justify-between items-center gap-4 text-xs">
