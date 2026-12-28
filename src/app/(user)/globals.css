@@ -526,3 +526,7 @@ body[data-hero-preview]:not([data-hero-preview='original']):not([data-hero-previ
 #rakonto-home-hero .rakonto-discover-button { border: 1px solid #fffff8; }
 #rakonto-home-hero .rakonto-discover-button:hover,
 #rakonto-home-hero .rakonto-discover-button:focus-visible { border-color: transparent; }
+
+.rakonto-offer-body :is(p, li) { font-size: 1rem; line-height: 1.7; }
+.rakonto-offer-body :is(h2,h3,h4) { font-size: 1.25rem; line-height: 1.3; font-weight: 700; margin-top: 1.5rem; margin-bottom: .65rem; }
+.rakonto-offer-body p { margin-bottom: 1rem; }
