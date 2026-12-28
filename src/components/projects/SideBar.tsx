@@ -6,7 +6,6 @@ import { useProjectSelectedSubjectFromStore } from '@/store/projectSubjectSelect
 import SideBarLayout from '../global/SideBarLayout';
 import { IProjectCategories, IYear, Subject } from '../../../types';
 import OverlayMenu from './OverlayMenu';
-import BasicText from '../global/text/BasicText';
 import OverlayMenuButton from '../global/buttons/OverlayMenuButton';
 
 interface IProps {
@@ -52,7 +51,7 @@ function SideBar({
       setIsAnimate={setIsAnimate}
     >
       <div>
-        <div className="flex flex-wrap  text-xs uppercase mt-10">
+        <div className="flex flex-wrap  text-xs mt-6">
           {categorySelected && <p>{categorySelected}&nbsp;/ &nbsp;</p>}
           {projectSelectedSuject && (
             <p>{projectSelectedSuject}&nbsp;/ &nbsp;</p>
@@ -93,13 +92,9 @@ function SideBar({
                 }
               }}
             >
-              <BasicText
-                className={`uppercase  hover:underline transform duration-300 pb-1 text-sm ${
-                  categorySelected === item.titleFr ? 'font-bold' : 'font-light'
-                }`}
-                contentEn={item.titleEn}
-                contentFr={item.titleFr}
-              />
+              <span className={`block border border-primary/30 px-3 py-2 text-sm transition-colors ${
+                  categorySelected === item.titleFr ? 'bg-primary text-background font-bold' : 'hover:bg-primary/10'
+                }`}>{selectedLanguage === 'Fr' ? item.titleFr : item.titleEn}</span>
             </OverlayMenuButton>
           ))}
         </OverlayMenu>
@@ -120,15 +115,11 @@ function SideBar({
                 }
               }}
             >
-              <BasicText
-                className={`uppercase hover:underline transform duration-300 pb-1 text-sm ${
+              <span className={`block border border-primary/30 px-3 py-2 text-sm transition-colors ${
                   projectSelectedSuject === item.titleFr
-                    ? 'font-bold'
-                    : 'font-light'
-                }`}
-                contentEn={item.titleEn}
-                contentFr={item.titleFr}
-              />
+                    ? 'bg-primary text-background font-bold'
+                    : 'hover:bg-primary/10'
+                }`}>{selectedLanguage === 'Fr' ? item.titleFr : item.titleEn}</span>
             </OverlayMenuButton>
           ))}
         </OverlayMenu>
@@ -149,13 +140,9 @@ function SideBar({
               }}
               key={item._id}
             >
-              <BasicText
-                className={`uppercase  hover:underline transform duration-300 pb-1 text-sm ${
-                  yearSelected === item.year ? 'font-bold' : 'font-light'
-                }`}
-                contentEn={item.year.toString()}
-                contentFr={item.year.toString()}
-              />
+              <span className={`block border border-primary/30 px-3 py-2 text-sm transition-colors ${
+                  yearSelected === item.year ? 'bg-primary text-background font-bold' : 'hover:bg-primary/10'
+                }`}>{selectedLanguage === 'Fr' ? item.year.toString() : item.year.toString()}</span>
             </OverlayMenuButton>
           ))}
         </OverlayMenu>
