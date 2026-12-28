@@ -189,7 +189,7 @@ export default function ServicesContent({
         <div className="max-w-content mx-auto px-5 md:px-10 xl:px-12">
           <p className="font-josefin uppercase tracking-widest text-sm mb-4">Rakonto / Collaborate</p>
           <motion.h1 initial={reduceMotion ? false : {y:30}} animate={{y:0}} transition={{duration:0.7}} className="font-francoisOne uppercase text-[clamp(2.5rem,6vw,6rem)] leading-none mb-5">{fr ? 'Collaborer avec nous' : 'Collaborate with us'}</motion.h1>
-          <p className="font-josefin text-lg md:text-xl max-w-3xl">{fr ? 'Des expertises artistiques, pédagogiques et audiovisuelles pour vos projets, organisations et événements.' : 'Artistic, educational and audiovisual expertise for your projects, organisations and events.'}</p>
+          <p className="font-josefin text-base leading-relaxed max-w-3xl">{fr ? 'Des expertises artistiques, pédagogiques et audiovisuelles pour vos projets, organisations et événements.' : 'Artistic, educational and audiovisual expertise for your projects, organisations and events.'}</p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] items-center">
             <div>
               {visibleOffers.map((offer,index) => <Link key={offer.id} href={`#service-${index+1}`} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(index);}} onFocus={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) setActive(index);}} onClick={event=>{if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches){event.preventDefault();setActive(index);}}} className={`group block border-t border-background/35 py-4 transition-colors ${active===index?'text-[#febe10]':'text-background'}`}>
@@ -220,14 +220,14 @@ export default function ServicesContent({
               id={`service-${index + 1}`}
               className="scroll-mt-24 border-t border-primary/30 pt-10 grid gap-6 items-start md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
             >
-              <div className={`font-josefin text-base md:text-lg leading-relaxed ${index % 2 === 1 ? 'md:order-2' : ''}`}>
+              <div className={`font-josefin text-base leading-relaxed ${index % 2 === 1 ? 'md:order-2' : ''}`}>
                 <p className="font-josefin text-sm tracking-widest uppercase text-primary mb-4">
                   {fr ? 'Notre expertise' : 'Our expertise'} / 0{index + 1}
                 </p>
                 <h2 className="font-francoisOne text-3xl md:text-5xl text-primary mb-5 leading-tight">
                   {fr ? visibleOffers[index].titleFr : visibleOffers[index].titleEn}
                 </h2>
-                <p className="font-josefin text-xl md:text-2xl leading-relaxed mb-7">
+                <p className="font-josefin text-lg md:text-xl leading-relaxed mb-5">
                   {fr ? detail.headlineFr : detail.headlineEn}
                 </p>
                 <p className="leading-relaxed mb-5">{fr ? detail.audienceFr : detail.audienceEn}</p>
@@ -273,15 +273,15 @@ export default function ServicesContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-16 md:mt-24 bg-primary text-background pl-6 pr-4 py-10 md:pl-12 md:pr-32 md:py-16"
+          className="mt-16 md:mt-24 bg-[#febe10] text-primary pl-6 pr-4 py-10 md:pl-12 md:pr-32 md:py-16"
         >
-          <p className="font-josefin uppercase tracking-widest text-[#febe10] mb-4">
+          <p className="font-josefin uppercase tracking-widest text-primary text-sm mb-4">
             {fr ? 'Pourquoi Rakonto ?' : 'Why work with Rakonto?'}
           </p>
-          <h2 className="font-francoisOne text-3xl md:text-5xl text-background mb-6 leading-tight">
+          <h2 className="font-francoisOne text-3xl md:text-5xl text-primary mb-6 leading-tight">
             {fr ? 'Plus qu’un prestataire.' : 'More than a service provider.'}
           </h2>
-          <p className="font-josefin text-lg leading-relaxed max-w-3xl mb-8">
+          <p className="font-josefin text-base leading-relaxed max-w-3xl mb-8">
             {fr
               ? 'Rakonto est avant tout une association qui explore les futurs désirables à travers l’art, l’éducation non formelle et la création collective. Collaborer avec nous, c’est bénéficier de cette expérience tout en contribuant à faire vivre nos projets associatifs.'
               : 'Rakonto is first and foremost a nonprofit exploring desirable futures through art, non-formal education and collective creation. Working with us means drawing on that experience while helping sustain our community projects.'}
