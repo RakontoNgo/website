@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction } from 'react';
-import TextUppercase from '../global/text/TextUppercase';
+import { useSelectedLanguagesFromStore } from '@/store/selectedLanguages.slice';
 
 interface IProps {
   isOpen: string | null;
@@ -16,6 +16,7 @@ function OverlayMenu({
   nameFr,
   setIsOpen,
 }: IProps) {
+  const { selectedLanguage } = useSelectedLanguagesFromStore();
   const handleClick = () => {
     if (isOpen === nameEn) {
       setIsOpen(null);
@@ -26,7 +27,7 @@ function OverlayMenu({
 
   return (
     <div className="">
-      <button type="button" onClick={handleClick} aria-expanded={isOpen === nameEn} className="flex w-full items-center justify-between border-b border-primary py-3 text-left"><TextUppercase className="text-primary" contentEn={nameEn} contentFr={nameFr}/><span aria-hidden="true">{isOpen === nameEn ? '−' : '+'}</span></button>
+      <button type="button" onClick={handleClick} aria-expanded={isOpen === nameEn} className="flex w-full items-center justify-between border border-primary/40 bg-primary/5 hover:bg-primary/10 px-3 py-3 text-left text-sm font-bold transition-colors"><span>{selectedLanguage === 'Fr' ? nameFr : nameEn}</span><span aria-hidden="true">{isOpen === nameEn ? '−' : '+'}</span></button>
       <div
         className={`${
           isOpen === nameEn ? 'grid-rows-[1fr] mb-6 mt-5' : 'grid-rows-[0fr]'
