@@ -38,7 +38,7 @@ function OneOffer({ offer, link }: { offer: IOffer; link: string }) {
             <h2 className="font-francoisOne text-2xl text-primary">{fr ? 'À propos du projet' : 'About the project'}</h2>
             <Body blockEn={offer.bodyEn} blockFr={offer.bodyFr} />
           </section>
-          {Boolean(offer.files?.length) && <section className="mt-8 border-t border-primary/25 pt-6"><h2 className="font-francoisOne text-2xl text-primary mb-4">{fr ? 'Documents utiles' : 'Useful documents'}</h2><Files files={offer.files} /><p className="mt-3 text-sm">{fr ? 'Merci de lire ces documents attentivement.' : 'Please read these documents carefully.'}</p></section>}
+          {offer.files && offer.files.length > 0 && <section className="mt-8 border-t border-primary/25 pt-6"><h2 className="font-francoisOne text-2xl text-primary mb-4">{fr ? 'Documents utiles' : 'Useful documents'}</h2><Files files={offer.files} /><p className="mt-3 text-sm">{fr ? 'Merci de lire ces documents attentivement.' : 'Please read these documents carefully.'}</p></section>}
         </div>
       </div>
     </article>
